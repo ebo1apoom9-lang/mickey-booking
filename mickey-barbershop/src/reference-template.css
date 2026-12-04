@@ -420,3 +420,126 @@
 @media(prefers-reduced-motion:reduce) {
   .app-shell .schedule-refresh-footer .schedule-refresh-button { transition:none; }
 }
+
+/* Final cascade correction: calm schedule palette + compact footer refresh. */
+.app-shell:has(.booking-customer-nav) .customer-schedule-scroll {
+  background:#171D19 !important;
+  border:1px solid #354139 !important;
+  box-shadow:0 10px 28px rgba(0,0,0,.22) !important;
+}
+.app-shell:has(.booking-customer-nav) .customer-schedule-table thead th {
+  background:#29332D !important;
+  color:#E1E8E2 !important;
+  border-color:#3A463E !important;
+  box-shadow:none !important;
+}
+.app-shell:has(.booking-customer-nav) .customer-schedule-table tbody th,
+.app-shell:has(.booking-customer-nav) .customer-schedule-table tbody td {
+  background:#222B25 !important;
+  color:#DCE4DD !important;
+  border-color:#354139 !important;
+}
+.app-shell:has(.booking-customer-nav) .customer-schedule-table tbody tr:nth-child(even) th,
+.app-shell:has(.booking-customer-nav) .customer-schedule-table tbody tr:nth-child(even) td {
+  background:#1D2620 !important;
+}
+.app-shell:has(.booking-customer-nav) .customer-schedule-table tbody tr:hover th,
+.app-shell:has(.booking-customer-nav) .customer-schedule-table tbody tr:hover td {
+  background:#2B382F !important;
+}
+.app-shell:has(.booking-customer-nav) .customer-schedule-table .schedule-slot {
+  background:#354139 !important;
+  color:#D3DDD5 !important;
+  border:1px solid #48574C !important;
+  box-shadow:none !important;
+}
+.app-shell:has(.booking-customer-nav) .customer-schedule-table .schedule-slot.is-open,
+.app-shell:has(.booking-customer-nav) .customer-schedule-table .schedule-slot.is-open:hover:not(:disabled) {
+  background:#82977F !important;
+  color:#101A12 !important;
+  border-color:#91A58D !important;
+  box-shadow:none !important;
+}
+.app-shell:has(.booking-customer-nav) .customer-schedule-table .schedule-slot.is-busy {
+  background:#52645A !important;
+  color:#E7ECE8 !important;
+  border-color:#65776B !important;
+  box-shadow:none !important;
+}
+.app-shell:has(.booking-customer-nav) .schedule-legend {
+  background:#1D2620 !important;
+  border-color:#354139 !important;
+  box-shadow:none !important;
+}
+.app-shell:has(.booking-customer-nav) .schedule-legend .legend-open { background:#82977F !important; }
+.app-shell:has(.booking-customer-nav) .schedule-legend .legend-busy { background:#52645A !important; }
+.app-shell:has(.booking-customer-nav) .schedule-legend .legend-closed { background:#59635C !important; }
+
+.app-shell:has(.booking-customer-nav) .schedule-refresh-footer {
+  display:flex !important;
+  justify-content:flex-end !important;
+  width:100% !important;
+  margin:10px 0 0 !important;
+}
+.app-shell:has(.booking-customer-nav) .schedule-refresh-footer .schedule-refresh-button {
+  width:auto !important;
+  min-width:96px !important;
+  min-height:34px !important;
+  padding:6px 13px !important;
+  border:1px solid #52664F !important;
+  border-radius:999px !important;
+  background:#344334 !important;
+  color:#DCE6D9 !important;
+  font-size:12px !important;
+  font-weight:600 !important;
+  box-shadow:none !important;
+}
+.app-shell:has(.booking-customer-nav) .schedule-refresh-footer .schedule-refresh-button:hover:not(:disabled) {
+  background:#405541 !important;
+  border-color:#71866C !important;
+  box-shadow:0 3px 10px rgba(0,0,0,.2) !important;
+}
+@media(max-width:700px) {
+  .app-shell:has(.booking-customer-nav) .schedule-refresh-footer .schedule-refresh-button {
+    width:auto !important;
+    min-width:92px !important;
+    min-height:34px !important;
+    font-size:11px !important;
+  }
+}
+
+/* Shared barber schedule table uses the same low-glare contrast. */
+.app-shell .staff-schedule-table thead th {
+  background:#29332D !important;
+  color:#E1E8E2 !important;
+  border-color:#3A463E !important;
+  box-shadow:none !important;
+}
+.app-shell .staff-schedule-table tbody th,
+.app-shell .staff-schedule-table tbody td {
+  background:#222B25 !important;
+  color:#DCE4DD !important;
+  border-color:#354139 !important;
+}
+.app-shell .staff-schedule-table tbody tr:nth-child(even) th,
+.app-shell .staff-schedule-table tbody tr:nth-child(even) td { background:#1D2620 !important; }
+.app-shell .staff-schedule-table .schedule-slot {
+  background:#354139 !important;
+  color:#D3DDD5 !important;
+  border-color:#48574C !important;
+  box-shadow:none !important;
+}
+.app-shell .staff-schedule-table .schedule-slot.is-open {
+  background:#82977F !important;
+  color:#101A12 !important;
+  border-color:#91A58D !important;
+  box-shadow:none !important;
+}
+.app-shell .staff-booking-cell {
+  background:#52645A !important;
+  color:#E7ECE8 !important;
+  border-color:#65776B !important;
+  box-shadow:none !important;
+}
+.app-shell .staff-booking-cell strong { color:#F1F4F0 !important; }
+.app-shell .staff-booking-cell small { color:#D3DDD5 !important; }
