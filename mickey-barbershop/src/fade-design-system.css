@@ -966,3 +966,81 @@ select:focus-visible, textarea:focus-visible {
 .app-shell .staff-avatar-remove-button:disabled { opacity:.5; cursor:wait; }
 @media (min-width:641px) and (max-width:1024px) { .app-shell .customer-barber-picker { grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:12px; } .app-shell .customer-barber-option { min-height:124px; } }
 @media (max-width:640px) { .app-shell .customer-barber-heading img,.app-shell .customer-barber-heading .customer-barber-avatar-fallback { width:42px; height:42px; flex-basis:42px; } .app-shell .customer-barber-picker { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .app-shell .customer-barber-option { min-height:108px; padding:10px 6px; } .app-shell .customer-barber-option img,.app-shell .customer-barber-option .customer-barber-avatar-fallback { width:56px; height:56px; flex-basis:56px; } }
+
+/* Calm, unified schedule palette across Customer, Owner and Barber views. */
+.app-shell .staff-schedule-table,
+.app-shell .customer-schedule-table {
+  background:#1B2420 !important;
+  border-color:#34423A !important;
+}
+.app-shell .staff-schedule-table thead th,
+.app-shell .customer-schedule-table thead th {
+  background:#29352F !important;
+  color:#DCE6DF !important;
+  border-color:#3B4A41 !important;
+  box-shadow:none !important;
+}
+.app-shell .staff-schedule-table thead th:first-child,
+.app-shell .staff-schedule-table tbody th,
+.app-shell .customer-schedule-table thead th:first-child,
+.app-shell .customer-schedule-table tbody th {
+  background:#202B25 !important;
+  color:#D5DFD8 !important;
+  border-color:#35443B !important;
+}
+.app-shell .staff-schedule-table tbody td,
+.app-shell .customer-schedule-table tbody td {
+  background:#202A24 !important;
+  border-color:#344239 !important;
+}
+.app-shell .staff-schedule-table tbody tr:nth-child(even) td,
+.app-shell .staff-schedule-table tbody tr:nth-child(even) th,
+.app-shell .customer-schedule-table tbody tr:nth-child(even) td,
+.app-shell .customer-schedule-table tbody tr:nth-child(even) th {
+  background:#1D2721 !important;
+}
+/* Booked appointments are always blue for quick recognition. */
+.app-shell .staff-schedule-table .staff-booking-cell,
+.app-shell .staff-schedule-table .staff-booking-cell:hover,
+.app-shell .customer-schedule-table .schedule-slot.is-booked,
+.app-shell .customer-schedule-table .schedule-slot.is-booked:disabled {
+  background:#294B63 !important;
+  color:#EAF5FC !important;
+  border:1px solid #527D9B !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08) !important;
+}
+.app-shell .staff-schedule-table .staff-booking-cell strong,
+.app-shell .staff-schedule-table .staff-booking-cell small {
+  color:#EAF5FC !important;
+}
+/* Open, blocked and closed states remain distinct but low-glare. */
+.app-shell .staff-schedule-table .staff-open-slot,
+.app-shell .staff-schedule-table .staff-open-slot:hover:not(:disabled) {
+  background:#35463C !important;
+  color:#D5E2D9 !important;
+  border:1px solid #506456 !important;
+}
+.app-shell .staff-schedule-table .staff-blocked-slot {
+  background:#443D2F !important;
+  color:#E7D7B4 !important;
+  border:1px solid #695B40 !important;
+}
+.app-shell .staff-schedule-table .staff-day-off-slot {
+  background:#252B27 !important;
+  color:#929E95 !important;
+  border:1px solid #39443D !important;
+}
+.app-shell .customer-schedule-table .schedule-slot.is-open,
+.app-shell .customer-schedule-table .schedule-slot.is-open:hover:not(:disabled) {
+  background:#536C5B !important;
+  color:#F0F6F1 !important;
+  border:1px solid #718A78 !important;
+  box-shadow:none !important;
+}
+.app-shell .customer-schedule-table .schedule-slot.is-busy,
+.app-shell .customer-schedule-table .schedule-slot.is-busy:disabled {
+  background:#303A34 !important;
+  color:#A5B0A8 !important;
+  border:1px solid #46534A !important;
+  box-shadow:none !important;
+}

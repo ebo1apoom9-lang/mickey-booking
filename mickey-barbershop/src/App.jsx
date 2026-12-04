@@ -2557,7 +2557,7 @@ const renderStaffScheduleCell = (barber, hour) => {
                               <td key={barber.id}>
                                 <button
                                   type="button"
-                                  className={"schedule-slot " + (open ? "is-open" : "is-busy")}
+                                  className={"schedule-slot " + (hasBooking ? "is-booked" : open ? "is-open" : "is-busy")}
                                   disabled={!open || availabilityLoading || isPast}
                                   onClick={() => {
                                     setSelectedTime(time)
