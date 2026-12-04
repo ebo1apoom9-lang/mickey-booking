@@ -835,3 +835,57 @@ select:focus-visible, textarea:focus-visible {
     padding: 18px;
   }
 }
+
+
+/* FADE Walk-in Booking - premium responsive modal */
+.staff-booking-overlay { z-index:1800; padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom)); background:rgba(3,3,3,.82); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+.owner-walkin-modal { width:min(560px,100%); max-height:min(90dvh,820px); padding:30px 28px 26px; overflow-x:hidden; border:1px solid rgba(212,175,55,.38); border-radius:22px; background:radial-gradient(ellipse at 100% 0%,rgba(212,175,55,.09),transparent 42%),linear-gradient(155deg,#1b1a17 0%,#101010 58%,#0b0b0d 100%); box-shadow:0 30px 90px rgba(0,0,0,.72),inset 0 1px rgba(255,255,255,.035); }
+.owner-walkin-modal > .gold-text { display:block; margin:0 44px 8px 0; color:#d4af37; font-size:11px; font-weight:800; letter-spacing:.2em; }
+.owner-walkin-modal h2 { margin:0 42px 22px 0; color:#f0dfb0; font-size:clamp(23px,4vw,30px); line-height:1.18; letter-spacing:-.025em; }
+.owner-walkin-modal .staff-modal-close { top:18px; right:18px; display:grid; place-items:center; width:38px; height:38px; border:1px solid rgba(212,175,55,.28); border-radius:50%; background:rgba(212,175,55,.07); color:#e8d6a3; font-size:22px; line-height:1; transition:background .18s ease,transform .18s ease; }
+.owner-walkin-modal .staff-modal-close:hover { background:rgba(212,175,55,.16); transform:rotate(90deg); }
+.owner-add-booking-form { display:grid; grid-template-columns:1fr 1fr; gap:16px; padding:0; border:0; background:transparent; }
+.owner-add-booking-form > label { display:grid; align-content:start; gap:8px; min-width:0; color:#d8c89f; font-size:12px; font-weight:650; letter-spacing:.025em; }
+.owner-add-booking-form > label:nth-child(1),.owner-add-booking-form > label:nth-child(2),.owner-add-booking-form > label:nth-child(3),.owner-add-booking-form > label.walkin-service-field,.owner-add-booking-form > label:nth-last-of-type(1) { grid-column:1/-1; }
+.owner-add-booking-form input,.owner-add-booking-form select,.owner-add-booking-form .walkin-service-trigger { box-sizing:border-box; width:100%; min-height:52px; padding:13px 15px; border:1px solid rgba(212,175,55,.28); border-radius:12px; background:#0d0d0f; color:#f4eddd; font-size:14px; outline:none; transition:border-color .18s ease,box-shadow .18s ease,background .18s ease; }
+.owner-add-booking-form input:focus,.owner-add-booking-form select:focus,.owner-add-booking-form .walkin-service-trigger:focus-visible { border-color:#d4af37; box-shadow:0 0 0 3px rgba(212,175,55,.12); }
+.owner-add-booking-form input::placeholder { color:#77736a; }
+.walkin-service-picker { position:relative; width:100%; }
+.owner-add-booking-form .walkin-service-trigger { display:flex; align-items:center; justify-content:space-between; gap:14px; text-align:left; cursor:pointer; }
+.walkin-service-trigger-copy { display:grid; gap:4px; min-width:0; }
+.walkin-service-trigger-copy strong { overflow:hidden; color:#f1e5c7; font-size:14px; font-weight:700; text-overflow:ellipsis; white-space:nowrap; }
+.walkin-service-trigger-copy small { color:#a99c7e; font-size:11px; font-weight:500; }
+.walkin-service-chevron { color:#d4af37; font-size:23px; transition:transform .18s ease; }
+.walkin-service-chevron.is-open { transform:rotate(180deg); }
+.walkin-service-options { position:absolute; z-index:5; top:calc(100% + 8px); left:0; right:0; max-height:min(310px,42dvh); overflow:auto; padding:6px; border:1px solid rgba(212,175,55,.34); border-radius:14px; background:linear-gradient(160deg,#201d16,#101010); box-shadow:0 18px 42px rgba(0,0,0,.62); overscroll-behavior:contain; }
+.walkin-service-option { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-height:58px; padding:10px 12px; border:0; border-bottom:1px solid rgba(255,255,255,.06); border-radius:9px; background:transparent; color:#eee6d4; text-align:left; cursor:pointer; }
+.walkin-service-option:last-child { border-bottom:0; }
+.walkin-service-option > span { display:grid; gap:4px; min-width:0; }
+.walkin-service-option strong { color:#f1e5c7; font-size:13px; font-weight:650; }
+.walkin-service-option small { color:#969084; font-size:11px; }
+.walkin-service-option b { flex:none; color:#e3c46e; font-size:13px; font-weight:750; }
+.walkin-service-option:hover,.walkin-service-option.is-selected { background:rgba(212,175,55,.1); }
+.walkin-service-option.is-selected { box-shadow:inset 2px 0 #d4af37; }
+.owner-add-booking-form .staff-modal-actions { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:4px; }
+.owner-add-booking-form .staff-modal-actions button { min-height:50px; border-radius:12px; font-size:13px; font-weight:750; letter-spacing:.02em; }
+.owner-add-booking-form .staff-modal-actions button[type="submit"] { border:1px solid #c69f3c; background:linear-gradient(120deg,#f0d47f,#c49a36); color:#17130a; box-shadow:0 7px 20px rgba(196,154,54,.16); }
+.owner-add-booking-form .staff-modal-actions .secondary { border:1px solid rgba(255,255,255,.13); background:#202020; color:#d5d0c5; }
+.owner-add-booking-form .booking-note { grid-column:1/-1; margin:0; color:#8f897d; font-size:11px; line-height:1.65; }
+@media (max-width:600px) {
+ .staff-booking-overlay { align-items:center; padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom)); }
+ .owner-walkin-modal { width:100%; max-height:calc(100dvh - 24px); padding:25px 17px 18px; border-radius:19px; }
+ .owner-walkin-modal > .gold-text { margin-bottom:7px; font-size:10px; }
+ .owner-walkin-modal h2 { margin-bottom:18px; font-size:24px; }
+ .owner-walkin-modal .staff-modal-close { top:13px; right:13px; width:34px; height:34px; }
+ .owner-add-booking-form { grid-template-columns:1fr; gap:13px; }
+ .owner-add-booking-form > label,.owner-add-booking-form > label:nth-child(n) { grid-column:1/-1; }
+ .owner-add-booking-form input,.owner-add-booking-form .walkin-service-trigger { min-height:48px; padding:11px 13px; }
+ .owner-add-booking-form .staff-modal-actions { grid-template-columns:1fr; gap:9px; }
+ .owner-add-booking-form .staff-modal-actions button { min-height:48px; }
+ .walkin-service-options { max-height:min(270px,36dvh); }
+}
+
+/* Keep the custom picker in document flow so it never clips inside the scrollable dialog. */
+.walkin-service-options { position:relative; top:auto; left:auto; right:auto; margin-top:8px; }
+.walkin-service-chevron { display:inline-block; width:10px; height:10px; border-right:2px solid #d4af37; border-bottom:2px solid #d4af37; transform:rotate(45deg) translateY(-3px); }
+.walkin-service-chevron.is-open { transform:rotate(225deg) translate(-2px,-1px); }
