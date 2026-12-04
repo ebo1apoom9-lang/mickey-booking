@@ -722,3 +722,14 @@
 .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table tbody tr:nth-child(even) th {
   background: #0E2418 !important;
 }
+/* FADE customer schedule - two complementary luxury grays */
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table tbody tr:nth-child(even) td,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table tbody tr:nth-child(even) th {
+  background: #252A27 !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table tbody th {
+  color: #A7ADA8 !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table tbody td {
+  border-color: rgba(167, 173, 168, .22) !important;
+}
