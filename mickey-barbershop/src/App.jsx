@@ -2474,9 +2474,6 @@ const renderStaffScheduleCell = (barber, hour) => {
                     <h3>{tr('ตารางเวลาของช่างทุกคน', 'All Barbers Schedule')}</h3>
                     <p>{tr('เลือกวันที่ แล้วกด OPEN ในคอลัมน์ช่างและเวลาที่ต้องการ จากนั้นเลือกบริการ', 'Choose a date, then tap OPEN in the selected barber’s column and time to choose a service.')}</p>
                   </div>
-                  <button type="button" className="schedule-refresh-button" onClick={loadPublicAvailability} disabled={availabilityLoading}>
-                    {availabilityLoading ? tr('กำลังโหลด...', 'Loading...') : tr('รีเฟรช', 'Refresh')}
-                  </button>
                 </div>
                 <div className="schedule-legend">
                   <span><i className="legend-open" />OPEN</span>
@@ -2531,6 +2528,11 @@ const renderStaffScheduleCell = (barber, hour) => {
                       {!barbers.length && <tr><td colSpan={1}>{tr('ไม่พบรายชื่อช่างที่เปิดใช้งาน', 'No active barbers found.')}</td></tr>}
                     </tbody>
                   </table>
+                </div>
+                <div className="schedule-refresh-footer">
+                  <button type="button" className="schedule-refresh-button" onClick={loadPublicAvailability} disabled={availabilityLoading}>
+                    {availabilityLoading ? tr('กำลังโหลด...', 'Loading...') : tr('รีเฟรช', 'Refresh')}
+                  </button>
                 </div>
               </div>
 
