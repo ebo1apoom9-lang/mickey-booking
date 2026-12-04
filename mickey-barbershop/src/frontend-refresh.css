@@ -2,8 +2,8 @@
   --lux-bg: #090909;
   --lux-panel: #141414;
   --lux-panel-soft: #191919;
-  --lux-line: rgba(212,175,55,.22);
-  --lux-gold: #d4af37;
+  --lux-line: rgba(200, 255, 0,.22);
+  --lux-gold: #C8FF00;
   --lux-gold-light: #f2d887;
   --lux-muted: #a49b8b;
   --lux-text: #f5f0e6;
@@ -55,7 +55,7 @@ input, select, textarea {
 input::placeholder, textarea::placeholder { color: #777064; }
 input:focus, select:focus, textarea:focus {
   border-color: var(--lux-gold) !important;
-  box-shadow: 0 0 0 3px rgba(212,175,55,.11);
+  box-shadow: 0 0 0 3px rgba(200, 255, 0,.11);
 }
 button:not(.text-button):not(.language-switch button):not(.shop-side-link) {
   border-radius: 8px;
@@ -65,13 +65,13 @@ button:not(.text-button):not(.language-switch button):not(.shop-side-link) {
 .customer-management .refresh-button, .customer-close-button {
   min-height: 44px; padding: 11px 20px;
   background: linear-gradient(135deg, #f2d887, #bd963b);
-  border: 1px solid #d4af37; color: #17130a; font-weight: 700;
-  box-shadow: 0 5px 18px rgba(212,175,55,.10);
+  border: 1px solid #C8FF00; color: #17130a; font-weight: 700;
+  box-shadow: 0 5px 18px rgba(200, 255, 0,.10);
 }
 .auth-card form button:hover:not(:disabled), .hero button:hover,
 .refresh-button:hover:not(:disabled), .schedule-refresh-button:hover:not(:disabled) {
   transform: translateY(-1px); filter: brightness(1.08);
-  box-shadow: 0 8px 24px rgba(212,175,55,.18);
+  box-shadow: 0 8px 24px rgba(200, 255, 0,.18);
 }
 .text-button, .auth-switch button { color: var(--lux-gold-light); }
 .staff-sidebar {
@@ -84,7 +84,7 @@ button:not(.text-button):not(.language-switch button):not(.shop-side-link) {
   border-radius: 8px; color: #c9c0af;
 }
 .staff-sidebar a:hover, .staff-sidebar button:hover {
-  color: var(--lux-gold-light); background: rgba(212,175,55,.08);
+  color: var(--lux-gold-light); background: rgba(200, 255, 0,.08);
 }
 .staff-sidebar a.active, .staff-sidebar button.active {
   color: #17130a; background: linear-gradient(110deg,#f0d582,#b58c36);
@@ -100,10 +100,10 @@ button:not(.text-button):not(.language-switch button):not(.shop-side-link) {
 .booking-summary { gap: 10px 18px; }
 .summary-row {
   background: rgba(255,255,255,.018);
-  border: 1px solid rgba(212,175,55,.12);
+  border: 1px solid rgba(200, 255, 0,.12);
   border-radius: 9px; padding: 17px 18px;
 }
-.summary-row:hover { background: rgba(212,175,55,.07); }
+.summary-row:hover { background: rgba(200, 255, 0,.07); }
 .summary-row span { color: var(--lux-muted); }
 .summary-row strong { color: var(--lux-gold-light); }
 .owner-table-wrap, .customer-history-wrap, .customer-schedule-scroll,
@@ -119,19 +119,19 @@ button:not(.text-button):not(.language-switch button):not(.shop-side-link) {
   border-bottom: 1px solid rgba(255,255,255,.07);
 }
 .owner-booking-table tbody tr:hover, .customer-history-table tbody tr:hover {
-  background: rgba(212,175,55,.055);
+  background: rgba(200, 255, 0,.055);
 }
 .customer-details-panel, .staff-booking-modal {
   background: linear-gradient(145deg,#201d16,#111);
-  border: 1px solid rgba(212,175,55,.35);
+  border: 1px solid rgba(200, 255, 0,.35);
   border-radius: 13px; box-shadow: 0 22px 70px rgba(0,0,0,.55);
 }
-.customer-detail-item { border-bottom-color: rgba(212,175,55,.13); }
+.customer-detail-item { border-bottom-color: rgba(200, 255, 0,.13); }
 .customer-detail-label { color: var(--lux-gold); }
 .customer-detail-value { color: var(--lux-text); }
 .schedule-slot.is-open {
   background: linear-gradient(135deg,#f2d887,#bd963b);
-  border-color: #d4af37; color: #17130a;
+  border-color: #C8FF00; color: #17130a;
 }
 .schedule-slot.is-busy { background: #252525; border-color: #3b3b3b; color: #8b8579; }
 .customer-shop.bbr-shop-layout { background: #0a0a0a; }
@@ -143,8 +143,8 @@ button:not(.text-button):not(.language-switch button):not(.shop-side-link) {
 .shop-products-panel, .shop-full-cart-items, .shop-order-summary {
   background: #141414; border-color: var(--lux-line); border-radius: 12px;
 }
-.shop-product-card { border-color: rgba(212,175,55,.16); border-radius: 10px; }
-.shop-product-card:hover { border-color: rgba(212,175,55,.55); }
+.shop-product-card { border-color: rgba(200, 255, 0,.16); border-radius: 10px; }
+.shop-product-card:hover { border-color: rgba(200, 255, 0,.55); }
 .shop-product-copy h3 { color: #f2ead9; }
 .shop-product-card-bottom strong, .shop-order-total strong { color: var(--lux-gold-light); }
 footer { border-color: var(--lux-line); }
@@ -211,7 +211,7 @@ footer { border-color: var(--lux-line); }
 .auth-message {
   position:fixed; right:22px; bottom:22px; z-index:1600;
   max-width:min(440px,calc(100vw - 32px)); padding:14px 18px;
-  border:1px solid rgba(212,175,55,.45); border-radius:10px;
+  border:1px solid rgba(200, 255, 0,.45); border-radius:10px;
   background:#17150f; color:#f4e6bf; box-shadow:0 16px 45px #0008;
 }
 .customer-main-nav {
@@ -248,7 +248,7 @@ footer { border-color: var(--lux-line); }
 .schedule-legend { display:flex; flex-wrap:wrap; gap:16px; margin:14px 0; color:#c8beaa; font-size:11px; }
 .schedule-legend span { display:inline-flex; align-items:center; gap:7px; }
 .schedule-legend i { width:9px; height:9px; display:inline-block; border-radius:3px; }
-.legend-open { background:#d4af37; }.legend-busy { background:#555; }.legend-closed { background:#191919; border:1px solid #555; }
+.legend-open { background:#C8FF00; }.legend-busy { background:#555; }.legend-closed { background:#191919; border:1px solid #555; }
 .customer-schedule-table { min-width:920px; border-collapse:separate; border-spacing:0; }
 .customer-schedule-table th { position:sticky; top:0; z-index:2; padding:13px 9px; background:#252116; color:#f2d887; }
 .customer-schedule-table td { padding:7px; border-bottom:1px solid #28251e; }
@@ -260,7 +260,7 @@ footer { border-color: var(--lux-line); }
 }
 .booking-modal, .staff-booking-modal, .staff-logout-dialog {
   background:linear-gradient(145deg,#201d16,#101010);
-  border:1px solid rgba(212,175,55,.42); border-radius:15px;
+  border:1px solid rgba(200, 255, 0,.42); border-radius:15px;
   box-shadow:0 28px 90px rgba(0,0,0,.68);
 }
 .booking-modal { width:min(540px,calc(100vw - 28px)); padding:30px; }
@@ -346,7 +346,7 @@ footer { border-color: var(--lux-line); }
 }
 .owner-kpi-card {
   min-width:0; display:flex; flex-direction:column; gap:7px;
-  padding:18px 19px; border:1px solid rgba(212,175,55,.2);
+  padding:18px 19px; border:1px solid rgba(200, 255, 0,.2);
   border-radius:12px; background:linear-gradient(145deg,#1c1a15,#111);
   box-shadow:0 10px 28px rgba(0,0,0,.16);
 }
@@ -365,20 +365,20 @@ footer { border-color: var(--lux-line); }
 .staff-schedule-table { width:100%; border-collapse:separate; border-spacing:0; }
 .staff-schedule-table th { position:sticky; top:0; z-index:3; color:#f2d887; background:#252116; }
 .staff-schedule-table tbody th { left:0; z-index:2; min-width:130px; text-align:left; }
-.staff-schedule-table td { min-width:92px; padding:6px; border-bottom:1px solid rgba(212,175,55,.10); }
-.staff-schedule-table tbody tr:hover { background:rgba(212,175,55,.035); }
+.staff-schedule-table td { min-width:92px; padding:6px; border-bottom:1px solid rgba(200, 255, 0,.10); }
+.staff-schedule-table tbody tr:hover { background:rgba(200, 255, 0,.035); }
 .staff-booking-cell {
   width:100%; min-height:62px; display:flex; flex-direction:column;
   align-items:flex-start; justify-content:center; gap:4px; padding:8px;
-  border:1px solid rgba(212,175,55,.28); border-radius:7px;
-  background:rgba(212,175,55,.09); color:#f2ead9; text-align:left; cursor:pointer;
+  border:1px solid rgba(200, 255, 0,.28); border-radius:7px;
+  background:rgba(200, 255, 0,.09); color:#f2ead9; text-align:left; cursor:pointer;
 }
 .staff-booking-cell strong { max-width:100%; overflow:hidden; color:#f5e5b6; font-size:11px; text-overflow:ellipsis; white-space:nowrap; }
 .staff-booking-cell small { max-width:100%; overflow:hidden; color:#b7ad9b; font-size:9px; text-overflow:ellipsis; white-space:nowrap; }
 .staff-booking-cell.status-completed { border-color:rgba(105,166,116,.45); background:rgba(55,115,67,.15); }
 .staff-booking-cell.status-completed strong { color:#b8e0bd; }
 .staff-booking-cell.status-in-progress { border-color:rgba(93,157,194,.5); background:rgba(43,105,143,.18); }
-.staff-booking-cell.status-checked-in { border-color:rgba(212,175,55,.55); background:rgba(212,175,55,.16); }
+.staff-booking-cell.status-checked-in { border-color:rgba(200, 255, 0,.55); background:rgba(200, 255, 0,.16); }
 .staff-booking-cell.status-cancelled, .staff-booking-cell.status-no-show { opacity:.55; }
 .staff-blocked-slot, .staff-day-off-slot {
   width:100%; min-height:56px; display:grid; place-items:center;
@@ -389,7 +389,7 @@ footer { border-color: var(--lux-line); }
 .staff-blocked-slot:hover { background:#2a2418; }
 .staff-day-off-slot { color:#766f63; background:#101010; }
 .staff-schedule-heading > div:first-child p { max-width:680px; color:#a49b8b; font-size:13px; }
-.customer-schedule-table tbody tr:hover { background:rgba(212,175,55,.035); }
+.customer-schedule-table tbody tr:hover { background:rgba(200, 255, 0,.035); }
 .customer-schedule-table tbody th { min-width:140px; color:#e8ddc4; }
 @media(max-width:700px) {
   .staff-schedule-table { min-width:950px; }
@@ -418,8 +418,8 @@ footer { border-color: var(--lux-line); }
     color:#111; font-weight:700;
   }
   .app-shell .booking-customer-nav .customer-sidebar-logout {
-    margin:12px 0 0; border:1px solid rgba(212,175,55,.55);
-    color:#d4af37; background:#17130c;
+    margin:12px 0 0; border:1px solid rgba(200, 255, 0,.55);
+    color:#C8FF00; background:#17130c;
   }
   .app-shell:has(.booking-customer-nav) .main {
     width:calc(100% - 225px); max-width:none; margin:0 0 0 225px;
@@ -596,7 +596,7 @@ body {
   box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
 }
 .summary-row:hover, .shop-product-card:hover {
-  background: rgba(212,175,55,.09);
+  background: rgba(200, 255, 0,.09);
   border-color: rgba(222,190,112,.42);
   transform: translateY(-2px);
 }
@@ -637,7 +637,7 @@ body {
 .staff-schedule-table tbody tr:hover,
 .owner-booking-table tbody tr:hover,
 .customer-history-table tbody tr:hover {
-  background: rgba(212,175,55,.075);
+  background: rgba(200, 255, 0,.075);
 }
 input, select, textarea,
 .auth-card input, .auth-card select, .auth-card textarea,

@@ -1,14 +1,14 @@
 /* FADE BARBER STUDIO — shared Modern Premium design system
    Central visual layer. Keep feature/layout rules in their existing stylesheets. */
 :root {
-  --fade-black: #0B0B0D;
-  --fade-charcoal: #1C1C1F;
-  --fade-gold: #D4AF37;
-  --fade-champagne: #E8D6A3;
+  --fade-black: #06110D;
+  --fade-charcoal: #2A2A2F;
+  --fade-gold: #C8FF00;
+  --fade-champagne: #E6EAE5;
   --fade-ivory: #F4F0E7;
   --fade-muted: #8A8780;
-  --fade-line: rgba(212,175,55,.22);
-  --fade-line-strong: rgba(212,175,55,.42);
+  --fade-line: rgba(200, 255, 0,.22);
+  --fade-line-strong: rgba(200, 255, 0,.42);
   --fade-surface-soft: rgba(255,255,255,.025);
   --fade-radius-sm: 8px;
   --fade-radius-md: 12px;
@@ -50,7 +50,7 @@
 .app-shell .auth-card,
 .app-shell .staff-booking-modal,
 .app-shell .staff-logout-dialog {
-  background: linear-gradient(155deg, #1C1C1F 0%, #0B0B0D 100%);
+  background: linear-gradient(155deg, #2A2A2F 0%, #06110D 100%);
   box-shadow: var(--fade-shadow);
 }
 .app-shell button,
@@ -73,7 +73,7 @@
 .app-shell input:focus,
 .app-shell select:focus,
 .app-shell textarea:focus {
-  outline: 2px solid rgba(212,175,55,.22);
+  outline: 2px solid rgba(200, 255, 0,.22);
   outline-offset: 1px;
   border-color: var(--fade-gold);
 }
@@ -90,7 +90,7 @@
 }
 .app-shell .staff-sidebar a.active {
   border-color: var(--fade-line-strong);
-  background: linear-gradient(100deg, rgba(212,175,55,.15), rgba(212,175,55,.035));
+  background: linear-gradient(100deg, rgba(200, 255, 0,.15), rgba(200, 255, 0,.035));
   box-shadow: inset 3px 0 0 var(--fade-gold);
 }
 .app-shell .staff-sidebar .sidebar-brand {
@@ -102,7 +102,7 @@
 }
 .app-shell .staff-schedule-table thead th,
 .app-shell .customer-schedule-table thead th {
-  background: #1C1C1F;
+  background: #2A2A2F;
   color: var(--fade-champagne);
   border-color: var(--fade-line);
 }
@@ -121,13 +121,13 @@
 .app-shell .staff-open-slot {
   border-color: var(--fade-line-strong);
   color: var(--fade-champagne);
-  background: rgba(212,175,55,.075);
+  background: rgba(200, 255, 0,.075);
 }
 .app-shell .staff-booking-cell:hover,
 .app-shell .staff-open-slot:hover:not(:disabled) {
   border-color: var(--fade-gold);
   color: var(--fade-ivory);
-  background: rgba(212,175,55,.16);
+  background: rgba(200, 255, 0,.16);
 }
 .app-shell .staff-day-off-slot {
   border-color: rgba(138,135,128,.3);
@@ -160,13 +160,13 @@
 .app-shell:not(:has(.staff-sidebar)) .unified-booking-card {
   border-color: var(--fade-line);
   border-radius: var(--fade-radius-lg);
-  background: linear-gradient(155deg, #1C1C1F 0%, #0B0B0D 100%);
+  background: linear-gradient(155deg, #2A2A2F 0%, #06110D 100%);
   box-shadow: var(--fade-shadow);
 }
 .app-shell:not(:has(.staff-sidebar)) .customer-main-nav {
   border: 1px solid var(--fade-line);
   border-radius: var(--fade-radius-lg);
-  background: rgba(11,11,13,.97);
+  background: rgba(6, 17, 13,.97);
   box-shadow: 0 12px 34px rgba(0,0,0,.25);
 }
 .app-shell:not(:has(.staff-sidebar)) .customer-main-nav button,
@@ -192,7 +192,7 @@
   color: var(--fade-champagne);
 }
 .app-shell:not(:has(.staff-sidebar)) .customer-main-nav .customer-sidebar-logout:hover {
-  background: rgba(212,175,55,.12);
+  background: rgba(200, 255, 0,.12);
   color: var(--fade-champagne);
 }
 .app-shell:not(:has(.staff-sidebar)) .auth-card button,
@@ -225,7 +225,7 @@
 .customer-shop .shop-order-summary,
 .customer-shop .shop-cart-item {
   border-radius: var(--fade-radius-md);
-  background: linear-gradient(155deg, #1C1C1F, #101012);
+  background: linear-gradient(155deg, #2A2A2F, #101012);
 }
 .customer-shop .shop-product-card h2,
 .customer-shop .shop-product-card h3,
@@ -245,7 +245,7 @@
 .customer-shop input:focus,
 .customer-shop select:focus,
 .customer-shop textarea:focus {
-  outline: 2px solid rgba(212,175,55,.22);
+  outline: 2px solid rgba(200, 255, 0,.22);
   border-color: var(--fade-gold);
 }
 @media (max-width: 900px) {
@@ -286,7 +286,7 @@
   padding: 10px;
   border: 1px solid var(--fade-line-strong);
   border-radius: 10px;
-  background: linear-gradient(145deg, #1C1C1F, #0B0B0D);
+  background: linear-gradient(145deg, #2A2A2F, #06110D);
   color: var(--fade-champagne);
   box-shadow: 0 8px 22px rgba(0,0,0,.28);
   cursor: pointer;
@@ -352,7 +352,7 @@
     padding: 22px 18px;
     border: 1px solid var(--fade-line-strong);
     border-radius: 16px;
-    background: linear-gradient(155deg, #1C1C1F 0%, #0B0B0D 100%);
+    background: linear-gradient(155deg, #2A2A2F 0%, #06110D 100%);
     box-shadow: 0 24px 70px rgba(0,0,0,.62);
     animation: fadeSidebarIn .28s cubic-bezier(.2,.8,.2,1) both;
   }
@@ -397,7 +397,7 @@
   --cx-gold: var(--fade-gold);
   --cx-gold-soft: var(--fade-champagne);
   --cx-ink: var(--fade-black);
-  --cx-panel: rgba(28, 28, 31, .94);
+  --cx-panel: rgba(42, 42, 47, .94);
   --cx-line: var(--fade-line);
   --lux-bg: var(--fade-black);
   --lux-panel: var(--fade-charcoal);
@@ -411,7 +411,7 @@
 }
 html { background: var(--fade-black); }
 body {
-  background: radial-gradient(ellipse at 50% -20%, rgba(212,175,55,.075) 0, var(--fade-black) 48rem), var(--fade-black);
+  background: radial-gradient(ellipse at 50% -20%, rgba(200, 255, 0,.075) 0, var(--fade-black) 48rem), var(--fade-black);
   color: var(--fade-ivory);
 }
 ::selection { color: var(--fade-black); background: var(--fade-champagne); }
@@ -431,7 +431,7 @@ select:focus-visible, textarea:focus-visible {
 .app-shell .app-header,
 .app-shell .header {
   color: var(--fade-ivory);
-  background: rgba(11,11,13,.96);
+  background: rgba(6, 17, 13,.96);
   border-color: var(--fade-line);
   backdrop-filter: blur(14px);
 }
@@ -484,7 +484,7 @@ select:focus-visible, textarea:focus-visible {
 .app-shell .staff-sidebar {
   color: var(--fade-ivory);
   border-color: var(--fade-line);
-  background: linear-gradient(155deg, #1C1C1F 0%, #0B0B0D 100%);
+  background: linear-gradient(155deg, #2A2A2F 0%, #06110D 100%);
 }
 .app-shell .staff-sidebar a,
 .app-shell .staff-sidebar button {
@@ -495,7 +495,7 @@ select:focus-visible, textarea:focus-visible {
 .app-shell .staff-sidebar a.active {
   color: var(--fade-gold);
   border-color: var(--fade-line-strong);
-  background: linear-gradient(100deg, rgba(212,175,55,.15), rgba(212,175,55,.035));
+  background: linear-gradient(100deg, rgba(200, 255, 0,.15), rgba(200, 255, 0,.035));
 }
 .app-shell .staff-sidebar a.active {
   box-shadow: inset 3px 0 0 var(--fade-gold);
@@ -510,7 +510,7 @@ select:focus-visible, textarea:focus-visible {
 .app-shell .customer-main-nav {
   color: var(--fade-ivory);
   border-color: var(--fade-line);
-  background: linear-gradient(155deg, rgba(28,28,31,.98), rgba(11,11,13,.98));
+  background: linear-gradient(155deg, rgba(42, 42, 47,.98), rgba(6, 17, 13,.98));
 }
 .app-shell .booking-customer-nav::after { color: var(--fade-muted); }
 .app-shell .booking-customer-nav a,
@@ -553,7 +553,7 @@ select:focus-visible, textarea:focus-visible {
 .customer-shop .shop-cart-drawer,
 .customer-shop .shop-detail-modal {
   color: var(--fade-ivory);
-  background: linear-gradient(155deg, #1C1C1F 0%, #0B0B0D 100%);
+  background: linear-gradient(155deg, #2A2A2F 0%, #06110D 100%);
   border-color: var(--fade-line);
 }
 .customer-shop .shop-logo,
@@ -563,7 +563,7 @@ select:focus-visible, textarea:focus-visible {
 .customer-shop .shop-side-link:hover {
   color: var(--fade-champagne);
   border-color: var(--fade-line);
-  background: rgba(212,175,55,.09);
+  background: rgba(200, 255, 0,.09);
 }
 .customer-shop .shop-side-link.active {
   color: var(--fade-black);
@@ -602,7 +602,7 @@ select:focus-visible, textarea:focus-visible {
 .app-shell .staff-schedule-table thead th,
 .app-shell .customer-schedule-table thead th {
   color: var(--fade-champagne);
-  background: #1C1C1F;
+  background: #2A2A2F;
   border-color: var(--fade-line);
 }
 .app-shell .staff-schedule-table td,
@@ -613,13 +613,13 @@ select:focus-visible, textarea:focus-visible {
 .app-shell .staff-open-slot {
   color: var(--fade-champagne);
   border-color: var(--fade-line-strong);
-  background: rgba(212,175,55,.075);
+  background: rgba(200, 255, 0,.075);
 }
 .app-shell .staff-booking-cell:hover,
 .app-shell .staff-open-slot:hover:not(:disabled) {
   color: var(--fade-ivory);
   border-color: var(--fade-gold);
-  background: rgba(212,175,55,.16);
+  background: rgba(200, 255, 0,.16);
 }
 
 /* Consistent responsive behavior while retaining each role's existing template. */
@@ -651,7 +651,7 @@ select:focus-visible, textarea:focus-visible {
     border-radius: var(--fade-radius-md);
   }
   .customer-shop .shop-sidebar {
-    background: linear-gradient(155deg, #1C1C1F 0%, #0B0B0D 100%);
+    background: linear-gradient(155deg, #2A2A2F 0%, #06110D 100%);
   }
 }
 @media (max-width: 420px) {
@@ -679,7 +679,7 @@ select:focus-visible, textarea:focus-visible {
   .app-shell .booking-customer-nav,
   .customer-shop .shop-customer-nav { display:flex !important; flex-direction:column !important; align-items:stretch !important; gap:7px !important; width:100%; max-width:100%; box-sizing:border-box; }
   .app-shell .booking-customer-nav .customer-mobile-menu-toggle,
-  .customer-shop .shop-customer-nav .customer-mobile-menu-toggle { display:flex !important; align-items:center; justify-content:flex-start; gap:12px; width:100%; min-height:46px; padding:10px 14px; border:1px solid var(--fade-gold); border-radius:10px; background:rgba(212,175,55,.08); color:var(--fade-champagne); font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+  .customer-shop .shop-customer-nav .customer-mobile-menu-toggle { display:flex !important; align-items:center; justify-content:flex-start; gap:12px; width:100%; min-height:46px; padding:10px 14px; border:1px solid var(--fade-gold); border-radius:10px; background:rgba(200, 255, 0,.08); color:var(--fade-champagne); font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
   .customer-hamburger { display:inline-flex; width:20px; height:16px; flex-direction:column; justify-content:space-between; }
   .customer-hamburger i { display:block; width:20px; height:2px; border-radius:2px; background:var(--fade-gold); transition:transform .22s ease, opacity .18s ease; }
   .customer-mobile-menu-toggle[aria-expanded="true"] .customer-hamburger i:first-child { transform:translateY(7px) rotate(45deg); }
@@ -788,9 +788,9 @@ select:focus-visible, textarea:focus-visible {
   gap: 18px;
   width: min(100%, 560px);
   padding: 26px;
-  border: 1px solid rgba(212, 175, 55, 0.28);
+  border: 1px solid rgba(200, 255, 0, 0.28);
   border-radius: 18px;
-  background: linear-gradient(145deg, rgba(28, 28, 31, 0.96), rgba(11, 11, 13, 0.98));
+  background: linear-gradient(145deg, rgba(42, 42, 47, 0.96), rgba(6, 17, 13, 0.98));
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.24);
 }
 
@@ -799,10 +799,10 @@ select:focus-visible, textarea:focus-visible {
   place-items: center;
   width: 76px;
   height: 76px;
-  border: 1px solid #d4af37;
+  border: 1px solid #C8FF00;
   border-radius: 50%;
-  color: #e8d6a3;
-  background: #1c1c1f;
+  color: #E6EAE5;
+  background: #2A2A2F;
   font-size: 30px;
   font-weight: 700;
 }
@@ -810,7 +810,7 @@ select:focus-visible, textarea:focus-visible {
 .app-shell .staff-account-card label {
   display: grid;
   gap: 8px;
-  color: #e8d6a3;
+  color: #E6EAE5;
   font-size: 13px;
   letter-spacing: 0.02em;
 }
@@ -819,10 +819,10 @@ select:focus-visible, textarea:focus-visible {
   width: 100%;
   min-height: 46px;
   padding: 11px 13px;
-  border: 1px solid rgba(232, 214, 163, 0.2);
+  border: 1px solid rgba(230, 234, 229, 0.2);
   border-radius: 10px;
   color: #f7f3e8;
-  background: #0b0b0d;
+  background: #06110D;
 }
 
 .app-shell .staff-account-card input:disabled {
@@ -839,33 +839,33 @@ select:focus-visible, textarea:focus-visible {
 
 /* FADE Walk-in Booking - premium responsive modal */
 .staff-booking-overlay { z-index:1800; padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom)); background:rgba(3,3,3,.82); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
-.owner-walkin-modal { width:min(560px,100%); max-height:min(90dvh,820px); padding:30px 28px 26px; overflow-x:hidden; border:1px solid rgba(212,175,55,.38); border-radius:22px; background:radial-gradient(ellipse at 100% 0%,rgba(212,175,55,.09),transparent 42%),linear-gradient(155deg,#1b1a17 0%,#101010 58%,#0b0b0d 100%); box-shadow:0 30px 90px rgba(0,0,0,.72),inset 0 1px rgba(255,255,255,.035); }
-.owner-walkin-modal > .gold-text { display:block; margin:0 44px 8px 0; color:#d4af37; font-size:11px; font-weight:800; letter-spacing:.2em; }
+.owner-walkin-modal { width:min(560px,100%); max-height:min(90dvh,820px); padding:30px 28px 26px; overflow-x:hidden; border:1px solid rgba(200, 255, 0,.38); border-radius:22px; background:radial-gradient(ellipse at 100% 0%,rgba(200, 255, 0,.09),transparent 42%),linear-gradient(155deg,#1b1a17 0%,#101010 58%,#06110D 100%); box-shadow:0 30px 90px rgba(0,0,0,.72),inset 0 1px rgba(255,255,255,.035); }
+.owner-walkin-modal > .gold-text { display:block; margin:0 44px 8px 0; color:#C8FF00; font-size:11px; font-weight:800; letter-spacing:.2em; }
 .owner-walkin-modal h2 { margin:0 42px 22px 0; color:#f0dfb0; font-size:clamp(23px,4vw,30px); line-height:1.18; letter-spacing:-.025em; }
-.owner-walkin-modal .staff-modal-close { top:18px; right:18px; display:grid; place-items:center; width:38px; height:38px; border:1px solid rgba(212,175,55,.28); border-radius:50%; background:rgba(212,175,55,.07); color:#e8d6a3; font-size:22px; line-height:1; transition:background .18s ease,transform .18s ease; }
-.owner-walkin-modal .staff-modal-close:hover { background:rgba(212,175,55,.16); transform:rotate(90deg); }
+.owner-walkin-modal .staff-modal-close { top:18px; right:18px; display:grid; place-items:center; width:38px; height:38px; border:1px solid rgba(200, 255, 0,.28); border-radius:50%; background:rgba(200, 255, 0,.07); color:#E6EAE5; font-size:22px; line-height:1; transition:background .18s ease,transform .18s ease; }
+.owner-walkin-modal .staff-modal-close:hover { background:rgba(200, 255, 0,.16); transform:rotate(90deg); }
 .owner-add-booking-form { display:grid; grid-template-columns:1fr 1fr; gap:16px; padding:0; border:0; background:transparent; }
 .owner-add-booking-form > label { display:grid; align-content:start; gap:8px; min-width:0; color:#d8c89f; font-size:12px; font-weight:650; letter-spacing:.025em; }
 .owner-add-booking-form > label:nth-child(1),.owner-add-booking-form > label:nth-child(2),.owner-add-booking-form > label:nth-child(3),.owner-add-booking-form > label.walkin-service-field,.owner-add-booking-form > label:nth-last-of-type(1) { grid-column:1/-1; }
-.owner-add-booking-form input,.owner-add-booking-form select,.owner-add-booking-form .walkin-service-trigger { box-sizing:border-box; width:100%; min-height:52px; padding:13px 15px; border:1px solid rgba(212,175,55,.28); border-radius:12px; background:#0d0d0f; color:#f4eddd; font-size:14px; outline:none; transition:border-color .18s ease,box-shadow .18s ease,background .18s ease; }
-.owner-add-booking-form input:focus,.owner-add-booking-form select:focus,.owner-add-booking-form .walkin-service-trigger:focus-visible { border-color:#d4af37; box-shadow:0 0 0 3px rgba(212,175,55,.12); }
+.owner-add-booking-form input,.owner-add-booking-form select,.owner-add-booking-form .walkin-service-trigger { box-sizing:border-box; width:100%; min-height:52px; padding:13px 15px; border:1px solid rgba(200, 255, 0,.28); border-radius:12px; background:#0d0d0f; color:#f4eddd; font-size:14px; outline:none; transition:border-color .18s ease,box-shadow .18s ease,background .18s ease; }
+.owner-add-booking-form input:focus,.owner-add-booking-form select:focus,.owner-add-booking-form .walkin-service-trigger:focus-visible { border-color:#C8FF00; box-shadow:0 0 0 3px rgba(200, 255, 0,.12); }
 .owner-add-booking-form input::placeholder { color:#77736a; }
 .walkin-service-picker { position:relative; width:100%; }
 .owner-add-booking-form .walkin-service-trigger { display:flex; align-items:center; justify-content:space-between; gap:14px; text-align:left; cursor:pointer; }
 .walkin-service-trigger-copy { display:grid; gap:4px; min-width:0; }
 .walkin-service-trigger-copy strong { overflow:hidden; color:#f1e5c7; font-size:14px; font-weight:700; text-overflow:ellipsis; white-space:nowrap; }
 .walkin-service-trigger-copy small { color:#a99c7e; font-size:11px; font-weight:500; }
-.walkin-service-chevron { color:#d4af37; font-size:23px; transition:transform .18s ease; }
+.walkin-service-chevron { color:#C8FF00; font-size:23px; transition:transform .18s ease; }
 .walkin-service-chevron.is-open { transform:rotate(180deg); }
-.walkin-service-options { position:absolute; z-index:5; top:calc(100% + 8px); left:0; right:0; max-height:min(310px,42dvh); overflow:auto; padding:6px; border:1px solid rgba(212,175,55,.34); border-radius:14px; background:linear-gradient(160deg,#201d16,#101010); box-shadow:0 18px 42px rgba(0,0,0,.62); overscroll-behavior:contain; }
+.walkin-service-options { position:absolute; z-index:5; top:calc(100% + 8px); left:0; right:0; max-height:min(310px,42dvh); overflow:auto; padding:6px; border:1px solid rgba(200, 255, 0,.34); border-radius:14px; background:linear-gradient(160deg,#201d16,#101010); box-shadow:0 18px 42px rgba(0,0,0,.62); overscroll-behavior:contain; }
 .walkin-service-option { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-height:58px; padding:10px 12px; border:0; border-bottom:1px solid rgba(255,255,255,.06); border-radius:9px; background:transparent; color:#eee6d4; text-align:left; cursor:pointer; }
 .walkin-service-option:last-child { border-bottom:0; }
 .walkin-service-option > span { display:grid; gap:4px; min-width:0; }
 .walkin-service-option strong { color:#f1e5c7; font-size:13px; font-weight:650; }
 .walkin-service-option small { color:#969084; font-size:11px; }
 .walkin-service-option b { flex:none; color:#e3c46e; font-size:13px; font-weight:750; }
-.walkin-service-option:hover,.walkin-service-option.is-selected { background:rgba(212,175,55,.1); }
-.walkin-service-option.is-selected { box-shadow:inset 2px 0 #d4af37; }
+.walkin-service-option:hover,.walkin-service-option.is-selected { background:rgba(200, 255, 0,.1); }
+.walkin-service-option.is-selected { box-shadow:inset 2px 0 #C8FF00; }
 .owner-add-booking-form .staff-modal-actions { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:4px; }
 .owner-add-booking-form .staff-modal-actions button { min-height:50px; border-radius:12px; font-size:13px; font-weight:750; letter-spacing:.02em; }
 .owner-add-booking-form .staff-modal-actions button[type="submit"] { border:1px solid #c69f3c; background:linear-gradient(120deg,#f0d47f,#c49a36); color:#17130a; box-shadow:0 7px 20px rgba(196,154,54,.16); }
@@ -887,13 +887,13 @@ select:focus-visible, textarea:focus-visible {
 
 /* Keep the custom picker in document flow so it never clips inside the scrollable dialog. */
 .walkin-service-options { position:relative; top:auto; left:auto; right:auto; margin-top:8px; }
-.walkin-service-chevron { display:inline-block; width:10px; height:10px; border-right:2px solid #d4af37; border-bottom:2px solid #d4af37; transform:rotate(45deg) translateY(-3px); }
+.walkin-service-chevron { display:inline-block; width:10px; height:10px; border-right:2px solid #C8FF00; border-bottom:2px solid #C8FF00; transform:rotate(45deg) translateY(-3px); }
 .walkin-service-chevron.is-open { transform:rotate(225deg) translate(-2px,-1px); }
 
 
 /* Minimal Schedule Actions card - Owner and Barber */
-.schedule-action-modal { width:min(440px,100%); padding:26px 24px 22px; border:1px solid rgba(212,175,55,.28); border-radius:18px; background:linear-gradient(155deg,#191817,#101010 72%); box-shadow:0 22px 64px rgba(0,0,0,.58); }
-.schedule-action-modal > .gold-text { display:block; margin:0 0 9px; color:#d4af37; font-size:10px; font-weight:750; letter-spacing:.19em; }
+.schedule-action-modal { width:min(440px,100%); padding:26px 24px 22px; border:1px solid rgba(200, 255, 0,.28); border-radius:18px; background:linear-gradient(155deg,#191817,#101010 72%); box-shadow:0 22px 64px rgba(0,0,0,.58); }
+.schedule-action-modal > .gold-text { display:block; margin:0 0 9px; color:#C8FF00; font-size:10px; font-weight:750; letter-spacing:.19em; }
 .schedule-action-modal h2 { margin:0 0 8px; color:#f0dfb0; font-size:24px; line-height:1.2; }
 .schedule-action-modal .schedule-action-time { margin:0; padding:0 0 19px; border:0; color:#96918a; font-size:14px; }
 .schedule-action-buttons { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
@@ -910,7 +910,59 @@ select:focus-visible, textarea:focus-visible {
  .schedule-action-buttons button { min-height:46px; }
 }
 
-.schedule-action-modal .schedule-action-close { position:absolute; top:14px; right:14px; display:grid; place-items:center; width:34px; height:34px; padding:0; border:1px solid rgba(212,175,55,.25); border-radius:50%; background:rgba(212,175,55,.06); color:#e8d6a3; font-size:23px; line-height:1; cursor:pointer; }
-.schedule-action-modal .schedule-action-close:hover { background:rgba(212,175,55,.15); }
+.schedule-action-modal .schedule-action-close { position:absolute; top:14px; right:14px; display:grid; place-items:center; width:34px; height:34px; padding:0; border:1px solid rgba(200, 255, 0,.25); border-radius:50%; background:rgba(200, 255, 0,.06); color:#E6EAE5; font-size:23px; line-height:1; cursor:pointer; }
+.schedule-action-modal .schedule-action-close:hover { background:rgba(200, 255, 0,.15); }
 .schedule-action-modal > .gold-text { padding-right:42px; }
 @media(max-width:600px) { .schedule-action-modal .schedule-action-close { top:11px; right:11px; width:32px; height:32px; } }
+
+/* Responsive barber avatar editor */
+.app-shell .staff-avatar-editor {
+  display:flex; align-items:center; gap:20px; min-width:0;
+  padding:18px; border:1px solid rgba(200, 255, 0,.2); border-radius:14px;
+  background:rgba(200, 255, 0,.045);
+}
+.app-shell .staff-account-avatar {
+  flex:0 0 104px; width:104px; height:104px; overflow:hidden;
+  display:grid; place-items:center; border:2px solid #C8FF00;
+  border-radius:50%; color:#E6EAE5; background:#2A2A2F;
+  font-size:34px; font-weight:600;
+}
+.app-shell .staff-account-avatar img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
+.app-shell .staff-avatar-controls { display:grid; justify-items:start; gap:9px; min-width:0; }
+.app-shell .staff-avatar-upload-button {
+  display:inline-flex !important; align-items:center; justify-content:center;
+  min-height:42px; padding:0 17px; border:1px solid #C8FF00;
+  border-radius:9px; color:#17130b !important; background:linear-gradient(135deg,#E6EAE5,#C8FF00);
+  font-size:12px !important; font-weight:700; cursor:pointer;
+}
+.app-shell .staff-avatar-file-input { position:absolute !important; width:1px !important; height:1px !important; overflow:hidden !important; clip:rect(0,0,0,0) !important; white-space:nowrap !important; }
+.app-shell .staff-avatar-controls small { color:#9c9588; font-size:11px; line-height:1.6; }
+@media (min-width:641px) and (max-width:1024px) {
+  .app-shell .staff-account-section { width:min(100%,720px); }
+  .app-shell .staff-account-card { width:100%; padding:clamp(20px,3vw,28px); }
+  .app-shell .staff-avatar-editor { gap:18px; }
+}
+@media (max-width:640px) {
+  .app-shell .staff-avatar-editor { align-items:center; flex-direction:column; text-align:center; padding:17px 12px; }
+  .app-shell .staff-account-avatar { flex-basis:92px; width:92px; height:92px; font-size:30px; }
+  .app-shell .staff-avatar-controls { justify-items:center; width:100%; }
+  .app-shell .staff-avatar-upload-button { width:min(100%,260px); box-sizing:border-box; }
+  .app-shell .staff-account-card { width:100%; box-sizing:border-box; }
+}
+
+/* Customer-facing barber identity: optional profile photo, view-only */
+.app-shell .customer-barber-heading { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; min-width:78px; padding:7px 4px; white-space:normal; }
+.app-shell .customer-barber-heading img,.app-shell .customer-barber-avatar-fallback { width:54px; height:54px; flex:0 0 54px; border-radius:50%; object-fit:cover; object-position:center; border:1px solid rgba(200, 255, 0,.55); background:#242326; }
+.app-shell .customer-barber-avatar-fallback { display:inline-flex; align-items:center; justify-content:center; color:#E6EAE5; font-size:20px; font-weight:700; }
+.app-shell .customer-barber-heading > span:last-child { display:block; max-width:110px; overflow-wrap:anywhere; text-align:center; font-size:12px; line-height:1.3; }
+.app-shell .customer-barber-picker { display:grid; grid-template-columns:repeat(auto-fit,minmax(112px,1fr)); gap:10px; margin-top:9px; }
+.app-shell .customer-barber-option { display:flex; min-width:0; min-height:116px; flex-direction:column; align-items:center; justify-content:center; gap:7px; padding:12px 8px; border:1px solid rgba(230, 234, 229,.2); border-radius:12px; color:#f3eee3; background:#171719; cursor:pointer; transition:border-color .18s,background .18s; }
+.app-shell .customer-barber-option img,.app-shell .customer-barber-option .customer-barber-avatar-fallback { display:block; width:62px; height:62px; flex:0 0 62px; border-radius:50%; object-fit:cover; object-position:center; border:1px solid rgba(200, 255, 0,.55); background:#242326; }
+.app-shell .customer-barber-option .customer-barber-avatar-fallback { display:flex; align-items:center; justify-content:center; color:#E6EAE5; font-size:22px; font-weight:700; }
+.app-shell .customer-barber-option > span:not(.customer-barber-avatar-fallback) { max-width:100%; font-size:12px; line-height:1.35; overflow-wrap:anywhere; }
+.app-shell .customer-barber-option small { color:#aaa294; font-size:10px; }
+.app-shell .customer-barber-option.is-selected { border-color:#C8FF00; background:rgba(200, 255, 0,.1); box-shadow:inset 0 0 0 1px rgba(200, 255, 0,.2); }
+.app-shell .staff-avatar-remove-button { border:0; padding:4px 0; color:#c9a95d; background:transparent; font-size:11px; cursor:pointer; }
+.app-shell .staff-avatar-remove-button:disabled { opacity:.5; cursor:wait; }
+@media (min-width:641px) and (max-width:1024px) { .app-shell .customer-barber-picker { grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:12px; } .app-shell .customer-barber-option { min-height:124px; } }
+@media (max-width:640px) { .app-shell .customer-barber-heading img,.app-shell .customer-barber-heading .customer-barber-avatar-fallback { width:42px; height:42px; flex-basis:42px; } .app-shell .customer-barber-picker { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .app-shell .customer-barber-option { min-height:108px; padding:10px 6px; } .app-shell .customer-barber-option img,.app-shell .customer-barber-option .customer-barber-avatar-fallback { width:56px; height:56px; flex-basis:56px; } }

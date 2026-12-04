@@ -301,3 +301,230 @@ body {
   .app-shell .unified-booking-controls { gap: 12px; }
   .app-shell .staff-sidebar { gap: 6px; }
 }
+
+/* Final consistency pass — extend Quiet Luxury to every customer/shop surface. */
+:root {
+  --fade-black:#06110D;
+  --fade-bio-black:#06110D;
+  --fade-charcoal:#2A2A2F;
+  --fade-slate:#6B7280;
+  --fade-lime:#C8FF00;
+  --fade-gold:#C8FF00;
+  --fade-champagne:#E6EAE5;
+  --motion-gold:#C8FF00;
+}
+html, body, #root { min-height:100%; background:#06110D; color:#F4F5F2; }
+.app-shell, .customer-shop {
+  color:#F4F5F2;
+  background:#06110D;
+}
+.app-shell :where(.hero,.auth-card,.customer-account-dashboard,.booking-history,
+  .customer-schedule-card,.unified-booking-card,.owner-kpi-card,.owner-reports-section,
+  .stock-page,.products-page,.customer-details-panel,.customer-management,
+  .staff-dayoff-manager,.today-overview,.staff-booking-details) {
+  color:#F4F5F2;
+  background-color:rgba(42,42,47,.34);
+  border-color:rgba(164,170,165,.18);
+  box-shadow:0 10px 26px rgba(0,0,0,.18);
+}
+.app-shell :where(.gold-text,.booking-modal-time,.owner-kpi-card strong,
+  .summary-row strong,.unified-selected-time strong) { color:#C8FF00 !important; }
+.app-shell :where(.app-header,.staff-sidebar,.customer-main-nav,
+  .customer-main-nav button,.language-switch,.booking-modal,.staff-booking-modal,
+  .staff-logout-dialog,.booking-success,.booking-duration-notice) {
+  border-color:rgba(164,170,165,.22);
+}
+.app-shell .customer-main-nav,
+.customer-shop .shop-customer-nav,
+.customer-shop .shop-sidebar {
+  background:rgba(18,24,20,.96);
+  border-color:rgba(164,170,165,.2);
+}
+.app-shell .customer-main-nav button,
+.customer-shop .shop-customer-nav button {
+  color:#DCE2DC;
+  background:rgba(255,255,255,.025);
+  border-color:rgba(164,170,165,.18);
+}
+.app-shell .customer-main-nav button.active,
+.app-shell .customer-main-nav button:hover,
+.customer-shop .shop-customer-nav button.active,
+.customer-shop .shop-customer-nav button:hover {
+  color:#10150B;
+  background:#C8FF00;
+  border-color:#C8FF00;
+}
+.app-shell :where(button:not(.schedule-slot):not(.staff-open-slot):not(.customer-barber-option):not(.secondary):not(.text-button)) {
+  box-shadow:none;
+}
+.app-shell :where(button[type=submit],.booking-modal-actions button:last-child,
+  .auth-card button[type=submit],.customer-account-dashboard > button,
+  .schedule-action-add,.shop-primary-button,.shop-checkout-button) {
+  color:#10150B;
+  background:#C8FF00;
+  border:1px solid #C8FF00;
+  font-weight:650;
+}
+.app-shell :where(button.secondary,.text-button,.booking-modal-close,.staff-modal-close,
+  .customer-sidebar-logout) {
+  color:#E4E9E4;
+  background:transparent;
+  border:1px solid rgba(164,170,165,.28);
+}
+.app-shell :where(input,select,textarea),
+.customer-shop :where(input,select,textarea) {
+  color:#F4F5F2;
+  background:rgba(6,17,13,.25) !important;
+  border:1px solid rgba(164,170,165,.3);
+}
+.app-shell input[type=date] { background:transparent !important; }
+.app-shell :where(table,th,td), .customer-shop :where(table,th,td) {
+  border-color:rgba(164,170,165,.16);
+}
+.app-shell :where(thead th) { color:#E6EAE5; background:#171D19; }
+.app-shell :where(.customer-history-table,.staff-schedule-table,.customer-schedule-table) tbody td {
+  color:#DDE3DD;
+}
+.app-shell :where(.booking-modal,.staff-booking-modal,.staff-logout-dialog,
+  .booking-success,.booking-duration-notice) {
+  color:#F4F5F2;
+  background:#111914;
+  border-color:rgba(164,170,165,.26);
+  box-shadow:0 18px 46px rgba(0,0,0,.34);
+}
+.app-shell .booking-modal-backdrop,
+.app-shell .staff-booking-overlay,
+.app-shell .staff-logout-overlay { background:rgba(0,0,0,.62); }
+.customer-shop {
+  --shop-accent:#C8FF00;
+  --shop-text:#F4F5F2;
+  --shop-muted:#A4AAA5;
+}
+.customer-shop :where(.shop-product-card,.shop-full-cart-items,.shop-order-summary,
+  .shop-cart-item,.shop-page-heading,.shop-products-panel,.shop-cart-drawer,
+  .shop-detail-modal) {
+  color:#F4F5F2;
+  background:rgba(42,42,47,.34);
+  border-color:rgba(164,170,165,.18);
+  box-shadow:0 10px 26px rgba(0,0,0,.18);
+}
+.customer-shop :where(h1,h2,h3,h4) { color:#F4F5F2; }
+.customer-shop :where(p,small,.muted) { color:#A4AAA5; }
+.customer-shop :where(.shop-product-card button,.shop-primary-button,.shop-checkout-button) {
+  color:#10150B;
+  background:#C8FF00;
+  border-color:#C8FF00;
+}
+.customer-shop :where(.shop-customer-nav button.active) {
+  color:#10150B;
+  background:#C8FF00;
+}
+.app-shell :where(.staff-page-skeleton,.skeleton-panel,.skeleton-kpi) {
+  border-color:rgba(164,170,165,.16);
+  background-color:#171D19;
+}
+.app-shell :where(.schedule-slot.is-open,.staff-open-slot) {
+  color:#C8FF00;
+  background:rgba(200,255,0,.055);
+  border-color:rgba(200,255,0,.28);
+}
+.app-shell :where(.schedule-slot.is-selected,.schedule-slot.is-open:hover,
+  .staff-open-slot:hover:not(:disabled)) {
+  color:#10150B;
+  background:#C8FF00;
+  border-color:#C8FF00;
+}
+.app-shell :where(.schedule-slot.is-busy,.staff-day-off-slot) {
+  color:#929A94;
+  background:rgba(255,255,255,.025);
+  border-color:rgba(164,170,165,.12);
+}
+/* Calm, consistent motion: 180–280ms, no perpetual neon or excessive travel. */
+:root { --motion-ease:cubic-bezier(.2,.72,.22,1); }
+.app-shell :where(.auth-card,.customer-schedule-card,.unified-booking-card,
+  .today-overview,.owner-reports-section,.staff-dayoff-manager,.customer-account-dashboard) {
+  animation:fadeQuietEnter 240ms var(--motion-ease) both;
+}
+.app-shell :where(.booking-modal,.staff-booking-modal,.staff-logout-dialog,
+  .mickey-product-modal,.shop-detail-modal,.shop-cart-drawer) {
+  animation:fadeQuietEnter 220ms var(--motion-ease) both;
+}
+.app-shell :where(button,a,.owner-kpi-card,.summary-row,.schedule-slot),
+.customer-shop :where(button,a,.shop-product-card) {
+  transition:color 180ms ease,background-color 180ms ease,border-color 180ms ease,
+    transform 180ms ease,opacity 180ms ease;
+}
+.app-shell :where(.owner-kpi-card,.summary-row):hover,
+.customer-shop .shop-product-card:hover {
+  border-color:rgba(164,170,165,.3);
+  box-shadow:0 10px 24px rgba(0,0,0,.18);
+}
+.app-shell .mickey-splash {
+  color:#C8FF00;
+  background:#06110D;
+}
+.app-shell :where(.motion-service-bar-track .motion-bar) {
+  background:#C8FF00;
+}
+.app-shell :where(.staff-page-skeleton) {
+  background:rgba(42,42,47,.3);
+}
+@media (max-width:760px) {
+  .app-shell :where(.hero,.auth-card,.customer-account-dashboard,.booking-history,
+    .customer-schedule-card,.unified-booking-card) { border-radius:13px; }
+  .app-shell :where(.customer-history-wrap,.customer-schedule-scroll) { max-width:100%; overflow-x:auto; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+
+/* Final motion polish — restrained, fast, and consistent across roles. */
+.motion-fade-up,.motion-stagger > *,
+.shop-product-grid > *,.mickey-product-grid > * { animation-duration:240ms !important; }
+.motion-count-up,.owner-kpi-card strong { animation-duration:360ms !important; }
+.motion-bar-chart .motion-bar,.motion-service-bar-track .motion-bar { animation-duration:420ms !important; }
+.motion-line-chart path,.motion-donut circle:last-child { animation-duration:560ms !important; }
+.booking-modal,.staff-booking-modal,.staff-logout-dialog,
+.mickey-product-modal,.shop-detail-modal,.shop-cart-drawer { animation-duration:220ms !important; }
+.booking-modal-backdrop,.staff-booking-overlay,.staff-logout-overlay,
+.mickey-product-overlay,.shop-detail-overlay,.shop-drawer-backdrop { animation-duration:180ms !important; }
+.mickey-splash { animation-duration:620ms !important; }
+.mickey-splash strong { animation-duration:360ms !important; }
+.skeleton-shimmer { animation-duration:1.35s !important; }
+.staff-sidebar a:not(.active):hover,.staff-sidebar button:not(:disabled):hover,
+.shop-sidebar a:hover,.shop-sidebar button:hover { transform:translateX(2px); }
+/* Remove legacy brown surfaces from shop controls. */
+.customer-shop :where(.shop-side-link b,.shop-toolbar-cart:hover) { background-color:#1B241D; }
+/* Responsive guardrails: prevent auth/header cards from exceeding narrow viewports. */
+@media (max-width: 760px) {
+  .app-shell, .app-shell > .app-header, .app-shell > .header,
+  .app-shell > .main, .app-shell > footer { box-sizing:border-box; width:100%; max-width:100%; min-width:0; }
+  .app-shell:not(:has(.staff-sidebar)) .main {
+    width:100%; max-width:100%; box-sizing:border-box;
+    padding-inline:clamp(12px,4vw,20px);
+  }
+  .app-shell .auth-card {
+    box-sizing:border-box; width:100%; max-width:100%; min-width:0;
+    margin:16px auto 24px; padding:clamp(18px,5vw,24px);
+  }
+  .app-shell .auth-card :where(form,input,select,textarea,button) {
+    box-sizing:border-box; max-width:100%; min-width:0;
+  }
+  .app-shell .app-header, .app-shell .header {
+    box-sizing:border-box; width:100%; max-width:100%; min-width:0;
+    padding-inline:clamp(12px,4vw,20px); gap:8px;
+  }
+  .app-shell .language-switch { flex:0 0 auto; max-width:100%; }
+  .app-shell :where(.customer-history-wrap,.customer-schedule-scroll,.owner-table-wrap) {
+    max-width:100%; overflow-x:auto; overscroll-behavior-inline:contain;
+  }
+}
+@media (max-width: 390px) {
+  .app-shell .auth-card { padding:18px 16px; }
+  .app-shell .app-header :where(h1,.brand-title) { font-size:clamp(16px,5vw,20px); letter-spacing:.12em; }
+}
