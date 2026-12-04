@@ -304,3 +304,76 @@
 .app-shell:has(.booking-customer-nav) .app-header > p::before { content:"FADE"; display:block; font:bold italic clamp(40px,7vw,66px)/.92 Arial,sans-serif; letter-spacing:2px; background:linear-gradient(180deg,#fff 0%,#aeb2b1 48%,#f7f8f6 78%,#686d6b 100%); color:transparent; background-clip:text; -webkit-background-clip:text; }
 .app-shell:has(.booking-customer-nav) .app-header > p::after { content:"BARBER STUDIO"; display:block; margin-top:5px; padding-left:.58em; color:#e8eae7; font:500 11px/1.5 Arial,sans-serif; letter-spacing:.58em; }
 @media(max-width:700px){ .app-shell:has(.booking-customer-nav) .app-header > p::before { font-size:clamp(36px,10vw,52px); } .app-shell:has(.booking-customer-nav) .app-header > p::after { font-size:8px; letter-spacing:.38em; } }
+/* Soft Dark Luxury schedule palette — shared by Owner, Barber and Customer. */
+.app-shell :where(.customer-schedule-scroll,.staff-schedule-table-wrap,.owner-table-wrap,.staff-table-wrap,.customer-history-wrap) {
+  background:#151917 !important;
+  border:1px solid #343C36 !important;
+  box-shadow:0 12px 34px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.025) !important;
+}
+.app-shell :where(.customer-schedule-table,.staff-schedule-table,.owner-booking-table,.customer-history-table) {
+  background:#151917 !important;
+  border-color:#343C36 !important;
+}
+.app-shell :where(.customer-schedule-table,.staff-schedule-table,.owner-booking-table,.customer-history-table) thead th {
+  background:#202622 !important;
+  color:#E6EAE5 !important;
+  border-color:#343C36 !important;
+  box-shadow:none !important;
+}
+.app-shell :where(.customer-schedule-table,.staff-schedule-table,.owner-booking-table,.customer-history-table) tbody tr,
+.app-shell :where(.customer-schedule-table,.staff-schedule-table,.owner-booking-table,.customer-history-table) tbody td,
+.app-shell :where(.customer-schedule-table,.staff-schedule-table,.owner-booking-table,.customer-history-table) tbody th {
+  background:#242B27 !important;
+  color:#E6EAE5 !important;
+  border-color:#343C36 !important;
+}
+.app-shell :where(.customer-schedule-table,.staff-schedule-table,.owner-booking-table,.customer-history-table) tbody tr:nth-child(even) td,
+.app-shell :where(.customer-schedule-table,.staff-schedule-table,.owner-booking-table,.customer-history-table) tbody tr:nth-child(even) th {
+  background:#202622 !important;
+}
+.app-shell :where(.customer-schedule-table,.staff-schedule-table,.owner-booking-table,.customer-history-table) tbody tr:hover td,
+.app-shell :where(.customer-schedule-table,.staff-schedule-table,.owner-booking-table,.customer-history-table) tbody tr:hover th {
+  background:#2B342E !important;
+}
+.app-shell :where(.customer-schedule-table,.staff-schedule-table) .schedule-slot {
+  background:#303733 !important;
+  color:#C4CBC5 !important;
+  border:1px solid #414B44 !important;
+  box-shadow:none !important;
+}
+.app-shell :where(.customer-schedule-table,.staff-schedule-table) .schedule-slot.is-open {
+  background:#C8FF00 !important;
+  color:#172000 !important;
+  border-color:#C8FF00 !important;
+  box-shadow:0 0 10px rgba(200,255,0,.10) !important;
+}
+.app-shell :where(.customer-schedule-table,.staff-schedule-table) .schedule-slot.is-busy,
+.app-shell .staff-booking-cell {
+  background:#53645A !important;
+  color:#F1F4F0 !important;
+  border-color:#66786C !important;
+  box-shadow:none !important;
+}
+.app-shell .staff-booking-cell strong { color:#F1F4F0 !important; }
+.app-shell .staff-booking-cell small { color:#D0D8D1 !important; }
+.app-shell .staff-booking-cell.status-completed {
+  background:#40564A !important;
+  border-color:#607968 !important;
+}
+.app-shell .staff-booking-cell.status-in-progress {
+  background:#40535B !important;
+  border-color:#607781 !important;
+}
+.app-shell .staff-booking-cell.status-checked-in {
+  background:#34432A !important;
+  border-color:#91B54A !important;
+}
+.app-shell :where(.staff-blocked-slot,.staff-day-off-slot) {
+  background:#343936 !important;
+  color:#C4CBC5 !important;
+  border-color:#59625B !important;
+}
+.app-shell :where(.schedule-legend,.schedule-legend span) { color:#C4CBC5 !important; }
+.app-shell .schedule-legend .legend-open { background:#C8FF00 !important; }
+.app-shell .schedule-legend .legend-busy { background:#53645A !important; }
+.app-shell .schedule-legend .legend-closed { background:#747C78 !important; }
