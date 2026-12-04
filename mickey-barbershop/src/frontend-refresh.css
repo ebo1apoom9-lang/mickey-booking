@@ -4,7 +4,7 @@
   --lux-panel-soft: #191919;
   --lux-line: rgba(200, 255, 0,.22);
   --lux-gold: #C8FF00;
-  --lux-gold-light: #f2d887;
+  --lux-gold-light: #E6EAE5;
   --lux-muted: #a49b8b;
   --lux-text: #f5f0e6;
 }
@@ -64,7 +64,7 @@ button:not(.text-button):not(.language-switch button):not(.shop-side-link) {
 .schedule-refresh-button, .unified-booking-footer button,
 .customer-management .refresh-button, .customer-close-button {
   min-height: 44px; padding: 11px 20px;
-  background: linear-gradient(135deg, #f2d887, #bd963b);
+  background: linear-gradient(135deg, #E6EAE5, #bd963b);
   border: 1px solid #C8FF00; color: #17130a; font-weight: 700;
   box-shadow: 0 5px 18px rgba(200, 255, 0,.10);
 }
@@ -130,7 +130,7 @@ button:not(.text-button):not(.language-switch button):not(.shop-side-link) {
 .customer-detail-label { color: var(--lux-gold); }
 .customer-detail-value { color: var(--lux-text); }
 .schedule-slot.is-open {
-  background: linear-gradient(135deg,#f2d887,#bd963b);
+  background: linear-gradient(135deg,#E6EAE5,#bd963b);
   border-color: #C8FF00; color: #17130a;
 }
 .schedule-slot.is-busy { background: #252525; border-color: #3b3b3b; color: #8b8579; }
@@ -224,7 +224,7 @@ footer { border-color: var(--lux-line); }
   min-height:42px; padding:9px 15px; border:1px solid transparent;
   border-radius:8px; background:transparent; color:#c9c0af; cursor:pointer;
 }
-.customer-main-nav button:hover { color:var(--lux-gold-light); background:#282116; }
+.customer-main-nav button:hover { color:var(--lux-gold-light); background:#202A22; }
 .customer-main-nav button.active {
   color:#17130a; font-weight:700;
   background:linear-gradient(120deg,#efd17e,#b48a31);
@@ -250,7 +250,7 @@ footer { border-color: var(--lux-line); }
 .schedule-legend i { width:9px; height:9px; display:inline-block; border-radius:3px; }
 .legend-open { background:#C8FF00; }.legend-busy { background:#555; }.legend-closed { background:#191919; border:1px solid #555; }
 .customer-schedule-table { min-width:920px; border-collapse:separate; border-spacing:0; }
-.customer-schedule-table th { position:sticky; top:0; z-index:2; padding:13px 9px; background:#202A22; color:#f2d887; }
+.customer-schedule-table th { position:sticky; top:0; z-index:2; padding:13px 9px; background:#202A22; color:#E6EAE5; }
 .customer-schedule-table td { padding:7px; border-bottom:1px solid #28251e; }
 .customer-schedule-table tbody th { left:0; z-index:1; text-align:left; }
 .schedule-slot { width:100%; min-width:58px; min-height:38px; font-size:10px; font-weight:800; letter-spacing:.04em; }
@@ -351,7 +351,7 @@ footer { border-color: var(--lux-line); }
   box-shadow:0 10px 28px rgba(0,0,0,.16);
 }
 .owner-kpi-card span { color:#bca875; font-size:10px; font-weight:700; letter-spacing:.1em; }
-.owner-kpi-card strong { color:#f2d887; font-size:clamp(23px,2.4vw,31px); line-height:1.1; overflow-wrap:anywhere; }
+.owner-kpi-card strong { color:#E6EAE5; font-size:clamp(23px,2.4vw,31px); line-height:1.1; overflow-wrap:anywhere; }
 .owner-kpi-card small { color:#8e877a; font-size:11px; }
 .owner-kpi-revenue { grid-column:span 2; background:linear-gradient(115deg,#292315,#15130e); }
 .owner-kpi-revenue strong { font-size:clamp(22px,2.2vw,29px); }
@@ -363,7 +363,7 @@ footer { border-color: var(--lux-line); }
 }
 
 .staff-schedule-table { width:100%; border-collapse:separate; border-spacing:0; }
-.staff-schedule-table th { position:sticky; top:0; z-index:3; color:#f2d887; background:#202A22; }
+.staff-schedule-table th { position:sticky; top:0; z-index:3; color:#E6EAE5; background:#202A22; }
 .staff-schedule-table tbody th { left:0; z-index:2; min-width:130px; text-align:left; }
 .staff-schedule-table td { min-width:92px; padding:6px; border-bottom:1px solid rgba(200, 255, 0,.10); }
 .staff-schedule-table tbody tr:hover { background:rgba(200, 255, 0,.035); }
