@@ -872,6 +872,8 @@ setMessage(tr('บันทึกข้อมูลสมาชิกเรี�
       if (updatedRole !== nextRole) throw new Error(tr('ระบบไม่สามารถยืนยัน Role ใหม่ได้', 'The new role could not be verified.'))
       setSelectedCustomer(prev => prev && String(prev.id) === String(customer.id) ? { ...prev, role: nextRole } : prev)
       setOwnerCustomers(prev => prev.map(item => String(item.id) === String(customer.id) ? { ...item, role: nextRole } : item))
+      await Promise.all([loadOwnerCustomers(), loadBookingData()])
+      setSelectedCustomer(null)
       alert(tr('เปลี่ยน Role สำเร็จแล้ว', 'Account role updated successfully.'))
     } catch (error) {
       console.error('handleCustomerRoleChange:', error)
@@ -1824,7 +1826,7 @@ const renderStaffScheduleCell = (barber, hour) => {
           setActiveStaffPage('customers')
         }}
       >
-        {tr('จัดการลูกค้า', 'Customers')}
+        {tr('\u0e08\u0e31\u0e14\u0e01\u0e32\u0e23 User', 'User Management')}
       </a>
 
       <a
@@ -2092,11 +2094,11 @@ const renderStaffScheduleCell = (barber, hour) => {
 
             {activeStaffPage === 'customers' && (
               <section className="auth-card customer-management">
-              <span id="owner-customers" className="gold-text">CUSTOMER MANAGEMENT</span>
-              <h2>{tr('จัดการข้อมูลลูกค้า', 'Customer Management')}</h2>
+              <span id="owner-customers" className="gold-text">USER MANAGEMENT | CUSTOMERS</span>
+              <h2>{tr('\u0e08\u0e31\u0e14\u0e01\u0e32\u0e23 User', 'User Management')}</h2>
 
               <p>
-                {tr('ลูกค้าทั้งหมด', 'Total Customers')} {ownerCustomers.length} {tr('คน', 'customers')}
+                {tr('\u0e25\u0e39\u0e01\u0e04\u0e49\u0e32\u0e17\u0e31\u0e49\u0e07\u0e2b\u0e21\u0e14', 'Total Customers')} {ownerCustomers.filter(item => (item.role || 'customer') === 'customer').length} {tr('\u0e04\u0e19', 'customers')}
               </p>
 
               <input
@@ -2122,6 +2124,7 @@ const renderStaffScheduleCell = (barber, hour) => {
                   <tbody>
                     {ownerCustomers
                       .filter((item) => {
+                        if ((item.role || 'customer') !== 'customer') return false
                         const search = customerSearch.toLowerCase()
                         return (
                           (item.full_name || '').toLowerCase().includes(search) ||
