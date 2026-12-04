@@ -543,3 +543,38 @@
 }
 .app-shell .staff-booking-cell strong { color:#F1F4F0 !important; }
 .app-shell .staff-booking-cell small { color:#D3DDD5 !important; }
+
+/* Compact, darker refresh control below Owner/Barber schedule tables. */
+.app-shell:not(:has(.booking-customer-nav)) .schedule-refresh-footer {
+  display:flex !important;
+  justify-content:flex-end !important;
+  width:100% !important;
+  margin:8px 0 0 !important;
+}
+.app-shell:not(:has(.booking-customer-nav)) .schedule-refresh-footer .schedule-refresh-button {
+  width:auto !important;
+  min-width:82px !important;
+  min-height:30px !important;
+  padding:4px 10px !important;
+  border:1px solid #39483E !important;
+  border-radius:7px !important;
+  background:#202A23 !important;
+  color:#BFCBBC !important;
+  font-size:10px !important;
+  font-weight:600 !important;
+  line-height:1.2 !important;
+  box-shadow:none !important;
+}
+.app-shell:not(:has(.booking-customer-nav)) .schedule-refresh-footer .schedule-refresh-button:hover:not(:disabled) {
+  background:#29362D !important;
+  border-color:#536454 !important;
+  color:#D3DCCF !important;
+}
+@media(max-width:700px) {
+  .app-shell:not(:has(.booking-customer-nav)) .schedule-refresh-footer .schedule-refresh-button {
+    min-width:78px !important;
+    min-height:29px !important;
+    padding:4px 9px !important;
+    font-size:10px !important;
+  }
+}
