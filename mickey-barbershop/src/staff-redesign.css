@@ -312,7 +312,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .customer-profile-modal .customer-edit-form input,
 .customer-profile-modal .customer-edit-form textarea { width:100%; box-sizing:border-box; padding:12px 14px; border:1px solid rgba(255,255,255,.13); border-radius:9px; outline:none; color:#f0e8d9; background:#0d0d0d; }
 .customer-profile-modal .customer-edit-form input:focus,
-.customer-profile-modal .customer-edit-form textarea:focus { border-color:#E6EAE5; box-shadow:0 0 0 3px rgba(200,164,81,.1); }
+.customer-profile-modal .customer-edit-form textarea:focus { border-color:#E6EAE5; box-shadow:0 0 0 3px rgba(230,234,229,.1); }
 .customer-profile-modal .customer-edit-form textarea { min-height:110px; resize:vertical; }
 .customer-profile-modal .staff-modal-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:8px; }
 .customer-profile-modal .staff-modal-actions button { min-height:42px; padding:0 20px; border-radius:9px; cursor:pointer; }
@@ -379,18 +379,18 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .customer-role-badge {
   display: inline-flex;
   align-items: center;
-  border: 1px solid rgba(201, 164, 92, .45);
+  border: 1px solid rgba(230,234,229,.45);
   border-radius: 999px;
   padding: 6px 12px;
   color: #E6EAE5;
-  background: rgba(201, 164, 92, .10);
+  background: rgba(230,234,229,.10);
   font-size: 11px;
   letter-spacing: .12em;
 }
 .customer-role-badge.role-owner {
   color: #E6EAE5;
-  border-color: rgba(240, 213, 141, .65);
-  background: rgba(240, 213, 141, .14);
+  border-color: rgba(230,234,229,.65);
+  background: rgba(230,234,229,.14);
 }
 .customer-role-badge.role-barber {
   color: #d8d8d8;
@@ -406,14 +406,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .customer-role-controls select {
   min-width: 160px;
   flex: 1 1 160px;
-  border: 1px solid rgba(201, 164, 92, .35);
+  border: 1px solid rgba(230,234,229,.35);
   border-radius: 9px;
   padding: 10px 12px;
   color: #f4ead4;
   background: #171513;
 }
 .customer-role-controls button {
-  border: 1px solid rgba(201, 164, 92, .65);
+  border: 1px solid rgba(230,234,229,.65);
   border-radius: 9px;
   padding: 10px 16px;
   color: #202A22;
@@ -429,7 +429,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 /* Barber stock inventory */
 .barber-stock-page {
-  border: 1px solid rgba(201,168,106,.22) !important;
+  border: 1px solid rgba(230,234,229,.22) !important;
   border-radius: 22px !important;
   background: linear-gradient(145deg,rgba(29,28,24,.97),rgba(11,12,11,.98)) !important;
   box-shadow: 0 24px 65px rgba(0,0,0,.3);
@@ -450,9 +450,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .barber-stock-refresh,.barber-stock-save {
   min-height:40px;
   padding:0 16px;
-  border:1px solid rgba(201,168,106,.36);
+  border:1px solid rgba(230,234,229,.36);
   border-radius:9px;
-  background:rgba(201,168,106,.09);
+  background:rgba(230,234,229,.09);
   color:#E6EAE5;
   cursor:pointer;
 }
@@ -464,7 +464,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 .barber-stock-summary article {
   padding:17px 18px;
-  border:1px solid rgba(201,168,106,.16);
+  border:1px solid rgba(230,234,229,.16);
   border-radius:13px;
   background:rgba(255,255,255,.025);
 }
@@ -485,7 +485,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   width:min(100%,420px);
   min-height:43px;
   padding:0 13px;
-  border:1px solid rgba(201,168,106,.22);
+  border:1px solid rgba(230,234,229,.22);
   border-radius:9px;
   background:#10110f;
   color:#eee5d4;
@@ -493,7 +493,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .barber-stock-toolbar span { color:#a99f8d; font-size:12px; }
 .barber-stock-table-wrap {
   overflow:auto;
-  border:1px solid rgba(201,168,106,.18);
+  border:1px solid rgba(230,234,229,.18);
   border-radius:14px;
 }
 .barber-stock-table { width:100%; min-width:680px; border-collapse:collapse; }
@@ -512,25 +512,25 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   color:#cfc5b2;
   font-size:12px;
 }
-.barber-stock-table tbody tr:hover { background:rgba(201,168,106,.035); }
+.barber-stock-table tbody tr:hover { background:rgba(230,234,229,.035); }
 .barber-stock-table td strong { display:block; color:#eee5d4; font-size:13px; font-weight:500; }
 .barber-stock-table td small { display:block; margin-top:4px; color:#C8FF00; }
 .barber-stock-count {
   display:inline-flex;
   padding:6px 10px;
-  border:1px solid rgba(201,168,106,.22);
+  border:1px solid rgba(230,234,229,.22);
   border-radius:20px;
   color:#E6EAE5;
-  background:rgba(201,168,106,.07);
+  background:rgba(230,234,229,.07);
   white-space:nowrap;
 }
-.barber-stock-count.is-low { border-color:rgba(214,165,85,.35); color:#E6EAE5; background:rgba(214,165,85,.08); }
+.barber-stock-count.is-low { border-color:rgba(230,234,229,.35); color:#E6EAE5; background:rgba(230,234,229,.08); }
 .barber-stock-count.is-out { border-color:rgba(190,100,85,.3); color:#d58e80; background:rgba(190,100,85,.08); }
 .barber-stock-table input {
   width:95px;
   min-height:37px;
   padding:0 9px;
-  border:1px solid rgba(201,168,106,.24);
+  border:1px solid rgba(230,234,229,.24);
   border-radius:8px;
   background:#0d0e0c;
   color:#f1e7d5;
@@ -694,7 +694,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     padding:10px;
     border:1px solid rgba(200,255,0,.28);
     border-radius:13px;
-    background:linear-gradient(145deg,rgba(31,29,24,.98),rgba(13,14,13,.98));
+    background:linear-gradient(145deg,rgba(32,42,34,.98),rgba(13,14,13,.98));
     box-shadow:0 9px 22px rgba(0,0,0,.2);
   }
   .app-shell:has(.staff-sidebar) .staff-schedule-table tbody th {

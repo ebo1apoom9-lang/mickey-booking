@@ -868,7 +868,7 @@ select:focus-visible, textarea:focus-visible {
 .walkin-service-option.is-selected { box-shadow:inset 2px 0 #C8FF00; }
 .owner-add-booking-form .staff-modal-actions { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:4px; }
 .owner-add-booking-form .staff-modal-actions button { min-height:50px; border-radius:12px; font-size:13px; font-weight:750; letter-spacing:.02em; }
-.owner-add-booking-form .staff-modal-actions button[type="submit"] { border:1px solid #E6EAE5; background:linear-gradient(120deg,#E6EAE5,#E6EAE5); color:#202A22; box-shadow:0 7px 20px rgba(196,154,54,.16); }
+.owner-add-booking-form .staff-modal-actions button[type="submit"] { border:1px solid #E6EAE5; background:linear-gradient(120deg,#E6EAE5,#E6EAE5); color:#202A22; box-shadow:0 7px 20px rgba(230,234,229,.16); }
 .owner-add-booking-form .staff-modal-actions .secondary { border:1px solid rgba(255,255,255,.13); background:#202020; color:#d5d0c5; }
 .owner-add-booking-form .booking-note { grid-column:1/-1; margin:0; color:#8f897d; font-size:11px; line-height:1.65; }
 @media (max-width:600px) {

@@ -14,7 +14,7 @@
   border: 1px solid var(--cx-line);
   border-radius: 18px;
   padding: 13px;
-  background: linear-gradient(165deg, rgba(27,25,21,.97), rgba(10,11,10,.97));
+  background: linear-gradient(165deg, rgba(32,42,34,.97), rgba(10,11,10,.97));
   box-shadow: 0 22px 60px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.055);
 }
 .app-shell .booking-customer-nav::before {
@@ -49,7 +49,7 @@
   color: #202A22;
   border-color: #E6EAE5;
   background: linear-gradient(115deg,#E6EAE5,#E6EAE5);
-  box-shadow: 0 8px 24px rgba(174,137,72,.2);
+  box-shadow: 0 8px 24px rgba(200,255,0,.2);
 }
 .app-shell .booking-customer-nav .customer-sidebar-logout {
   margin-top: 12px;
@@ -323,7 +323,7 @@
     linear-gradient(145deg,#090a09,#11120f 55%,#090a09);
 }
 .customer-shop .shop-customer-nav {
-  background: linear-gradient(165deg,rgba(27,25,21,.98),rgba(10,11,10,.98));
+  background: linear-gradient(165deg,rgba(32,42,34,.98),rgba(10,11,10,.98));
   border: 1px solid rgba(200, 255, 0,.24);
   border-radius: 18px;
   box-shadow: 0 20px 55px rgba(0,0,0,.38);
@@ -498,7 +498,7 @@
 .customer-schedule-table .schedule-slot.is-open:hover:not(:disabled) {
   transform: translateY(-2px);
   border-color: #E6EAE5 !important;
-  background: linear-gradient(145deg,rgba(218,190,129,.32),rgba(166,129,66,.18)) !important;
+  background: linear-gradient(145deg,rgba(230,234,229,.32),rgba(200,255,0,.18)) !important;
   color: #E6EAE5 !important;
   box-shadow: 0 7px 18px rgba(0,0,0,.25), 0 0 0 2px rgba(200, 255, 0,.07) !important;
 }

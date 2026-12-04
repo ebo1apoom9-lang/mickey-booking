@@ -448,20 +448,20 @@ body.shop-overlay-open { overflow:hidden; }
   transition: background .2s ease,border-color .2s ease,transform .2s ease;
 }
 .customer-shop .shop-customer-nav button:hover {
-  background: rgba(201,168,106,.08);
-  border-color: rgba(201,168,106,.18);
+  background: rgba(230,234,229,.08);
+  border-color: rgba(230,234,229,.18);
   transform: translateX(2px);
 }
 .customer-shop .shop-customer-nav button.active {
   color: #202A22;
   border-color: #E6EAE5;
   background: linear-gradient(115deg,#E6EAE5,#E6EAE5);
-  box-shadow: 0 8px 24px rgba(174,137,72,.2);
+  box-shadow: 0 8px 24px rgba(200,255,0,.2);
 }
 .customer-shop .shop-customer-nav .customer-sidebar-logout {
   margin-top: 12px;
-  border: 1px solid rgba(201,168,106,.25);
-  background: rgba(201,168,106,.045);
+  border: 1px solid rgba(230,234,229,.25);
+  background: rgba(230,234,229,.045);
   color: #E6EAE5;
 }
 .customer-shop .shop-customer-nav .customer-sidebar-logout:hover {
@@ -488,7 +488,7 @@ body.shop-overlay-open { overflow:hidden; }
   display:block;
   padding:5px 9px 8px;
   margin:0 0 8px;
-  border-bottom:1px solid rgba(205,166,83,.25);
+  border-bottom:1px solid rgba(230,234,229,.25);
   color:#E6EAE5;
   font-family:Georgia,serif;
   font-size:14px;
