@@ -1,0 +1,306 @@
+/* FADE reference booking template — matched to the supplied mobile design */
+.app-shell:has(.booking-customer-nav) {
+  --ref-lime: #c8ff00;
+  --ref-ivory: #f4f4f1;
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 88% 8%, rgba(200,255,0,.14), transparent 24rem),
+    radial-gradient(ellipse at 4% 88%, rgba(200,255,0,.11), transparent 22rem),
+    linear-gradient(145deg,#080909 0%,#030404 54%,#111412 100%) !important;
+}
+.app-shell:has(.booking-customer-nav)::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: .72;
+  background:
+    linear-gradient(128deg,transparent 0 72%,rgba(200,255,0,.28) 72.15%,transparent 72.45%),
+    linear-gradient(130deg,transparent 0 83%,rgba(200,255,0,.2) 83.15%,transparent 83.4%),
+    radial-gradient(ellipse at 88% 22%,rgba(110,116,108,.22),transparent 17rem),
+    radial-gradient(ellipse at 80% 34%,rgba(25,29,27,.85),transparent 20rem),
+    repeating-linear-gradient(132deg,transparent 0 90px,rgba(255,255,255,.018) 91px 93px,transparent 94px 170px);
+}
+.app-shell:has(.booking-customer-nav) .app-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 1280px);
+  min-height: 188px;
+  margin: 0 auto;
+  padding: 30px 160px 24px !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.app-shell:has(.booking-customer-nav) .fade-reference-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: #f2f2f0;
+  text-align: center;
+  text-shadow: 0 2px 18px rgba(255,255,255,.2);
+}
+.app-shell:has(.booking-customer-nav) .fade-reference-brand span {
+  font: italic 800 clamp(40px,7vw,66px)/.92 Arial,sans-serif;
+  letter-spacing: 2px;
+  background: linear-gradient(180deg,#fff 0%,#aeb2b1 48%,#f7f8f6 78%,#686d6b 100%);
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+.app-shell:has(.booking-customer-nav) .fade-reference-brand small {
+  font: 500 11px/1.5 Arial,sans-serif;
+  letter-spacing: .58em;
+  padding-left: .58em;
+  color: #e8eae7;
+}
+.app-shell:has(.booking-customer-nav) .language-switch {
+  position: absolute !important;
+  top: 50%;
+  right: clamp(20px,5vw,52px);
+  transform: translateY(-50%);
+  display: flex;
+  gap: 0 !important;
+  padding: 5px;
+  border: 1px solid rgba(255,255,255,.22) !important;
+  border-radius: 999px !important;
+  background: rgba(0,0,0,.66) !important;
+  backdrop-filter: blur(18px);
+}
+.app-shell:has(.booking-customer-nav) .language-switch button {
+  min-width: 66px;
+  min-height: 48px;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: #d7d9d6 !important;
+}
+.app-shell:has(.booking-customer-nav) .language-switch button.active {
+  background: var(--ref-lime) !important;
+  color: #080a05 !important;
+  box-shadow: 0 0 24px rgba(200,255,0,.35);
+}
+.app-shell:has(.booking-customer-nav) .main {
+  width: min(100% - 48px, 1120px) !important;
+  max-width: 1120px !important;
+  margin: 0 auto !important;
+  padding: 10px 0 70px !important;
+}
+.app-shell:has(.booking-customer-nav) .customer-mobile-sidebar-toggle {
+  position: absolute !important;
+  z-index: 40;
+  top: 72px !important;
+  left: clamp(20px,5vw,52px) !important;
+  width: 102px !important;
+  height: 80px !important;
+  border: 1px solid rgba(200,255,0,.38) !important;
+  border-radius: 26px !important;
+  background: rgba(8,10,9,.68) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12),0 0 24px rgba(200,255,0,.08) !important;
+  backdrop-filter: blur(14px);
+}
+.app-shell:has(.booking-customer-nav) .customer-mobile-sidebar-toggle .hamburger-lines i {
+  width: 36px !important;
+  height: 3px !important;
+  border-radius: 4px;
+  background: var(--ref-lime) !important;
+  box-shadow: 0 0 9px rgba(200,255,0,.3);
+}
+.app-shell:has(.booking-customer-nav) .booking-customer-nav {
+  position: fixed !important;
+  z-index: 80;
+  top: 164px;
+  left: clamp(20px,5vw,52px);
+  width: min(300px,calc(100vw - 40px));
+  margin: 0 !important;
+  background: rgba(8,10,9,.94) !important;
+  border: 1px solid rgba(200,255,0,.3) !important;
+  backdrop-filter: blur(24px);
+}
+.app-shell:has(.booking-customer-nav) .unified-booking-card {
+  width: 100%;
+  max-width: none !important;
+  margin: 0 auto !important;
+  padding: clamp(22px,3.5vw,42px) !important;
+  border: 1px solid rgba(255,255,255,.46) !important;
+  border-radius: 34px !important;
+  background: linear-gradient(145deg,rgba(22,24,23,.76),rgba(0,0,0,.82)) !important;
+  box-shadow: 0 24px 80px rgba(0,0,0,.72),inset 0 1px 0 rgba(255,255,255,.22),0 0 28px rgba(200,255,0,.08) !important;
+  backdrop-filter: blur(20px);
+}
+.app-shell:has(.booking-customer-nav) .unified-booking-card > .gold-text,
+.app-shell:has(.booking-customer-nav) .unified-booking-card > h2,
+.app-shell:has(.booking-customer-nav) .unified-booking-card > .auth-description { display:none !important; }
+.app-shell:has(.booking-customer-nav) .customer-date-first {
+  margin: 0 0 38px !important;
+  padding: 24px 28px !important;
+  border: 1px solid rgba(255,255,255,.38) !important;
+  border-radius: 30px !important;
+  background: linear-gradient(135deg,rgba(255,255,255,.1),rgba(0,0,0,.38)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14),0 12px 34px rgba(0,0,0,.3);
+}
+.app-shell:has(.booking-customer-nav) .customer-date-first > label {
+  width: 100% !important;
+  max-width: none !important;
+  gap: 16px !important;
+  color: #f1f2ef !important;
+  font-size: clamp(17px,2.4vw,24px) !important;
+}
+.app-shell:has(.booking-customer-nav) .customer-date-first > label::before {
+  content: "▦";
+  display: inline-block;
+  margin-right: 12px;
+  color: var(--ref-lime);
+  font-size: 28px;
+  vertical-align: middle;
+}
+.app-shell:has(.booking-customer-nav) .customer-date-first > label input {
+  width: 100%;
+  min-height: 84px !important;
+  padding: 0 28px !important;
+  border: 1px solid rgba(255,255,255,.42) !important;
+  border-radius: 28px !important;
+  background: linear-gradient(135deg,rgba(255,255,255,.12),rgba(0,0,0,.4)) !important;
+  color: #f7f7f5 !important;
+  font-size: clamp(20px,3vw,30px) !important;
+  color-scheme: dark;
+}
+.app-shell:has(.booking-customer-nav) .unified-schedule-heading {
+  align-items: center !important;
+  gap: 18px;
+  margin: 38px 0 24px !important;
+  padding-left: 22px;
+  border-left: 6px solid var(--ref-lime);
+}
+.app-shell:has(.booking-customer-nav) .unified-schedule-heading h3 {
+  color: #f2f3f0 !important;
+  font: 500 clamp(25px,3.5vw,38px)/1.2 Tahoma,"Leelawadee UI",sans-serif !important;
+}
+.app-shell:has(.booking-customer-nav) .unified-schedule-heading p {
+  color: #aeb2ae !important;
+  font-size: clamp(12px,1.5vw,16px) !important;
+}
+.app-shell:has(.booking-customer-nav) .schedule-refresh-button {
+  min-width: 180px;
+  min-height: 70px;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: linear-gradient(110deg,#b5ed00,#d6ff22 50%,#a8e600) !important;
+  color: #070900 !important;
+  font-size: 20px !important;
+  font-weight: 700;
+  box-shadow: 0 0 28px rgba(200,255,0,.22),inset 0 1px 0 rgba(255,255,255,.55) !important;
+}
+.app-shell:has(.booking-customer-nav) .schedule-legend {
+  justify-content: space-around;
+  min-height: 78px;
+  padding: 14px 24px !important;
+  border: 1px solid rgba(255,255,255,.28) !important;
+  border-radius: 999px !important;
+  background: linear-gradient(110deg,rgba(255,255,255,.11),rgba(0,0,0,.6)) !important;
+  color: #e9ebe8 !important;
+  font-size: clamp(14px,2vw,20px) !important;
+  backdrop-filter: blur(16px);
+}
+.app-shell:has(.booking-customer-nav) .schedule-legend i { width: 18px; height: 18px; border-radius: 50%; }
+.app-shell:has(.booking-customer-nav) .customer-schedule-scroll {
+  margin-top: 28px !important;
+  border: 1px solid rgba(255,255,255,.5) !important;
+  border-radius: 30px !important;
+  overflow: auto;
+  background: rgba(0,0,0,.64) !important;
+  box-shadow: -3px 0 20px rgba(200,255,0,.2),0 18px 50px rgba(0,0,0,.5);
+}
+.app-shell:has(.booking-customer-nav) .customer-schedule-table { min-width: 620px; width:100%; }
+.app-shell:has(.booking-customer-nav) .customer-schedule-table thead th {
+  height: 112px;
+  padding: 12px 8px !important;
+  color: #f3f4f1 !important;
+  background: linear-gradient(145deg,rgba(255,255,255,.2),rgba(0,0,0,.76)) !important;
+  font-size: 16px !important;
+  border-color: rgba(255,255,255,.24) !important;
+}
+.app-shell:has(.booking-customer-nav) .customer-schedule-table tbody th,
+.app-shell:has(.booking-customer-nav) .customer-schedule-table td {
+  height: 82px;
+  padding: 10px 8px !important;
+  background: rgba(0,0,0,.56) !important;
+  border-color: rgba(255,255,255,.2) !important;
+  color: #f0f1ee !important;
+  font-size: 18px !important;
+}
+.app-shell:has(.booking-customer-nav) .customer-barber-heading {
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+  font-size: 14px; line-height:1.25;
+}
+.app-shell:has(.booking-customer-nav) .customer-barber-heading img,
+.app-shell:has(.booking-customer-nav) .customer-barber-avatar-fallback {
+  width:58px !important; height:58px !important; min-width:58px;
+  border-radius:50% !important; object-fit:cover;
+  border:1px solid rgba(255,255,255,.65) !important;
+  box-shadow:0 0 12px rgba(255,255,255,.14);
+}
+.app-shell:has(.booking-customer-nav) .customer-schedule-table .schedule-slot {
+  min-height:58px !important;
+  border-radius:999px !important;
+  font-size:13px !important;
+  background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(35,37,36,.7)) !important;
+  border:1px solid rgba(255,255,255,.2) !important;
+  color:#aeb2ae !important;
+}
+.app-shell:has(.booking-customer-nav) .customer-schedule-table .schedule-slot.is-open {
+  background:linear-gradient(110deg,#b8f000,#d6ff26) !important;
+  border-color:rgba(200,255,0,.8) !important;
+  color:#080a04 !important;
+  box-shadow:0 0 18px rgba(200,255,0,.22) !important;
+}
+.app-shell:has(.booking-customer-nav) .customer-schedule-table .schedule-slot.is-busy { opacity:.75; }
+.app-shell:has(.booking-customer-nav) footer {
+  width:min(100% - 48px,900px);
+  margin:0 auto 24px !important;
+  padding:24px 0 !important;
+  border-top:1px solid rgba(255,255,255,.24);
+  color:#e8eae7 !important;
+  text-align:center;
+  letter-spacing:.38em;
+  font-size:11px;
+}
+@media(max-width:700px){
+  .app-shell:has(.booking-customer-nav) .app-header { min-height:190px; padding:24px 110px !important; }
+  .app-shell:has(.booking-customer-nav) .fade-reference-brand span { font-size:clamp(36px,10vw,52px); }
+  .app-shell:has(.booking-customer-nav) .fade-reference-brand small { font-size:8px; letter-spacing:.38em; }
+  .app-shell:has(.booking-customer-nav) .language-switch { right:12px; top:82px; padding:3px; }
+  .app-shell:has(.booking-customer-nav) .language-switch button { min-width:44px; min-height:42px; padding:0 10px; }
+  .app-shell:has(.booking-customer-nav) .customer-mobile-sidebar-toggle { top:72px !important; left:12px !important; width:70px !important; height:80px !important; border-radius:24px !important; }
+  .app-shell:has(.booking-customer-nav) .customer-mobile-sidebar-toggle .hamburger-lines i { width:30px !important; }
+  .app-shell:has(.booking-customer-nav) .main { width:calc(100% - 32px) !important; padding-top:8px !important; }
+  .app-shell:has(.booking-customer-nav) .unified-booking-card { padding:16px !important; border-radius:26px !important; }
+  .app-shell:has(.booking-customer-nav) .customer-date-first { padding:18px 16px !important; border-radius:24px !important; margin-bottom:28px !important; }
+  .app-shell:has(.booking-customer-nav) .customer-date-first > label { font-size:18px !important; }
+  .app-shell:has(.booking-customer-nav) .customer-date-first > label input { min-height:72px !important; font-size:21px !important; padding:0 18px !important; }
+  .app-shell:has(.booking-customer-nav) .unified-schedule-heading { align-items:stretch !important; flex-direction:column; margin:30px 0 18px !important; }
+  .app-shell:has(.booking-customer-nav) .schedule-refresh-button { width:100%; min-height:64px; font-size:20px !important; }
+  .app-shell:has(.booking-customer-nav) .schedule-legend { min-height:68px; gap:8px; padding:10px 12px !important; font-size:14px !important; }
+  .app-shell:has(.booking-customer-nav) .schedule-legend i { width:13px; height:13px; }
+  .app-shell:has(.booking-customer-nav) .customer-schedule-scroll { margin-top:18px !important; border-radius:22px !important; }
+  .app-shell:has(.booking-customer-nav) .customer-schedule-table { min-width:570px; }
+  .app-shell:has(.booking-customer-nav) .customer-schedule-table thead th { height:100px; font-size:13px !important; }
+  .app-shell:has(.booking-customer-nav) .customer-schedule-table tbody th,
+  .app-shell:has(.booking-customer-nav) .customer-schedule-table td { height:72px; font-size:16px !important; }
+  .app-shell:has(.booking-customer-nav) .customer-barber-heading img,
+  .app-shell:has(.booking-customer-nav) .customer-barber-avatar-fallback { width:48px !important; height:48px !important; min-width:48px; }
+  .app-shell:has(.booking-customer-nav) .customer-schedule-table .schedule-slot { min-height:50px !important; font-size:11px !important; }
+}
+@media(prefers-reduced-motion:reduce){ .app-shell:has(.booking-customer-nav) * { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+/* Header fallback for the current shared app markup (no business logic changes). */
+.app-shell:has(.booking-customer-nav) .app-header > p { font-size:0 !important; line-height:1 !important; margin:0 !important; text-align:center; color:transparent !important; }
+.app-shell:has(.booking-customer-nav) .app-header > p::before { content:"FADE"; display:block; font:bold italic clamp(40px,7vw,66px)/.92 Arial,sans-serif; letter-spacing:2px; background:linear-gradient(180deg,#fff 0%,#aeb2b1 48%,#f7f8f6 78%,#686d6b 100%); color:transparent; background-clip:text; -webkit-background-clip:text; }
+.app-shell:has(.booking-customer-nav) .app-header > p::after { content:"BARBER STUDIO"; display:block; margin-top:5px; padding-left:.58em; color:#e8eae7; font:500 11px/1.5 Arial,sans-serif; letter-spacing:.58em; }
+@media(max-width:700px){ .app-shell:has(.booking-customer-nav) .app-header > p::before { font-size:clamp(36px,10vw,52px); } .app-shell:has(.booking-customer-nav) .app-header > p::after { font-size:8px; letter-spacing:.38em; } }

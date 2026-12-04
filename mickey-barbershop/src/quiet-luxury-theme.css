@@ -533,3 +533,272 @@ html, body, #root { min-height:100%; background:#06110D; color:#F4F5F2; }
 .app-shell :where(.schedule-refresh-button,.schedule-slot.is-open,.customer-schedule-table .schedule-slot.is-open:hover:not(:disabled),.staff-sidebar .active) { background: var(--fade-lime) !important; color: var(--fade-black) !important; border-color: var(--fade-lime) !important; }
 .app-shell :where(.staff-sidebar a:hover,.staff-sidebar button:hover,.staff-sidebar a.active) { color: var(--fade-lime) !important; }
 .app-shell :where(button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible) { outline-color: rgba(200,255,0,.55) !important; }
+
+/* FADE reference visual system — applied consistently to Customer, Owner and Barber.
+   Presentation-only layer: do not alter routes, permissions, data or booking behavior. */
+:root {
+  --fade-black:#030504;
+  --fade-deep:#080C09;
+  --fade-panel:rgba(10,13,11,.72);
+  --fade-glass:rgba(255,255,255,.055);
+  --fade-lime:#C8FF00;
+  --fade-line:rgba(225,235,225,.24);
+  --fade-line-bright:rgba(200,255,0,.42);
+  --fade-muted:#B4BBB5;
+  --fade-ivory:#F5F7F3;
+}
+html,body,#root { background:#030504; }
+body {
+  background:
+    radial-gradient(ellipse at 82% 12%,rgba(200,255,0,.11),transparent 26%),
+    radial-gradient(ellipse at 12% 76%,rgba(200,255,0,.075),transparent 32%),
+    linear-gradient(145deg,#111512 0%,#030504 44%,#0A100C 100%) fixed !important;
+}
+.app-shell {
+  position:relative;
+  isolation:isolate;
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 90% 20%,rgba(200,255,0,.075),transparent 24%),
+    radial-gradient(ellipse at 8% 88%,rgba(200,255,0,.06),transparent 28%),
+    linear-gradient(150deg,rgba(0,0,0,.78),rgba(3,8,5,.92)) !important;
+}
+.app-shell::before {
+  content:"";
+  position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    linear-gradient(132deg,transparent 0 13%,rgba(255,255,255,.045) 13.15%,transparent 13.6% 77%,rgba(200,255,0,.11) 77.15%,transparent 77.5%),
+    radial-gradient(ellipse at 50% 100%,rgba(200,255,0,.055),transparent 40%);
+}
+.app-shell :where(.app-header,.staff-sidebar,.auth-card,.customer-schedule-card,
+ .unified-booking-card,.today-overview,.owner-kpi-card,.owner-reports-section,
+ .customer-account-dashboard,.booking-history,.stock-page,.products-page,
+ .customer-details-panel,.customer-management,.staff-dayoff-manager,
+ .staff-booking-details,.barber-admin-card,.barber-stock-page,.customer-profile-modal) {
+  color:var(--fade-ivory) !important;
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018)) !important;
+  border:1px solid var(--fade-line) !important;
+  border-radius:22px !important;
+  box-shadow:0 18px 48px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08) !important;
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+.app-shell .app-header {
+  background:linear-gradient(180deg,rgba(0,0,0,.78),rgba(0,0,0,.22)) !important;
+  border-color:transparent !important;
+  box-shadow:none !important;
+}
+.app-shell :where(h1,h2,h3,h4,.sidebar-brand,.gold-text,.workspace-meta,
+ .staff-workspace-heading,.customer-schedule-heading,.owner-kpi-card strong,
+ .summary-row strong,.booking-modal-time,.unified-selected-time strong) {
+  color:var(--fade-ivory) !important;
+}
+.app-shell :where(.gold-text,.workspace-live,.unified-selected-time strong,
+ .summary-revenue strong,.owner-kpi-revenue strong) { color:var(--fade-lime) !important; }
+.app-shell :where(p,small,.muted,.hint,.description,.booking-note) { color:var(--fade-muted); }
+.app-shell .language-switch {
+  padding:3px; border:1px solid var(--fade-line) !important;
+  border-radius:999px !important; background:rgba(0,0,0,.55) !important;
+  backdrop-filter:blur(12px);
+}
+.app-shell .language-switch button {
+  min-width:58px; border-radius:999px !important; color:#D8DED8 !important;
+  background:transparent !important; box-shadow:none !important;
+}
+.app-shell .language-switch button.active {
+  color:#070A05 !important; background:var(--fade-lime) !important;
+  box-shadow:0 0 22px rgba(200,255,0,.22) !important;
+}
+.app-shell .mobile-sidebar-toggle {
+  border:1px solid rgba(200,255,0,.42) !important;
+  border-radius:18px !important; background:rgba(0,0,0,.62) !important;
+  box-shadow:0 0 24px rgba(200,255,0,.08) !important;
+}
+.app-shell .hamburger-lines i { background:var(--fade-lime) !important; }
+.app-shell .staff-sidebar {
+  background:rgba(5,9,6,.94) !important;
+  border-color:var(--fade-line) !important;
+}
+.app-shell .staff-sidebar a,.app-shell .staff-sidebar button {
+  color:#E2E8E1 !important; border-radius:12px !important;
+}
+.app-shell .staff-sidebar a.active,.app-shell .staff-sidebar a:hover,
+.app-shell .staff-sidebar button:hover {
+  color:var(--fade-lime) !important;
+  background:rgba(200,255,0,.09) !important;
+  border-color:rgba(200,255,0,.24) !important;
+  box-shadow:inset 3px 0 0 var(--fade-lime) !important;
+}
+.app-shell :where(button[type=submit],.primary-button,.btn-primary,.button-primary,
+ .schedule-refresh-button,.refresh-button,.schedule-action-add,.shop-primary-button,
+ .shop-checkout-button,.booking-modal-actions button:last-child,
+ .auth-card button[type=submit],.customer-account-dashboard > button) {
+  color:#070A05 !important; background:linear-gradient(110deg,#D7FF43,#B7F000) !important;
+  border:1px solid #D5FF35 !important; border-radius:999px !important;
+  box-shadow:0 8px 26px rgba(200,255,0,.18),inset 0 1px 0 rgba(255,255,255,.45) !important;
+  font-weight:750 !important;
+}
+.app-shell :where(button.secondary,.text-button,.booking-modal-close,.staff-modal-close,
+ .customer-sidebar-logout,.customer-profile-cancel) {
+  color:#E8EDE8 !important; background:rgba(255,255,255,.045) !important;
+  border:1px solid var(--fade-line) !important; border-radius:999px !important;
+}
+.app-shell :where(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea) {
+  color:var(--fade-ivory) !important; background:rgba(0,0,0,.42) !important;
+  border:1px solid rgba(255,255,255,.32) !important; border-radius:16px !important;
+}
+.app-shell :where(input,select,textarea):focus {
+  border-color:var(--fade-lime) !important;
+  box-shadow:0 0 0 3px rgba(200,255,0,.12) !important;
+}
+.app-shell .customer-schedule-scroll,.app-shell .owner-table-wrap,
+.app-shell .customer-history-wrap,.app-shell .barber-stock-table-wrap {
+  border:1px solid var(--fade-line) !important; border-radius:18px !important;
+  overflow:auto; background:rgba(0,0,0,.28) !important;
+}
+.app-shell :where(.staff-schedule-table,.customer-schedule-table) {
+  background:rgba(0,0,0,.18) !important; border-color:var(--fade-line) !important;
+}
+.app-shell :where(.staff-schedule-table,.customer-schedule-table) thead th {
+  color:#F5F7F3 !important; background:rgba(255,255,255,.085) !important;
+  border-color:var(--fade-line) !important;
+}
+.app-shell :where(.staff-schedule-table,.customer-schedule-table) tbody th {
+  color:#F5F7F3 !important; background:rgba(255,255,255,.035) !important;
+}
+.app-shell :where(.staff-schedule-table,.customer-schedule-table) td,
+.app-shell :where(.staff-schedule-table,.customer-schedule-table) th {
+  border-color:rgba(255,255,255,.16) !important;
+}
+.app-shell :where(.schedule-slot.is-open,.staff-open-slot) {
+  color:var(--fade-lime) !important; background:rgba(200,255,0,.075) !important;
+  border:1px solid rgba(200,255,0,.45) !important; border-radius:999px !important;
+}
+.app-shell :where(.schedule-slot.is-selected,.schedule-slot.is-open:hover,
+ .staff-open-slot:hover:not(:disabled)) {
+  color:#080B05 !important; background:var(--fade-lime) !important;
+  border-color:var(--fade-lime) !important;
+}
+.app-shell :where(.schedule-slot.is-busy,.staff-day-off-slot,.staff-empty-slot) {
+  color:#AAB1AB !important; background:rgba(255,255,255,.055) !important;
+  border-color:rgba(255,255,255,.13) !important; border-radius:999px !important;
+}
+.app-shell .staff-booking-cell {
+  color:#F5F7F3 !important; background:rgba(255,255,255,.07) !important;
+  border-color:rgba(255,255,255,.2) !important; border-radius:13px !important;
+}
+.app-shell :where(.barber-stock-page,.barber-admin-card,.customer-profile-modal,
+ .customer-profile-identity,.customer-profile-stats > div,.customer-profile-field,
+ .customer-profile-history-row,.shop-product-card,.shop-cart-drawer,.shop-order-summary,
+ .shop-products-panel,.shop-page-heading,.shop-detail-modal) {
+  color:#F5F7F3 !important; background:rgba(255,255,255,.045) !important;
+  border-color:var(--fade-line) !important;
+}
+.app-shell :where(.barber-stock-heading h2,.barber-stock-summary strong,
+ .barber-stock-table th,.barber-stock-table td strong,.customer-profile-modal-heading h3,
+ .customer-profile-identity strong,.customer-profile-stats strong,
+ .customer-profile-section-title span,.customer-profile-field strong,
+ .customer-profile-history-meta > strong,.shop-product-copy h3,
+ .shop-product-card-bottom strong,.shop-order-total strong) { color:#F5F7F3 !important; }
+.app-shell :where(.barber-stock-refresh,.barber-stock-save,.customer-profile-edit,
+ .customer-role-controls button,.shop-product-card button,.shop-page-heading>button) {
+  color:#080B05 !important; background:var(--fade-lime) !important;
+  border-color:var(--fade-lime) !important; border-radius:999px !important;
+}
+.app-shell :where(.customer-profile-field span,.customer-profile-section-title small,
+ .customer-profile-history-row small,.barber-stock-summary span,.barber-stock-footnote) {
+  color:var(--fade-muted) !important;
+}
+.app-shell :where(.booking-modal,.staff-booking-modal,.staff-logout-dialog,
+ .booking-success,.booking-duration-notice,.customer-profile-modal) {
+  color:#F5F7F3 !important; background:rgba(5,9,6,.96) !important;
+  border:1px solid var(--fade-line-bright) !important; border-radius:22px !important;
+}
+.app-shell :where(.booking-modal h3,.staff-booking-modal h2,.booking-modal-time) {
+  color:var(--fade-lime) !important;
+}
+.app-shell :where(.customer-role-badge,.customer-role-badge.role-owner,
+ .customer-profile-loyalty,.barber-stock-count) {
+  color:var(--fade-lime) !important; background:rgba(200,255,0,.08) !important;
+  border-color:rgba(200,255,0,.35) !important;
+}
+.app-shell :where(.customer-role-controls select,.barber-stock-toolbar input,
+ .barber-stock-table input,.customer-profile-modal .customer-edit-form input,
+ .customer-profile-modal .customer-edit-form textarea) {
+  color:#F5F7F3 !important; background:rgba(0,0,0,.48) !important;
+  border-color:var(--fade-line) !important;
+}
+.customer-shop {
+  background:transparent !important;
+  --shop-accent:#C8FF00; --shop-text:#F5F7F3; --shop-muted:#B4BBB5;
+}
+.customer-shop :where(.shop-customer-nav,.shop-sidebar,.shop-cart-drawer) {
+  background:rgba(5,9,6,.94) !important; border-color:var(--fade-line) !important;
+}
+.customer-shop :where(.shop-customer-nav button.active,.shop-side-link.active b) {
+  color:#080B05 !important; background:var(--fade-lime) !important;
+}
+.customer-shop :where(.shop-product-card,.shop-products-panel,.shop-order-summary,
+ .shop-cart-item,.shop-page-heading,.shop-detail-modal) {
+  color:#F5F7F3 !important; background:rgba(255,255,255,.045) !important;
+  border-color:var(--fade-line) !important; border-radius:18px !important;
+}
+.customer-shop :where(.shop-product-copy h3,.shop-product-card-bottom strong,
+ .shop-full-item-copy>strong,.shop-order-total) { color:#F5F7F3 !important; }
+.customer-shop :where(.shop-primary-button,.shop-checkout-button,.shop-product-card-bottom button) {
+  color:#080B05 !important; background:var(--fade-lime) !important;
+  border-color:var(--fade-lime) !important; border-radius:999px !important;
+}
+@media (max-width:760px) {
+ .app-shell :where(.auth-card,.customer-schedule-card,.unified-booking-card,
+  .today-overview,.owner-reports-section,.customer-account-dashboard,.stock-page,
+  .products-page,.customer-management,.staff-dayoff-manager) {
+   border-radius:18px !important; padding-left:clamp(12px,4vw,20px);
+   padding-right:clamp(12px,4vw,20px);
+ }
+ .app-shell .customer-schedule-scroll { max-width:100%; }
+}
+@media (prefers-reduced-motion:reduce) {
+ .app-shell *, .app-shell *::before, .app-shell *::after {
+  animation-duration:.01ms !important; transition-duration:.01ms !important;
+ }
+}
+
+/* Consistent FADE action hierarchy: primary/confirm actions use lime across all roles. */
+.app-shell :where(
+  button[type="submit"],
+  .primary-button,.btn-primary,.button-primary,.primary-action,
+  .confirm-button,.confirmation-button,.confirm-action,.action-confirm,
+  .save-button,.save-action,.approve-button,.approve-action,
+  .complete-button,.complete-action,.accept-button,.success-button,
+  .staff-modal-actions button:last-child,
+  .modal-actions button:last-child,
+  .confirm-dialog-actions button:last-child,
+  .booking-modal-actions button:last-child,
+  .staff-booking-modal .modal-actions button:last-child,
+  .customer-edit-form button[type="submit"],
+  .customer-profile-modal button[type="submit"],
+  .customer-management button[type="submit"],
+  .barber-stock-save,.barber-stock-refresh,
+  .customer-profile-edit,.shop-primary-button,.shop-checkout-button
+) {
+  color:#080B05 !important;
+  background:linear-gradient(110deg,#D7FF43 0%,#C8FF00 52%,#B5ED00 100%) !important;
+  border:1px solid #D5FF35 !important;
+  box-shadow:0 8px 26px rgba(200,255,0,.2),inset 0 1px 0 rgba(255,255,255,.5) !important;
+}
+.app-shell :where(
+  button[type="submit"],.primary-button,.btn-primary,.button-primary,
+  .primary-action,.confirm-button,.confirmation-button,.confirm-action,
+  .save-button,.save-action,.approve-button,.complete-button,.accept-button,
+  .success-button,.staff-modal-actions button:last-child,
+  .modal-actions button:last-child,.confirm-dialog-actions button:last-child,
+  .booking-modal-actions button:last-child
+):not(:disabled):hover {
+  filter:brightness(1.06) !important;
+  box-shadow:0 0 0 3px rgba(200,255,0,.14),0 10px 30px rgba(200,255,0,.24) !important;
+}
+.app-shell :where(button[type="submit"],.confirm-button,.confirmation-button,.save-button,.approve-button,.complete-button):disabled {
+  opacity:.5 !important;
+  filter:saturate(.55) !important;
+}
