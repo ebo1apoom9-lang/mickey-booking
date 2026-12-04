@@ -132,6 +132,8 @@ const [accountSaving, setAccountSaving] = useState(false)
 const [barberAccountName, setBarberAccountName] = useState('')
 const [barberAccountPhone, setBarberAccountPhone] = useState('')
 const [barberAccountSaving, setBarberAccountSaving] = useState(false)
+const [avatarUploading, setAvatarUploading] = useState(false)
+const [avatarFileInputKey, setAvatarFileInputKey] = useState(0)
 
   const [selectedService, setSelectedService] = useState('')
   const [selectedBarber, setSelectedBarber] = useState('')
@@ -231,7 +233,7 @@ return () => {
 
       const { data: profile, error: profileError } = await supabase
         .from('profiles')
-        .select('id, full_name, phone, role, is_active')
+        .select('id, full_name, phone, role, is_active, avatar_url')
         .eq('id', user.id)
         .maybeSingle()
 
@@ -342,7 +344,7 @@ const loadBookingData = useCallback(async () => {
 
     supabase
       .from('active_barbers')
-      .select('id, full_name')
+      .select('id, full_name, avatar_url')
       .order('full_name'),
   ])
 
@@ -691,6 +693,45 @@ setMessage(tr('บันทึกข้อมูลสมาชิกเรี�
     setMessage('')
   }
 
+  async function handleBarberAvatarUpload(event) {
+    const file = event.target.files?.[0]
+    if (!file || !user || !isBarber) return
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) { setMessage(tr('กรุณาเลือกรูป JPG, PNG หรือ WebP', 'Choose a JPG, PNG, or WebP image.')); setAvatarFileInputKey(v => v + 1); return }
+    if (file.size > 5 * 1024 * 1024) { setMessage(tr('\u0e02\u0e19\u0e32\u0e14\u0e44\u0e1f\u0e25\u0e4c\u0e15\u0e49\u0e2d\u0e07\u0e44\u0e21\u0e48\u0e40\u0e01\u0e34\u0e19 5 MB', 'Image must be 5 MB or smaller.')); setAvatarFileInputKey(v => v + 1); return }
+    setAvatarUploading(true); setMessage('')
+    try {
+      const image = new Image(); const sourceUrl = URL.createObjectURL(file)
+      try {
+        await new Promise((resolve, reject) => { image.onload = resolve; image.onerror = () => reject(new Error('Could not read this image.')); image.src = sourceUrl })
+        const scale = Math.min(1, 640 / Math.max(image.naturalWidth, image.naturalHeight))
+        const canvas = document.createElement('canvas'); canvas.width = Math.max(1, Math.round(image.naturalWidth * scale)); canvas.height = Math.max(1, Math.round(image.naturalHeight * scale))
+        const context = canvas.getContext('2d'); if (!context) throw new Error('Image processing is not supported on this device.')
+        context.drawImage(image, 0, 0, canvas.width, canvas.height)
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.86)); if (!blob) throw new Error('Could not process this image.')
+        const path = user.id + '/avatar.jpg'
+        const { error: uploadError } = await supabase.storage.from('fade-avatars').upload(path, blob, { contentType: 'image/jpeg', upsert: true, cacheControl: '3600' }); if (uploadError) throw uploadError
+        const { data: publicData } = supabase.storage.from('fade-avatars').getPublicUrl(path)
+        const { data, error } = await supabase.from('profiles').update({ avatar_url: publicData.publicUrl + '?v=' + Date.now() }).eq('id', user.id).eq('role', 'barber').select('id, full_name, phone, role, is_active, avatar_url').single()
+        if (error) throw error; setStaffProfile(data); setMessage(tr('อัปเดตรูปโปรไฟล์เรียบร้อยแล้ว', 'Profile photo updated successfully.'))
+      } finally { URL.revokeObjectURL(sourceUrl) }
+    } catch (error) { console.error('handleBarberAvatarUpload:', error); setMessage(error.message || tr('อัปโหลดรูปไม่สำเร็จ', 'Could not upload profile photo.')) }
+    finally { setAvatarUploading(false); setAvatarFileInputKey(v => v + 1) }
+  }
+  async function removeBarberAvatar() {
+    if (!user || !isBarber || !staffProfile?.avatar_url || avatarUploading) return
+    if (!window.confirm(tr('\u0e15\u0e49\u0e2d\u0e07\u0e01\u0e32\u0e23\u0e19\u0e33\u0e23\u0e39\u0e1b\u0e42\u0e1b\u0e23\u0e44\u0e1f\u0e25\u0e4c\u0e2d\u0e2d\u0e01\u0e43\u0e0a\u0e48\u0e2b\u0e23\u0e37\u0e2d\u0e44\u0e21\u0e48?', 'Remove your profile photo?'))) return
+    setAvatarUploading(true); setMessage('')
+    try {
+      const { data, error } = await supabase.from('profiles').update({ avatar_url: null }).eq('id', user.id).eq('role', 'barber').select('id, full_name, phone, role, is_active, avatar_url').single()
+      if (error) throw error
+      const { error: storageError } = await supabase.storage.from('fade-avatars').remove([user.id + '/avatar.jpg'])
+      if (storageError) console.warn('Avatar file cleanup:', storageError.message)
+      setStaffProfile(data); setMessage(tr('\u0e19\u0e33\u0e23\u0e39\u0e1b\u0e42\u0e1b\u0e23\u0e44\u0e1f\u0e25\u0e4c\u0e2d\u0e2d\u0e01\u0e41\u0e25\u0e49\u0e27', 'Profile photo removed.'))
+      await loadBookingData()
+    } catch (error) { console.error('removeBarberAvatar:', error); setMessage(error.message || tr('\u0e44\u0e21\u0e48\u0e2a\u0e32\u0e21\u0e32\u0e23\u0e16\u0e19\u0e33\u0e23\u0e39\u0e1b\u0e2d\u0e2d\u0e01\u0e44\u0e14\u0e49', 'Could not remove profile photo.')) }
+    finally { setAvatarUploading(false) }
+  }
+
   async function saveBarberAccountDetails(event) {
     event.preventDefault()
     if (!user || !isBarber) return
@@ -711,7 +752,7 @@ setMessage(tr('บันทึกข้อมูลสมาชิกเรี�
         .from('profiles')
         .update({ full_name: normalizedName, phone: normalizedPhone })
         .eq('id', user.id)
-        .select('id, full_name, phone, role, is_active')
+        .select('id, full_name, phone, role, is_active, avatar_url')
         .single()
       if (error) throw error
       if (!data) throw new Error(tr('ไม่พบข้อมูลบัญชีช่าง', 'Barber account could not be found.'))
@@ -1567,7 +1608,7 @@ const renderStaffScheduleCell = (barber, hour) => {
   if (!authInitialized || (user && profileLoading)) {
     return (
       <div className="app-shell">
-        <header><p>FADE BARBER STUDIO</p></header>
+        <header><div className="fade-reference-brand"><span>FADE</span><small>BARBER STUDIO</small></div></header>
         <main className="main">
           <StaffPageSkeleton />
           <p className="sr-only" role="status">กำลังตรวจสอบบัญชีของคุณ...</p>
@@ -1581,7 +1622,7 @@ const renderStaffScheduleCell = (barber, hour) => {
   return (
     <div className="app-shell">
 <header className="app-header">
-  <p>FADE BARBER STUDIO</p>
+  <div className="fade-reference-brand"><span>FADE</span><small>BARBER STUDIO</small></div>
 
   {(['/', '/login', '/reset-password', '/booking', '/products', '/cart', '/account', '/owner', '/barber'].includes(route)) && (
     <div className="language-switch">
@@ -1911,16 +1952,13 @@ const renderStaffScheduleCell = (barber, hour) => {
                 <label>{tr('วันที่', 'Date')}
                   <input type="date" value={scheduleDate} onChange={(event) => setScheduleDate(event.target.value)} />
                 </label>
-                <button type="button" className="refresh-button" onClick={() => { loadOwnerBookings(); loadStaffAvailability() }} disabled={loading}>
-                  {tr('รีเฟรชตาราง', 'Refresh Schedule')}
-                </button>
               </div>
               <div className="customer-schedule-scroll">
                 <table className="staff-schedule-table schedule-time-grid">
                   <thead>
                     <tr>
                       <th>{tr('เวลา', 'Time')}</th>
-                      {barbers.map((barber) => <th key={barber.id}>{barber.full_name}</th>)}
+                      {barbers.map((barber) => <th key={barber.id}><div className="customer-barber-heading">{barber.avatar_url ? <img src={barber.avatar_url} alt="" loading="lazy" /> : <span className="customer-barber-avatar-fallback">{(barber.full_name || 'B').trim().charAt(0).toUpperCase()}</span>}<span>{barber.full_name}</span></div></th>)}
                     </tr>
                   </thead>
                   <tbody>
@@ -1935,6 +1973,11 @@ const renderStaffScheduleCell = (barber, hour) => {
                     {!barbers.length && <tr><td colSpan={1}>{tr('ไม่พบรายชื่อช่าง', 'No barbers found.')}</td></tr>}
                   </tbody>
                 </table>
+              </div>
+              <div className="schedule-refresh-footer">
+                <button type="button" className="schedule-refresh-button" onClick={() => { loadOwnerBookings(); loadStaffAvailability() }} disabled={loading}>
+                  {loading ? tr('กำลังโหลด...','Loading...') : tr('รีเฟรชตาราง','Refresh Schedule')}
+                </button>
               </div>
 
             </section>
@@ -2347,7 +2390,7 @@ const renderStaffScheduleCell = (barber, hour) => {
                   <thead>
                     <tr>
                       <th>{tr('เวลา', 'Time')}</th>
-                      {barbers.map((barber) => <th key={barber.id}>{barber.full_name}</th>)}
+                      {barbers.map((barber) => <th key={barber.id}><div className="customer-barber-heading">{barber.avatar_url ? <img src={barber.avatar_url} alt="" loading="lazy" /> : <span className="customer-barber-avatar-fallback">{(barber.full_name || 'B').trim().charAt(0).toUpperCase()}</span>}<span>{barber.full_name}</span></div></th>)}
                     </tr>
                   </thead>
                   <tbody>
@@ -2373,7 +2416,15 @@ const renderStaffScheduleCell = (barber, hour) => {
                 <h2>{tr('แก้ไขบัญชีของฉัน', 'Edit My Account')}</h2>
                 <p className="staff-account-description">{tr('จัดการข้อมูลส่วนตัวของบัญชีช่าง', 'Manage your personal barber account details.')}</p>
                 <form className="staff-account-card" onSubmit={saveBarberAccountDetails}>
-                  <div className="staff-account-avatar" aria-hidden="true">{(staffProfile?.full_name || 'B').trim().charAt(0).toUpperCase()}</div>
+                  <div className="staff-avatar-editor">
+  <div className="staff-account-avatar">{staffProfile?.avatar_url ? <img src={staffProfile.avatar_url} alt={tr('รูปโปรไฟล์ช่าง', 'Barber profile avatar')} /> : <span>{(staffProfile?.full_name || 'B').trim().charAt(0).toUpperCase()}</span>}</div>
+  <div className="staff-avatar-controls">
+    <label className="staff-avatar-upload-button" htmlFor={'barber-avatar-' + avatarFileInputKey}>{avatarUploading ? tr('กำลังอัปโหลด...', 'Uploading...') : tr('เปลี่ยนรูปโปรไฟล์', 'Change Profile Photo')}</label>
+    <input key={avatarFileInputKey} id={'barber-avatar-' + avatarFileInputKey} className="staff-avatar-file-input" type="file" accept="image/jpeg,image/png,image/webp" onChange={handleBarberAvatarUpload} disabled={avatarUploading} />
+    <small>{tr('JPG, PNG \u0e2b\u0e23\u0e37\u0e2d WebP - \u0e44\u0e21\u0e48\u0e40\u0e01\u0e34\u0e19 5 MB - \u0e1b\u0e23\u0e31\u0e1a\u0e02\u0e19\u0e32\u0e14\u0e2d\u0e31\u0e15\u0e42\u0e19\u0e21\u0e31\u0e15\u0e34', 'JPG, PNG or WebP - Up to 5 MB - Automatically optimized')}</small>
+    {staffProfile?.avatar_url && <button type="button" className="staff-avatar-remove-button" onClick={removeBarberAvatar} disabled={avatarUploading}>{tr('\u0e19\u0e33\u0e23\u0e39\u0e1b\u0e2d\u0e2d\u0e01', 'Remove photo')}</button>}
+  </div>
+</div>
                   <label>{tr('ชื่อ-นามสกุล', 'Full Name')}
                     <input value={barberAccountName} onChange={(event) => setBarberAccountName(event.target.value)} disabled={barberAccountSaving} required maxLength={120} />
                   </label>
@@ -2487,7 +2538,7 @@ const renderStaffScheduleCell = (barber, hour) => {
                     <thead>
                       <tr>
                         <th>{tr('เวลา', 'Time')}</th>
-                        {barbers.map((barber) => <th key={barber.id}>{barber.full_name}</th>)}
+                        {barbers.map((barber) => <th key={barber.id}><div className="customer-barber-heading">{barber.avatar_url ? <img src={barber.avatar_url} alt="" loading="lazy" /> : <span className="customer-barber-avatar-fallback">{(barber.full_name || 'B').trim().charAt(0).toUpperCase()}</span>}<span>{barber.full_name}</span></div></th>)}
                       </tr>
                     </thead>
                     <tbody>
@@ -2559,10 +2610,10 @@ const renderStaffScheduleCell = (barber, hour) => {
                       </label>
                       <label>
                         {tr('เลือกช่าง', 'Choose Barber')}
-                        <select value={selectedBarber} onChange={(event) => { setSelectedBarber(event.target.value); setDismissedBookingDurationNotice(false) }}>
-                          <option value="">{tr('ช่างคนไหนก็ได้ · ให้ระบบจัดสรร', 'Any Barber · Auto-assign')}</option>
-                          {barbers.map((barber) => <option key={barber.id} value={barber.id}>{barber.full_name}</option>)}
-                        </select>
+                        <div className="customer-barber-picker">
+                          <button type="button" className={"customer-barber-option customer-any-barber " + (!selectedBarber ? "is-selected" : "")} onClick={() => { setSelectedBarber(''); setDismissedBookingDurationNotice(false) }}><span className="customer-barber-avatar-fallback">{"\u2726"}</span><span>{tr('\u0e0a\u0e48\u0e32\u0e07\u0e04\u0e19\u0e44\u0e2b\u0e19\u0e01\u0e47\u0e44\u0e14\u0e49', 'Any Barber')}</span><small>{tr('\u0e43\u0e2b\u0e49\u0e23\u0e30\u0e1a\u0e1a\u0e08\u0e31\u0e14\u0e2a\u0e23\u0e23\u0e0a\u0e48\u0e32\u0e07', 'Auto-assign')}</small></button>
+                          {barbers.map((barber) => <button type="button" key={barber.id} className={"customer-barber-option " + (String(selectedBarber) === String(barber.id) ? "is-selected" : "")} onClick={() => { setSelectedBarber(barber.id); setDismissedBookingDurationNotice(false) }}>{barber.avatar_url ? <img src={barber.avatar_url} alt={barber.full_name} loading="lazy" /> : <span className="customer-barber-avatar-fallback">{(barber.full_name || 'B').trim().charAt(0).toUpperCase()}</span>}<span>{barber.full_name}</span></button>)}
+                        </div>
                       </label>
                       {chosenService && (
                         <div className="unified-service-summary">
