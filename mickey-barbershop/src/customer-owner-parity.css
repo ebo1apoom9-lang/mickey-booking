@@ -169,3 +169,236 @@
     padding-top: 78px !important;
   }
 }
+
+
+/* CUSTOMER MASTER TEMPLATE — matched to Products page proportions.
+   Scope is intentionally limited to Customer booking/account routes. */
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) {
+  --customer-master-bg: #0b0b0b;
+  --customer-master-panel: #141414;
+  --customer-master-panel-raised: #191919;
+  --customer-master-line: rgba(200,255,0,.22);
+  --customer-master-muted: #9b9488;
+  --customer-master-text: #f2eee5;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) > .main {
+  box-sizing: border-box;
+  width: calc(100% - 302px);
+  max-width: 1480px;
+  margin: 0 18px 0 284px;
+  padding: 24px 4px 48px;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav {
+  position: fixed;
+  inset: 18px auto 18px 18px;
+  z-index: 120;
+  box-sizing: border-box;
+  width: 248px;
+  height: auto;
+  max-height: calc(100dvh - 36px);
+  padding: 22px 16px;
+  gap: 7px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 1px solid var(--customer-master-line);
+  border-radius: 16px;
+  background: linear-gradient(155deg,#2a2a2f 0%,#06110d 100%);
+  box-shadow: 12px 0 36px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.035);
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav > button {
+  min-height: 44px;
+  padding: 11px 13px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-card,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-history,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-account-dashboard {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 22px;
+  padding: 22px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 11px;
+  background: var(--customer-master-panel);
+  box-shadow: 0 8px 28px rgba(0,0,0,.22);
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-card {
+  border-color: var(--customer-master-line);
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-card h2,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-account-dashboard h2,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-history h2 {
+  margin: 7px 0 9px;
+  color: var(--customer-master-text);
+  font-size: clamp(21px,1.8vw,26px);
+  line-height: 1.3;
+  font-weight: 600;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-card .auth-description,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-account-dashboard > p,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-history > p {
+  color: var(--customer-master-muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-date-first,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-account-details {
+  gap: 14px;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-date-first input[type="date"],
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-account-details input {
+  min-height: 42px;
+  border: 1px solid var(--customer-master-line);
+  border-radius: 8px;
+  background: #202020;
+  color: var(--customer-master-text);
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 9px;
+  background: #101010;
+  scrollbar-color: #c8ff00 #171717;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 54px;
+  background: #202a22;
+  border-bottom: 1px solid var(--customer-master-line);
+  color: #e6eae5;
+  font-size: 12px;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table tbody th {
+  background: #151515;
+  color: #e6eae5;
+  font-size: 12px;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table tbody td {
+  background: #101010;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-account-dashboard .customer-account-details,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-history .customer-history-wrap {
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 9px;
+  background: #101010;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-account-dashboard button,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-card button {
+  border-radius: 8px;
+}
+@media (min-width:761px) and (max-width:900px) {
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) > .main {
+    width: calc(100% - 260px);
+    margin: 0 12px 0 236px;
+    padding: 18px 0 36px;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav {
+    inset: 12px auto 12px 12px;
+    width: 210px;
+    max-height: calc(100dvh - 24px);
+    padding: 18px 13px;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-mobile-sidebar-toggle {
+    display: none !important;
+  }
+}
+@media (max-width:760px) {
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-mobile-sidebar-toggle {
+    position: fixed !important;
+    top: 14px !important;
+    left: 14px !important;
+    right: auto !important;
+    z-index: 151 !important;
+    display: inline-flex !important;
+    width: 46px !important;
+    min-width: 46px !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 8px !important;
+    border: 1px solid var(--customer-master-line) !important;
+    border-radius: 10px !important;
+    background: linear-gradient(145deg,#2a2a2f,#06110d) !important;
+    color: #e6eae5 !important;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-sidebar-backdrop {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 160 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    border: 0 !important;
+    background: rgba(0,0,0,.66) !important;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav,
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav:not(.is-open) {
+    position: fixed !important;
+    inset: 12px auto 12px 12px !important;
+    z-index: 170 !important;
+    width: min(300px,calc(100vw - 24px)) !important;
+    max-width: calc(100vw - 24px) !important;
+    height: auto !important;
+    max-height: calc(100dvh - 24px) !important;
+    margin: 0 !important;
+    padding: 20px 16px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    border: 1px solid var(--customer-master-line) !important;
+    border-radius: 15px !important;
+    transform: translateX(calc(-100% - 20px)) !important;
+    transition: transform .24s ease !important;
+    box-shadow: 0 0 0 100vmax rgba(0,0,0,.66),12px 0 36px rgba(0,0,0,.42) !important;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav.is-open {
+    transform: translateX(0) !important;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav > button {
+    display: flex !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding: 11px 12px !important;
+    text-align: left !important;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) > .main {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 78px 12px 28px !important;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-card,
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-history,
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-account-dashboard {
+    padding: 16px 13px !important;
+    margin-bottom: 14px;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav,
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav button {
+    transition: none !important;
+  }
+}
