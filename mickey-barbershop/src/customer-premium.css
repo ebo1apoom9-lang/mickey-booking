@@ -577,7 +577,6 @@
 .app-shell:not(:has(.staff-sidebar)) .app-header > p { color:#E8D6A3; font-family:Georgia,"Times New Roman",serif; font-size:clamp(18px,2vw,22px); font-weight:600; letter-spacing:.28em; }
 .app-shell:not(:has(.staff-sidebar)) .app-header > p::after { content:"BARBER STUDIO"; display:block; margin-top:4px; color:#8A8780; font:600 9px/1.4 Arial,sans-serif; letter-spacing:.3em; }
 
-
 /* Account Management refinement — barber and customer */
 .app-shell .staff-account-section {
   width: min(100%, 820px);
