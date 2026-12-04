@@ -5,7 +5,7 @@
   --cx-ink: #090a09;
   --cx-panel: rgba(21, 21, 19, .92);
   --cx-line: rgba(200, 255, 0, .22);
-  --cx-muted: #a69c88;
+  --cx-muted: #E6EAE5;
 }
 .app-shell:has(.booking-customer-nav) .main {
   padding-top: 28px;
@@ -29,7 +29,7 @@
   content: "BARBER STUDIO";
   display: block;
   padding: 0 12px 13px;
-  color: #82765d;
+  color: #C8FF00;
   font-size: 8px;
   letter-spacing: 2.1px;
 }
@@ -46,16 +46,16 @@
   transform: translateX(2px);
 }
 .app-shell .booking-customer-nav button.active {
-  color: #17130c;
-  border-color: #e4ca91;
-  background: linear-gradient(115deg,#e1c78e,#b89455);
+  color: #202A22;
+  border-color: #E6EAE5;
+  background: linear-gradient(115deg,#E6EAE5,#E6EAE5);
   box-shadow: 0 8px 24px rgba(174,137,72,.2);
 }
 .app-shell .booking-customer-nav .customer-sidebar-logout {
   margin-top: 12px;
   border: 1px solid rgba(200, 255, 0,.25);
   background: rgba(200, 255, 0,.045);
-  color: #d0b77e;
+  color: #E6EAE5;
 }
 .unified-booking-card,
 .customer-booking-history,
@@ -116,7 +116,7 @@
   width: min(100%, 360px);
   flex-direction: column;
   gap: 10px;
-  color: #e6d8bb;
+  color: #E6EAE5;
   font-size: 13px;
   font-weight: 600;
 }
@@ -147,7 +147,7 @@
   border: 1px solid rgba(200, 255, 0,.35) !important;
   border-radius: 10px !important;
   background: rgba(200, 255, 0,.08) !important;
-  color: #e4cd9b !important;
+  color: #E6EAE5 !important;
 }
 .schedule-legend {
   display: flex;
@@ -173,8 +173,8 @@
   background: rgba(5,6,5,.56) !important;
 }
 .customer-schedule-table thead th {
-  color: #d8c18e !important;
-  background: #242118 !important;
+  color: #E6EAE5 !important;
+  background: #202A22 !important;
   font-size: 11px;
   letter-spacing: .4px;
 }
@@ -209,7 +209,7 @@
   border: 1px solid rgba(200, 255, 0,.32);
   border-radius: 10px;
   background: rgba(200, 255, 0,.08);
-  color: #e4cd9b;
+  color: #E6EAE5;
 }
 .customer-history-wrap {
   margin-top: 18px;
@@ -218,8 +218,8 @@
   overflow-x: auto;
 }
 .customer-history-table th {
-  color: #dfc995 !important;
-  background: #252218 !important;
+  color: #E6EAE5 !important;
+  background: #202A22 !important;
   font-size: 11px;
   letter-spacing: .5px;
 }
@@ -235,21 +235,21 @@
   border: 1px solid rgba(200, 255, 0,.25);
   border-radius: 30px;
   background: rgba(200, 255, 0,.08);
-  color: #e2cc9d;
+  color: #E6EAE5;
   font-size: 10px;
   white-space: nowrap;
 }
 .booking-modal {
   border: 1px solid rgba(200, 255, 0,.4) !important;
   border-radius: 22px !important;
-  background: linear-gradient(145deg,#242219,#10110f) !important;
+  background: linear-gradient(145deg,#202A22,#10110f) !important;
   box-shadow: 0 30px 100px rgba(0,0,0,.65) !important;
 }
 .booking-modal h3 {
   color: #f3ead8;
   font: 500 30px Georgia,serif;
 }
-.booking-modal label { color: #d9c9a8; }
+.booking-modal label { color: #E6EAE5; }
 .booking-modal select {
   min-height: 48px;
   border: 1px solid rgba(200, 255, 0,.3);
@@ -281,8 +281,8 @@
 .booking-modal-actions button[type="submit"],
 .booking-modal-actions button:last-child {
   border-radius: 11px;
-  background: linear-gradient(115deg,#e0c78f,#b48e50);
-  color: #17130c;
+  background: linear-gradient(115deg,#E6EAE5,#E6EAE5);
+  color: #202A22;
 }
 .customer-account-dashboard {
   padding: clamp(24px,4vw,44px) !important;
@@ -304,7 +304,7 @@
   color: #ded5c4;
 }
 .customer-account-details p:last-child { border-bottom: 0; }
-.customer-account-details b { color: #d9c18b; }
+.customer-account-details b { color: #E6EAE5; }
 .customer-account-dashboard button,
 .customer-account-dashboard input {
   border-radius: 10px;
@@ -312,9 +312,9 @@
 .customer-shop.bbr-shop-layout {
   --shop-bg:#090a09;
   --shop-card:#171714;
-  --shop-card-2:#1d1b16;
+  --shop-card-2:#202A22;
   --shop-text:#f2ecdf;
-  --shop-muted:#a69c88;
+  --shop-muted:#E6EAE5;
   --shop-line:rgba(200, 255, 0,.22);
   --shop-gold:#C8FF00;
   --shop-gold-bright:#E6EAE5;
@@ -334,8 +334,8 @@
   transition: .2s ease;
 }
 .customer-shop .shop-customer-nav button.active {
-  background: linear-gradient(115deg,#e1c78e,#b89455);
-  color: #17130c;
+  background: linear-gradient(115deg,#E6EAE5,#E6EAE5);
+  color: #202A22;
 }
 .customer-shop .shop-toolbar {
   border-color: rgba(200, 255, 0,.16);
@@ -366,21 +366,21 @@
 }
 .customer-shop .shop-product-image {
   border-radius: 12px;
-  background: linear-gradient(145deg,#28251d,#11120f);
+  background: linear-gradient(145deg,#202A22,#11120f);
 }
 .customer-shop .shop-product-copy h3 { color: #eee4d2; }
-.customer-shop .shop-product-card-bottom strong { color: #e2c88f; }
+.customer-shop .shop-product-card-bottom strong { color: #E6EAE5; }
 .customer-shop .shop-product-card-bottom button,
 .customer-shop .shop-detail-add {
   border-radius: 10px;
-  background: linear-gradient(115deg,#e1c78e,#b89455);
-  color: #17130c;
+  background: linear-gradient(115deg,#E6EAE5,#E6EAE5);
+  color: #202A22;
 }
 .customer-shop .shop-cart-drawer,
 .customer-shop .shop-detail-modal {
   border: 1px solid rgba(200, 255, 0,.32);
   border-radius: 20px;
-  background: linear-gradient(145deg,#242219,#10110f);
+  background: linear-gradient(145deg,#202A22,#10110f);
 }
 @media (max-width: 760px) {
   .app-shell .booking-customer-nav::before { padding-top: 3px; }
@@ -427,8 +427,8 @@
   padding: 0 8px !important;
   border: 0 !important;
   border-bottom: 1px solid rgba(200, 255, 0,.2) !important;
-  background: linear-gradient(180deg,#28251d,#1b1a15) !important;
-  color: #cdb783 !important;
+  background: linear-gradient(180deg,#202A22,#202A22) !important;
+  color: #E6EAE5 !important;
   font: 600 10px/1.2 Arial,sans-serif !important;
   letter-spacing: 1px;
   text-align: center;
@@ -441,8 +441,8 @@
   width: 160px;
   padding-left: 20px !important;
   text-align: left;
-  color: #e8d8b4 !important;
-  background: linear-gradient(180deg,#302b20,#211f18) !important;
+  color: #E6EAE5 !important;
+  background: linear-gradient(180deg,#202A22,#202A22) !important;
 }
 .customer-schedule-table tbody tr {
   background: rgba(255,255,255,.008);
@@ -497,9 +497,9 @@
 }
 .customer-schedule-table .schedule-slot.is-open:hover:not(:disabled) {
   transform: translateY(-2px);
-  border-color: #e3c98f !important;
+  border-color: #E6EAE5 !important;
   background: linear-gradient(145deg,rgba(218,190,129,.32),rgba(166,129,66,.18)) !important;
-  color: #fff0cb !important;
+  color: #E6EAE5 !important;
   box-shadow: 0 7px 18px rgba(0,0,0,.25), 0 0 0 2px rgba(200, 255, 0,.07) !important;
 }
 .customer-schedule-table .schedule-slot.is-busy,
@@ -625,7 +625,7 @@
 .app-shell .customer-account-details label {
   display: grid;
   gap: 10px;
-  color: #d9c99e;
+  color: #E6EAE5;
   font-size: 13px;
   font-weight: 600;
   line-height: 1.5;
@@ -688,7 +688,7 @@
 }
 .app-shell .customer-account-details p:last-child { border-bottom: 0; }
 .app-shell .customer-account-details b {
-  color: #cdb77f;
+  color: #E6EAE5;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: .04em;
