@@ -129,6 +129,9 @@ const [accountEditing, setAccountEditing] = useState(false)
 const [accountEditName, setAccountEditName] = useState('')
 const [accountEditPhone, setAccountEditPhone] = useState('')
 const [accountSaving, setAccountSaving] = useState(false)
+const [barberAccountName, setBarberAccountName] = useState('')
+const [barberAccountPhone, setBarberAccountPhone] = useState('')
+const [barberAccountSaving, setBarberAccountSaving] = useState(false)
 
   const [selectedService, setSelectedService] = useState('')
   const [selectedBarber, setSelectedBarber] = useState('')
@@ -227,7 +230,7 @@ return () => {
 
       const { data: profile, error: profileError } = await supabase
         .from('profiles')
-        .select('id, full_name, role, is_active')
+        .select('id, full_name, phone, role, is_active')
         .eq('id', user.id)
         .maybeSingle()
 
@@ -679,6 +682,49 @@ setMessage(tr('บันทึกข้อมูลสมาชิกเรี�
     setAccountEditPhone(customer?.phone || '')
     setAccountEditing(true)
     setMessage('')
+  }
+
+  function startBarberAccountEdit() {
+    setBarberAccountName(staffProfile?.full_name || '')
+    setBarberAccountPhone(staffProfile?.phone || '')
+    setMessage('')
+  }
+
+  async function saveBarberAccountDetails(event) {
+    event.preventDefault()
+    if (!user || !isBarber) return
+    const normalizedName = barberAccountName.trim()
+    const normalizedPhone = barberAccountPhone.replace(/[^0-9]/g, '')
+    if (!normalizedName) {
+      setMessage(tr('กรุณากรอกชื่อ-นามสกุล', 'Please enter your full name.'))
+      return
+    }
+    if (normalizedPhone.length < 9 || normalizedPhone.length > 15) {
+      setMessage(tr('กรุณากรอกเบอร์โทรศัพท์ 9–15 หลัก', 'Please enter a phone number with 9–15 digits.'))
+      return
+    }
+    setBarberAccountSaving(true)
+    setMessage('')
+    try {
+      const { data, error } = await supabase
+        .from('profiles')
+        .update({ full_name: normalizedName, phone: normalizedPhone })
+        .eq('id', user.id)
+        .select('id, full_name, phone, role, is_active')
+        .single()
+      if (error) throw error
+      if (!data) throw new Error(tr('ไม่พบข้อมูลบัญชีช่าง', 'Barber account could not be found.'))
+      setStaffProfile(data)
+      await supabase.auth.updateUser({
+        data: { ...user.user_metadata, full_name: normalizedName, phone: normalizedPhone },
+      })
+      setMessage(tr('บันทึกข้อมูลบัญชีเรียบร้อยแล้ว', 'Account details saved successfully.'))
+    } catch (error) {
+      console.error('saveBarberAccountDetails:', error)
+      setMessage(error.message || tr('ไม่สามารถบันทึกข้อมูลบัญชีได้', 'Could not save account details.'))
+    } finally {
+      setBarberAccountSaving(false)
+    }
   }
 
   async function saveAccountDetails(event) {
@@ -1731,6 +1777,7 @@ const renderStaffScheduleCell = (barber, hour) => {
   </a>
 
   {isBarber && (
+    <>
     <a
       href="#stock"
       className={activeStaffPage === 'stock' ? 'active' : ''}
@@ -1741,6 +1788,19 @@ const renderStaffScheduleCell = (barber, hour) => {
     >
       {tr('สต๊อกสินค้า', 'Stock Inventory')}
     </a>
+    <a
+      href="#account"
+      className={activeStaffPage === 'account' ? 'active' : ''}
+      onClick={(e) => {
+        e.preventDefault()
+        startBarberAccountEdit()
+        setActiveStaffPage('account')
+        setMobileSidebarOpen(false)
+      }}
+    >
+      {tr('แก้ไขบัญชี', 'Edit Account')}
+    </a>
+    </>
   )}
 
   {isOwner && (
@@ -2364,6 +2424,29 @@ const renderStaffScheduleCell = (barber, hour) => {
 )}
 
             {activeStaffPage === 'stock' && <StockPage tr={tr} />}
+            {activeStaffPage === 'account' && (
+              <section id="barber-account" className="auth-card staff-account-section">
+                <span className="gold-text">FADE BARBER STUDIO · ACCOUNT</span>
+                <h2>{tr('แก้ไขบัญชีของฉัน', 'Edit My Account')}</h2>
+                <p className="staff-account-description">{tr('จัดการข้อมูลส่วนตัวของบัญชีช่าง', 'Manage your personal barber account details.')}</p>
+                <form className="staff-account-card" onSubmit={saveBarberAccountDetails}>
+                  <div className="staff-account-avatar" aria-hidden="true">{(staffProfile?.full_name || 'B').trim().charAt(0).toUpperCase()}</div>
+                  <label>{tr('ชื่อ-นามสกุล', 'Full Name')}
+                    <input value={barberAccountName} onChange={(event) => setBarberAccountName(event.target.value)} disabled={barberAccountSaving} required maxLength={120} />
+                  </label>
+                  <label>{tr('เบอร์โทรศัพท์', 'Phone Number')}
+                    <input type="tel" value={barberAccountPhone} onChange={(event) => setBarberAccountPhone(event.target.value)} disabled={barberAccountSaving} required minLength={9} maxLength={20} />
+                  </label>
+                  <label>{tr('อีเมล', 'Email Address')}
+                    <input type="email" value={user.email || ''} disabled readOnly />
+                  </label>
+                  <div className="staff-modal-actions">
+                    <button type="submit" disabled={barberAccountSaving}>{barberAccountSaving ? tr('กำลังบันทึก...', 'Saving...') : tr('บันทึกการเปลี่ยนแปลง', 'Save Changes')}</button>
+                    <button type="button" className="secondary" disabled={barberAccountSaving} onClick={startBarberAccountEdit}>{tr('คืนค่าข้อมูล', 'Reset')}</button>
+                  </div>
+                </form>
+              </section>
+            )}
           </>
         )}
 
