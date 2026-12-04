@@ -1236,52 +1236,22 @@ setMessage(tr('บันทึกข้อมูลสมาชิกเรี�
     setLoading(false)
   }
 
-  async function handleMoveStaffBooking(booking) {
-    const current = new Date(booking.starts_at)
-    const currentLocal = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit' }).format(current)
-    const currentTime = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Bangkok', hour: '2-digit', minute: '2-digit', hour12: false }).format(current)
-    const nextDate = window.prompt(tr('วันที่ใหม่ (YYYY-MM-DD)', 'New date (YYYY-MM-DD)'), currentLocal)
-    if (!nextDate) return
-    const nextTime = window.prompt(tr('เวลาใหม่ (HH:MM)', 'New time (HH:MM)'), currentTime)
-    if (!nextTime) return
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(nextDate) || !/^([01]\d|2[0-3]):00$/.test(nextTime)) {
-      setMessage(tr('รูปแบบวันที่หรือเวลาไม่ถูกต้อง', 'Invalid date or time format.'))
+  async function handleDeleteStaffBooking(booking) {
+    if (!isOwner || !booking?.id) return
+    const confirmed = window.confirm(tr('ยืนยันลบคิวนี้ถาวรใช่หรือไม่? เมื่อลบแล้วจะไม่สามารถกู้คืนได้ และสามารถสร้างคิวใหม่ได้', 'Permanently delete this booking? This cannot be undone. You can create a new booking afterward.'))
+    if (!confirmed) return
+    setLoading(true)
+    const { error } = await supabase.from('bookings').delete().eq('id', booking.id)
+    if (error) {
+      setMessage(error.message)
+      setLoading(false)
       return
     }
-    const starts = new Date(`${nextDate}T${nextTime}:00+07:00`)
-    const duration = Number(booking.duration_minutes_snapshot || 60)
-    const ends = new Date(starts.getTime() + duration * 60000)
-    const closing = new Date(`${nextDate}T20:00:00+07:00`)
-    const opening = new Date(`${nextDate}T10:00:00+07:00`)
-    if (starts < opening || starts <= new Date() || ends > closing) {
-      setMessage(tr('เวลาใหม่ต้องอยู่ในเวลาทำการ 10:00–20:00 และเป็นเวลาในอนาคต', 'New time must be in the future and within business hours (10:00–20:00).'))
-      return
-    }
-    const weekday = new Date(nextDate + 'T12:00:00+07:00').getUTCDay()
-    if (shopClosedDays.includes(weekday)) {
-      setMessage(tr('วันที่เลือกเป็นวันปิดร้าน', 'The shop is closed on the selected date.'))
-      return
-    }
-    if (weeklyDaysOff.some((day) => String(day.barber_id) === String(booking.barber_id) && Number(day.weekday) === weekday)) {
-      setMessage(tr('ช่างคนนี้หยุดในวันที่เลือก', 'This barber is off on the selected date.'))
-      return
-    }
-    const blocked = staffTimeBlocks.some((block) => String(block.barber_id) === String(booking.barber_id) && starts < new Date(block.ends_at) && ends > new Date(block.starts_at))
-    if (blocked) {
-      setMessage(tr('ช่างถูก Block ในช่วงเวลานี้ กรุณาเลือกเวลาใหม่', 'This barber has blocked the selected time. Choose another time.'))
-      return
-    }
-    const conflict = ownerBookings.some((other) => {
-      if (other.id === booking.id || other.barber_id !== booking.barber_id || ['Cancelled', 'No Show'].includes(other.status)) return false
-      return starts < new Date(other.ends_at) && ends > new Date(other.starts_at)
-    })
-    if (conflict) {
-      setMessage(tr('ช่างมีคิวอื่นในช่วงเวลานี้แล้ว กรุณาเลือกเวลาใหม่', 'This barber already has another booking during that time. Choose another time.'))
-      return
-    }
-    await handleStaffBookingUpdate(booking.id, { starts_at: starts.toISOString(), ends_at: ends.toISOString() })
+    setOwnerBookings((previous) => previous.filter((item) => item.id !== booking.id))
+    setSelectedStaffBooking(null)
+    setMessage(tr('ลบคิวเรียบร้อยแล้ว สามารถลงคิวใหม่ได้', 'Booking deleted. You can create a new booking.'))
+    setLoading(false)
   }
-
   async function handleLogout() {
     setLoading(true)
     setMessage('')
@@ -2911,7 +2881,7 @@ const renderStaffScheduleCell = (barber, hour) => {
                 </select>
               </label>
               <div className="staff-modal-actions">
-                <button type="button" disabled={loading} onClick={() => handleMoveStaffBooking(selectedStaffBooking)}>{tr('ย้ายคิว', 'Move booking')}</button>
+                {isOwner && <button type="button" className="customer-profile-cancel" disabled={loading} onClick={() => handleDeleteStaffBooking(selectedStaffBooking)}>{tr('ลบคิวนี้', 'Delete booking')}</button>}
                 <button type="button" className="secondary" onClick={() => setSelectedStaffBooking(null)}>{tr('ปิด', 'Close')}</button>
               </div>
             </section>
