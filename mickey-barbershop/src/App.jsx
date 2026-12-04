@@ -2738,21 +2738,16 @@ const renderStaffScheduleCell = (barber, hour) => {
         {user && !isOwner && customer && ['/products', '/cart'].includes(route) && <CustomerShopPage tr={tr} navigate={navigate} route={route} onLogout={() => setShowLogoutConfirm(true)} />}
 
         {isStaffDashboard && selectedScheduleAction && (
-          <div className="staff-booking-overlay" onClick={(event) => { if (event.target === event.currentTarget) setSelectedScheduleAction(null) }}>
-            <section className="staff-booking-modal" role="dialog" aria-modal="true" aria-label="Manage time slot">
-              <button className="staff-modal-close" type="button" onClick={() => setSelectedScheduleAction(null)}>{'\u00D7'}</button>
+          <div className="staff-booking-overlay schedule-action-overlay" onClick={(event) => { if (event.target === event.currentTarget) setSelectedScheduleAction(null) }}>
+            <section className="staff-booking-modal schedule-action-modal" role="dialog" aria-modal="true" aria-label="Manage time slot">
+              <button className="staff-modal-close schedule-action-close" type="button" aria-label="Close" onClick={() => setSelectedScheduleAction(null)}>{'\u00D7'}</button>
               <span className="gold-text">SCHEDULE ACTIONS</span>
               <h2>{selectedScheduleAction.barber.full_name}</h2>
-              <p>{scheduleDate} ? {String(selectedScheduleAction.hour).padStart(2, '0')}:00</p>
-              {selectedScheduleAction.blocked ? (
-                <button type="button" disabled={loading} onClick={async () => { await handleToggleScheduleBlock(selectedScheduleAction.barber.id, selectedScheduleAction.hour); setSelectedScheduleAction(null) }}>Unblock this time</button>
-              ) : (
-                <div className="staff-modal-actions">
-                  {scheduleDate === bangkokDate() && (isOwner || String(selectedScheduleAction.barber.id) === String(user?.id)) && <button type="button" onClick={() => { setOwnerWalkInBarber(isBarber ? user.id : selectedScheduleAction.barber.id); setOwnerWalkInTime(String(selectedScheduleAction.hour).padStart(2, '0') + ':00'); setShowOwnerAddBooking(true); setSelectedScheduleAction(null); setMessage('') }}>Add Walk-in Booking</button>}
-                  <button type="button" className="secondary" disabled={loading} onClick={async () => { await handleToggleScheduleBlock(selectedScheduleAction.barber.id, selectedScheduleAction.hour); setSelectedScheduleAction(null) }}>Block this time</button>
-                </div>
-              )}
-              <button type="button" className="secondary" onClick={() => setSelectedScheduleAction(null)}>Close</button>
+              <p className="schedule-action-time">{scheduleDate}{' ? '}{String(selectedScheduleAction.hour).padStart(2, '0')}:00</p>
+              <div className="schedule-action-buttons">
+                <button type="button" className="schedule-action-add" disabled={loading || selectedScheduleAction.blocked || scheduleDate !== bangkokDate() || (!isOwner && String(selectedScheduleAction.barber.id) !== String(user?.id))} onClick={() => { setOwnerWalkInBarber(isBarber ? user.id : selectedScheduleAction.barber.id); setOwnerWalkInTime(String(selectedScheduleAction.hour).padStart(2, '0') + ':00'); setShowOwnerAddBooking(true); setSelectedScheduleAction(null); setMessage('') }}>Add Walk-in Booking</button>
+                <button type="button" className="schedule-action-block" disabled={loading} onClick={async () => { await handleToggleScheduleBlock(selectedScheduleAction.barber.id, selectedScheduleAction.hour); setSelectedScheduleAction(null) }}>{selectedScheduleAction.blocked ? 'Unblock this time' : 'Block this time'}</button>
+              </div>
             </section>
           </div>
         )}
