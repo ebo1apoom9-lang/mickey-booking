@@ -2798,7 +2798,7 @@ const renderStaffScheduleCell = (barber, hour) => {
               <h2>{selectedScheduleAction.barber.full_name}</h2>
               <p className="schedule-action-time">{scheduleDate}{' ? '}{String(selectedScheduleAction.hour).padStart(2, '0')}:00</p>
               <div className="schedule-action-buttons">
-                <button type="button" className="schedule-action-add" disabled={loading || selectedScheduleAction.blocked || scheduleDate !== bangkokDate() || (!isOwner && String(selectedScheduleAction.barber.id) !== String(user?.id))} onClick={() => { setOwnerWalkInBarber(isBarber ? user.id : selectedScheduleAction.barber.id); setOwnerWalkInTime(String(selectedScheduleAction.hour).padStart(2, '0') + ':00'); setShowOwnerAddBooking(true); setSelectedScheduleAction(null); setMessage('') }}>Add Walk-in Booking</button>
+                <button type="button" className="schedule-action-add" disabled={loading || selectedScheduleAction.blocked || scheduleDate !== bangkokDate()} onClick={() => { setOwnerWalkInBarber(selectedScheduleAction.barber.id); setOwnerWalkInTime(String(selectedScheduleAction.hour).padStart(2, '0') + ':00'); setShowOwnerAddBooking(true); setSelectedScheduleAction(null); setMessage('') }}>Add Walk-in Booking</button>
                 <button type="button" className="schedule-action-block" disabled={loading} onClick={async () => { await handleToggleScheduleBlock(selectedScheduleAction.barber.id, selectedScheduleAction.hour); setSelectedScheduleAction(null) }}>{selectedScheduleAction.blocked ? 'Unblock this time' : 'Block this time'}</button>
               </div>
             </section>
@@ -2832,11 +2832,11 @@ const renderStaffScheduleCell = (barber, hour) => {
                     </div>}
                   </div>
                 </label>
-                {isOwner && <label>{tr('Barber', 'Barber')}<select value={ownerWalkInBarber} onChange={event => setOwnerWalkInBarber(event.target.value)} required disabled={ownerWalkInSaving}><option value="">{tr('Select barber', 'Select barber')}</option>{barbers.map(barber => <option key={barber.id} value={barber.id}>{barber.full_name}</option>)}</select></label>}
+                <label>{tr('Barber', 'Barber')}<select value={ownerWalkInBarber} onChange={event => setOwnerWalkInBarber(event.target.value)} required disabled={ownerWalkInSaving}><option value="">{tr('Select barber', 'Select barber')}</option>{barbers.map(barber => <option key={barber.id} value={barber.id}>{barber.full_name}</option>)}</select></label>
                 <label>{tr("Today's start time", "Today's start time")}<select value={ownerWalkInTime} onChange={event => setOwnerWalkInTime(event.target.value)} required disabled={ownerWalkInSaving || !ownerWalkInService}><option value="">{tr('Select time', 'Select time')}</option>{Array.from({ length: 20 }, (_, index) => { const minutes=10*60+index*30; const hour=Math.floor(minutes/60); const minute=minutes%60; const time=('0'+hour).slice(-2)+':'+('0'+minute).slice(-2); const service=services.find(item=>String(item.id)===String(ownerWalkInService)); const finish=minutes+Number(service?.duration_minutes||60); const startDate=new Date(bangkokDate()+'T'+time+':00+07:00'); const allowed=finish<=20*60&&startDate.getTime()>=Date.now()-30*60*1000; return allowed?<option key={time} value={time}>{time}</option>:null; })}</select></label>
                 <div className="staff-modal-actions"><button type="submit" disabled={ownerWalkInSaving || !services.length || !ownerWalkInBarber}>{ownerWalkInSaving?tr('Adding booking...', 'Adding booking...'):tr('Add Booking', 'Add Booking')}</button><button type="button" className="secondary" onClick={()=>{setShowOwnerAddBooking(false);setShowWalkInServiceOptions(false)}} disabled={ownerWalkInSaving}>{tr('Cancel', 'Cancel')}</button></div>
                 {!services.length && <p className="booking-note">{tr('No active services are available.', 'No active services are available.')}</p>}
-                {isOwner && !barbers.length && <p className="booking-note">{tr('No active barbers are available.', 'No active barbers are available.')}</p>}
+                {!barbers.length && <p className="booking-note">{tr('No active barbers are available.', 'No active barbers are available.')}</p>}
                 <p className="booking-note">{tr('The system checks shop hours, days off and schedule conflicts before saving. Today only.', 'The system checks shop hours, days off and schedule conflicts before saving. Today only.')}</p>
               </form>
             </section>
