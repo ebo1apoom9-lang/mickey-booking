@@ -2889,7 +2889,7 @@ const renderStaffScheduleCell = (barber, hour) => {
                 </button>
               )}
               <label>{tr('เปลี่ยนสถานะ', 'Change status')}
-                <select value={selectedStaffBooking.status || 'Confirmed'} disabled={loading} onChange={async (event) => {
+                <select value={selectedStaffBooking.status || 'Confirmed'} disabled={loading || ['In Progress', 'Completed'].includes(selectedStaffBooking.status)} onChange={async (event) => {
                   const nextStatus = event.target.value
                   if (nextStatus === 'Cancelled') {
                     await handleStaffCancelBooking(selectedStaffBooking)
@@ -2898,7 +2898,7 @@ const renderStaffScheduleCell = (barber, hour) => {
                   const saved = await handleStaffBookingUpdate(selectedStaffBooking.id, { status: nextStatus })
                   if (saved) setSelectedStaffBooking((previous) => previous ? { ...previous, status: nextStatus } : previous)
                 }}>
-                  {['Confirmed', 'Checked In', 'In Progress', 'Completed', 'Cancelled', 'No Show'].map((status) => <option key={status} value={status}>{statusLabel(status, language)}</option>)}
+                  {['Confirmed', 'Checked In', 'Cancelled', 'No Show', ...(['In Progress', 'Completed'].includes(selectedStaffBooking.status) ? [selectedStaffBooking.status] : [])].map((status) => <option key={status} value={status} disabled={['In Progress', 'Completed'].includes(status)}>{statusLabel(status, language)}</option>)}
                 </select>
               </label>
               <label>{tr('การชำระเงิน', 'Payment status')}
