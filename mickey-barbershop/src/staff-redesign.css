@@ -117,7 +117,25 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   margin-top: 24px; padding: clamp(18px,2.5vw,30px);
   border-color: rgba(200,255,0,.35); background: #151515;
 }
-.customer-edit-entry { display:flex; justify-content:flex-end; margin-bottom:18px; }
+.staff-booking-modal { position:relative; }
+.customer-edit-entry {
+  position:absolute; top:18px; right:62px; z-index:3;
+  display:flex; justify-content:flex-end; margin:0;
+}
+.customer-edit-pencil {
+  display:grid; place-items:center; width:34px; height:34px; padding:7px;
+  color:#d8dfd7; background:rgba(255,255,255,.045);
+  border:1px solid rgba(230,234,229,.22); border-radius:9px;
+  cursor:pointer; transition:background .18s ease,border-color .18s ease,color .18s ease;
+}
+.customer-edit-pencil:hover {
+  color:#fff; background:rgba(230,234,229,.12);
+  border-color:rgba(230,234,229,.48);
+}
+.customer-edit-pencil svg {
+  width:17px; height:17px; fill:none; stroke:currentColor;
+  stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;
+}
 .customer-edit-form {
   display:grid; grid-template-columns: repeat(2,minmax(0,1fr));
   gap: 14px; width:100%; padding:20px;

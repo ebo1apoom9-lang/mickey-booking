@@ -2846,22 +2846,22 @@ const renderStaffScheduleCell = (barber, hour) => {
         {selectedStaffBooking && (
           <div className="staff-booking-overlay" onClick={(event) => { if (event.target === event.currentTarget) setSelectedStaffBooking(null) }}>
             <section className="staff-booking-modal" role="dialog" aria-modal="true" aria-label={tr('จัดการคิว', 'Manage booking')}>
-              {selectedStaffBooking?.customer?.id && (
+              {selectedStaffBooking?.customer?.id && String(editingCustomerId) !== String(selectedStaffBooking.customer.id) && (
                 <div className="customer-edit-entry">
-                  {String(editingCustomerId) === String(selectedStaffBooking.customer.id)
-                    ? renderCustomerEditForm(selectedStaffBooking.customer.id)
-                    : (
-                      <button
-                        type="button"
-                        onClick={() => startCustomerEdit(selectedStaffBooking.customer)}
-                      >
-                        {tr('แก้ไขข้อมูลลูกค้า', 'Edit customer details')}
-                      </button>
-                    )}
+                  <button
+                    type="button"
+                    className="customer-edit-pencil"
+                    aria-label={tr('แก้ไขข้อมูลลูกค้า', 'Edit customer details')}
+                    title={tr('แก้ไขข้อมูลลูกค้า', 'Edit customer details')}
+                    onClick={() => startCustomerEdit(selectedStaffBooking.customer)}
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z" /></svg>
+                  </button>
                 </div>
               )}
+              {selectedStaffBooking?.customer?.id && String(editingCustomerId) === String(selectedStaffBooking.customer.id) && renderCustomerEditForm(selectedStaffBooking.customer.id)}
 
-              <button className="staff-modal-close" type="button" onClick={() => setSelectedStaffBooking(null)}>×</button>
+              <button className="staff-modal-close" type="button" onClick={() => { setEditingCustomerId(''); setSelectedStaffBooking(null) }}>×</button>
               <span className="gold-text">BOOKING DETAILS</span>
               <h2>{selectedStaffBooking.customer?.full_name || tr('ลูกค้า', 'Customer')}</h2>
               <div className="staff-booking-details">
