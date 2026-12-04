@@ -1044,3 +1044,36 @@ select:focus-visible, textarea:focus-visible {
   border:1px solid #46534A !important;
   box-shadow:none !important;
 }
+
+/* Refine only the schedule grid structure to black and neutral grey.
+   Keep all queue/booking state colors exactly as currently defined above. */
+.app-shell .staff-schedule-table,
+.app-shell .customer-schedule-table {
+  background:#101114 !important;
+  border-color:#34363B !important;
+}
+.app-shell .staff-schedule-table thead th,
+.app-shell .customer-schedule-table thead th {
+  background:#24262B !important;
+  color:#E5E7EB !important;
+  border-color:#41444B !important;
+}
+.app-shell .staff-schedule-table thead th:first-child,
+.app-shell .staff-schedule-table tbody th,
+.app-shell .customer-schedule-table thead th:first-child,
+.app-shell .customer-schedule-table tbody th {
+  background:#1B1D22 !important;
+  color:#D5D7DC !important;
+  border-color:#383B42 !important;
+}
+.app-shell .staff-schedule-table tbody td,
+.app-shell .customer-schedule-table tbody td {
+  background:#15171B !important;
+  border-color:#30333A !important;
+}
+.app-shell .staff-schedule-table tbody tr:nth-child(even) td,
+.app-shell .staff-schedule-table tbody tr:nth-child(even) th,
+.app-shell .customer-schedule-table tbody tr:nth-child(even) td,
+.app-shell .customer-schedule-table tbody tr:nth-child(even) th {
+  background:#1A1C21 !important;
+}
