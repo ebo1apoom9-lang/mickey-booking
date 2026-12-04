@@ -456,6 +456,13 @@ select:focus-visible, textarea:focus-visible {
 .app-shell .main .subtitle {
   color: var(--fade-muted);
 }
+/* Clear blue accent for section subheadings and subtitles. */
+.app-shell .main h2,
+.app-shell .main h3,
+.app-shell .main h4,
+.app-shell .main .subtitle {
+  color: #78BDF2;
+}
 .app-shell .auth-card,
 .app-shell .hero,
 .app-shell .today-overview,

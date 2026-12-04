@@ -642,15 +642,3 @@
   filter:brightness(1.12) !important;
   box-shadow:none !important;
 }
-
-/* Softer primary action for the staff Add Booking form. */
-.app-shell .owner-walkin-modal .owner-add-booking-form .staff-modal-actions button[type="submit"] {
-  border: 1px solid #9DB56A !important;
-  background: linear-gradient(120deg, #AFC583, #96AE65) !important;
-  color: #182014 !important;
-  box-shadow: 0 3px 10px rgba(145, 173, 80, .10) !important;
-}
-.app-shell .owner-walkin-modal .owner-add-booking-form .staff-modal-actions button[type="submit"]:not(:disabled):hover {
-  filter: brightness(1.03) !important;
-  box-shadow: 0 4px 12px rgba(145, 173, 80, .14) !important;
-}
