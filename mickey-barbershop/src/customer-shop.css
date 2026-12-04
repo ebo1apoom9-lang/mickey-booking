@@ -1028,3 +1028,17 @@ body.shop-overlay-open { overflow:hidden; }
 .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table tbody td {
   border-color: rgba(167, 173, 168, .22) !important;
 }
+
+/* Customer shop navigation: lime hamburger, ivory labels, no gold text */
+.customer-shop .customer-mobile-sidebar-toggle .hamburger-lines i {
+  background: #C8FF00 !important;
+}
+.customer-shop .shop-customer-nav > button,
+.customer-shop .shop-side-link {
+  color: #E2E8E1 !important;
+}
+.customer-shop .shop-customer-nav > button.active,
+.customer-shop .shop-side-link.active,
+.customer-shop .shop-side-link[aria-current="page"] {
+  color: #C8FF00 !important;
+}

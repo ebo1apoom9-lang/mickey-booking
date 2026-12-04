@@ -733,3 +733,22 @@
 .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table tbody td {
   border-color: rgba(167, 173, 168, .22) !important;
 }
+
+/* FADE navigation color correction: remove gold from hamburger and menu labels */
+.app-shell .mobile-sidebar-toggle .hamburger-lines i,
+.app-shell .customer-mobile-sidebar-toggle .hamburger-lines i {
+  background: #C8FF00 !important;
+}
+.app-shell .mobile-menu-label {
+  color: #E2E8E1 !important;
+}
+.app-shell:has(.staff-sidebar) .staff-sidebar a,
+.app-shell:has(.staff-sidebar) .staff-sidebar button,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav > button {
+  color: #E2E8E1 !important;
+}
+.app-shell:has(.staff-sidebar) .staff-sidebar a.active,
+.app-shell:has(.staff-sidebar) .staff-sidebar button.active,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav > button.active {
+  color: #C8FF00 !important;
+}
