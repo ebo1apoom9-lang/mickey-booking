@@ -2110,6 +2110,35 @@ const renderStaffScheduleCell = (barber, hour) => {
                 </p>
               )}
 
+              <section className="customer-profile-section owner-barber-accounts" aria-labelledby="owner-barber-accounts-title">
+                <div className="customer-profile-section-title">
+                  <span id="owner-barber-accounts-title">{tr('บัญชีช่างตัดผม', 'BARBER ACCOUNTS')}</span>
+                  <small>{tr('บัญชีที่เปลี่ยน Role เป็น Barber จะแสดงแยกในตารางนี้', 'Accounts assigned the Barber role are listed separately here.')}</small>
+                </div>
+                <p>{tr('บัญชีช่างทั้งหมด', 'Total Barber Accounts')} {ownerCustomers.filter(item => item.role === 'barber').length} {tr('บัญชี', 'accounts')}</p>
+                <div className="owner-table-wrap">
+                  <table className="owner-booking-table">
+                    <thead><tr>
+                      <th>{tr('ชื่อช่าง', 'Barber Name')}</th>
+                      <th>{tr('เบอร์โทรศัพท์', 'Phone Number')}</th>
+                      <th>{tr('อีเมล', 'Email')}</th>
+                      <th>{tr('รายละเอียด', 'Details')}</th>
+                    </tr></thead>
+                    <tbody>
+                      {ownerCustomers.filter(item => item.role === 'barber').filter(item => {
+                        const search = customerSearch.toLowerCase()
+                        return (item.full_name || '').toLowerCase().includes(search) || (item.phone || '').includes(customerSearch) || (item.email || '').toLowerCase().includes(search)
+                      }).map(item => <tr key={item.id}>
+                        <td>{item.full_name || '-'}</td>
+                        <td>{item.phone || '-'}</td>
+                        <td>{item.email || '-'}</td>
+                        <td><button type="button" className="refresh-button" onClick={() => setSelectedCustomer(item)}>{tr('ดูข้อมูล', 'View Details')}</button></td>
+                      </tr>)}
+                      {!ownerCustomers.some(item => item.role === 'barber') && <tr><td colSpan={4}>{tr('ยังไม่มีบัญชีที่กำหนด Role เป็น Barber', 'No accounts have the Barber role yet.')}</td></tr>}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
               {selectedCustomer && (
                 <div className="customer-modal-backdrop" onMouseDown={(event) => {
                   if (event.target === event.currentTarget && !customerEditSaving) {
