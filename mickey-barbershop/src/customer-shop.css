@@ -638,3 +638,59 @@ body.shop-overlay-open { overflow:hidden; }
     transition: none !important;
   }
 }
+
+/* FADE customer shop navigation: share the Booking/Account sidebar and hamburger behavior. */
+.customer-shop .shop-customer-nav {
+  position:fixed; inset:18px auto 18px 18px; z-index:120; width:248px; height:auto; max-height:none;
+  display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start; gap:7px;
+  overflow-y:auto; padding:22px 16px; border:1px solid var(--fade-line); border-radius:16px;
+  background:linear-gradient(155deg,#2A2A2F 0%,#06110D 100%);
+  box-shadow:12px 0 36px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.035);
+}
+.customer-shop .shop-customer-nav > button:not(.customer-mobile-menu-toggle) {
+  display:flex; width:100%; min-height:46px; flex:0 0 auto; align-items:center; justify-content:flex-start;
+  padding:11px 13px; border:1px solid transparent; border-radius:10px; background:transparent;
+  color:var(--fade-ivory); text-align:left; font-size:13px;
+}
+.customer-shop .shop-customer-nav > button.active {
+  color:var(--fade-gold); border-color:var(--fade-line-strong);
+  background:linear-gradient(100deg,rgba(200,255,0,.15),rgba(200,255,0,.035));
+  box-shadow:inset 3px 0 0 var(--fade-gold);
+}
+.customer-shop .shop-main-area { width:auto; min-width:0; margin:0 0 0 284px; padding:0 22px 28px 0; }
+.customer-shop .customer-mobile-sidebar-toggle,.customer-shop .customer-sidebar-backdrop { display:none; }
+@media(max-width:900px) { .customer-shop .shop-main-area { margin-left:0; } }
+@media(max-width:760px) {
+  .customer-shop .customer-mobile-sidebar-toggle {
+    position:fixed!important; top:14px!important; left:14px!important; right:auto!important; z-index:151!important;
+    display:inline-flex!important; width:46px!important; min-width:46px!important; height:46px!important; min-height:46px!important;
+    align-items:center!important; justify-content:center!important; margin:0!important; padding:8px!important;
+    border:1px solid var(--fade-line-strong)!important; border-radius:10px!important;
+    background:linear-gradient(145deg,#2A2A2F,#06110D)!important; color:var(--fade-champagne)!important;
+  }
+  .customer-shop .customer-sidebar-backdrop {
+    position:fixed!important; inset:0!important; z-index:160!important; display:block!important;
+    width:100%!important; height:100%!important; border:0!important; background:rgba(0,0,0,.68)!important;
+  }
+  .customer-shop .shop-customer-nav,.customer-shop .shop-customer-nav:not(.is-open) {
+    position:fixed!important; top:0!important; right:auto!important; bottom:0!important; left:0!important; z-index:170!important;
+    width:min(300px,84vw)!important; max-width:84vw!important; height:100dvh!important; max-height:100dvh!important;
+    margin:0!important; padding:76px 18px 24px!important; overflow-y:auto!important; overflow-x:hidden!important;
+    display:flex!important; flex-direction:column!important; flex-wrap:nowrap!important; align-items:stretch!important;
+    justify-content:flex-start!important; gap:8px!important; border-radius:0 16px 16px 0!important;
+    transform:translateX(-105%)!important; transition:transform .24s ease!important;
+    box-shadow:18px 0 48px rgba(0,0,0,.45)!important;
+  }
+  .customer-shop .shop-customer-nav.is-open { transform:translateX(0)!important; }
+  .customer-shop .shop-customer-nav::before { padding:4px 9px 2px!important; font-size:21px!important; }
+  .customer-shop .shop-customer-nav::after { padding:0 9px 18px!important; }
+  .customer-shop .shop-customer-nav > button:not(.customer-mobile-menu-toggle) {
+    display:flex!important; width:100%!important; min-height:43px!important; flex:0 0 auto!important;
+    align-items:center!important; justify-content:flex-start!important; padding:11px 12px!important;
+    border-radius:9px!important; text-align:left!important;
+  }
+  .customer-shop .shop-customer-nav .customer-mobile-menu-toggle { display:none!important; }
+  .customer-shop .shop-main-area { width:100%!important; margin:0!important; padding:78px 12px 22px!important; }
+  .customer-shop .shop-toolbar { margin-top:0; }
+}
+@media(prefers-reduced-motion:reduce) { .customer-shop .shop-customer-nav,.customer-shop .shop-customer-nav button { transition:none!important; } }
