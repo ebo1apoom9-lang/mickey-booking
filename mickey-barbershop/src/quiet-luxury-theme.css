@@ -802,3 +802,71 @@ body {
   opacity:.5 !important;
   filter:saturate(.55) !important;
 }
+/* FADE strict navigation palette: black, charcoal, forest green, lime and the two approved grays only. */
+.app-shell .mobile-sidebar-toggle,
+.app-shell .customer-mobile-sidebar-toggle {
+  color: #A7ADA8 !important;
+  background: #0B0B0D !important;
+  border: 1px solid #252A27 !important;
+  box-shadow: none !important;
+}
+.app-shell .mobile-sidebar-toggle .hamburger-lines i,
+.app-shell .customer-mobile-sidebar-toggle .hamburger-lines i {
+  background: #C8FF00 !important;
+  border-color: #C8FF00 !important;
+}
+.app-shell .staff-sidebar,
+.app-shell .booking-customer-nav,
+.customer-shop .shop-customer-nav {
+  background: #0B0B0D !important;
+  border-color: #252A27 !important;
+  box-shadow: none !important;
+}
+.app-shell .staff-sidebar a,
+.app-shell .staff-sidebar button,
+.app-shell .staff-sidebar .sidebar-brand,
+.app-shell .staff-sidebar .sidebar-brand span,
+.app-shell .staff-sidebar .gold-text,
+.app-shell .booking-customer-nav > button,
+.customer-shop .shop-customer-nav > button,
+.customer-shop .shop-side-link,
+.customer-shop .shop-sidebar-caption,
+.customer-shop .shop-sidebar-foot {
+  color: #A7ADA8 !important;
+  background-color: transparent !important;
+  border-color: #252A27 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+.app-shell .staff-sidebar a:hover,
+.app-shell .staff-sidebar button:hover,
+.app-shell .staff-sidebar a.active,
+.app-shell .staff-sidebar button.active,
+.app-shell .booking-customer-nav > button:hover,
+.app-shell .booking-customer-nav > button.active,
+.customer-shop .shop-customer-nav > button:hover,
+.customer-shop .shop-customer-nav > button.active,
+.customer-shop .shop-side-link:hover,
+.customer-shop .shop-side-link.active {
+  color: #C8FF00 !important;
+  background: #173322 !important;
+  border-color: #C8FF00 !important;
+  box-shadow: inset 3px 0 0 #C8FF00 !important;
+}
+.customer-shop .shop-side-link b {
+  color: #A7ADA8 !important;
+  background: #252A27 !important;
+  border-color: #252A27 !important;
+}
+.app-shell .staff-sidebar :where(svg,i),
+.app-shell .booking-customer-nav :where(svg,i),
+.customer-shop .shop-customer-nav :where(svg,i) {
+  color: #A7ADA8 !important;
+  fill: currentColor;
+}
+.app-shell .staff-sidebar a.active :where(svg,i),
+.app-shell .staff-sidebar button.active :where(svg,i),
+.app-shell .booking-customer-nav > button.active :where(svg,i),
+.customer-shop .shop-customer-nav > button.active :where(svg,i) {
+  color: #C8FF00 !important;
+}
