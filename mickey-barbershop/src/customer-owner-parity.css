@@ -752,3 +752,67 @@
 .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav > button.active {
   color: #C8FF00 !important;
 }
+
+/* CUSTOMER NAVIGATION PALETTE OVERRIDE — remove all gold, amber, orange and brown. */
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav,
+.customer-shop .shop-customer-nav {
+  border-color: #252A27 !important;
+  background: #0B0B0D !important;
+  box-shadow: 0 20px 55px rgba(0,0,0,.55) !important;
+}
+@media (max-width:760px) {
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav,
+  .customer-shop .shop-customer-nav {
+    border-color: #252A27 !important;
+    background: linear-gradient(155deg,#1C1C1F 0%,#0B0B0D 100%) !important;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav::before,
+  .customer-shop .shop-customer-nav::before {
+    color: #A7ADA8 !important;
+    border-color: #252A27 !important;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav::after,
+  .customer-shop .shop-customer-nav::after {
+    color: #A7ADA8 !important;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav > button,
+  .customer-shop .shop-customer-nav > button {
+    color: #A7ADA8 !important;
+    border-color: transparent !important;
+    background: transparent !important;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav > button.active,
+  .customer-shop .shop-customer-nav > button.active {
+    color: #C8FF00 !important;
+    border-color: #252A27 !important;
+    background: #173322 !important;
+    box-shadow: inset 3px 0 0 #C8FF00 !important;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav .customer-sidebar-logout,
+  .customer-shop .shop-customer-nav .customer-sidebar-logout {
+    color: #A7ADA8 !important;
+    border-color: #252A27 !important;
+    background: #1C1C1F !important;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-mobile-sidebar-toggle,
+  .customer-shop .customer-mobile-sidebar-toggle {
+    color: #A7ADA8 !important;
+    border-color: #252A27 !important;
+    background: #0B0B0D !important;
+    box-shadow: none !important;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-mobile-sidebar-toggle .hamburger-lines i,
+  .customer-shop .customer-mobile-sidebar-toggle .hamburger-lines i {
+    background: #C8FF00 !important;
+    border-color: #C8FF00 !important;
+  }
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav :where(svg,i),
+.customer-shop .shop-customer-nav :where(svg,i) {
+  color: #A7ADA8 !important;
+  fill: currentColor;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav > button.active :where(svg,i),
+.customer-shop .shop-customer-nav > button.active :where(svg,i) {
+  color: #C8FF00 !important;
+}
