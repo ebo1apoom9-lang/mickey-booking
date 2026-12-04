@@ -698,3 +698,236 @@ body.shop-overlay-open { overflow:hidden; }
   .customer-shop .shop-toolbar { margin-top:0; }
 }
 @media(prefers-reduced-motion:reduce) { .customer-shop .shop-customer-nav,.customer-shop .shop-customer-nav button { transition:none!important; } }
+
+/* CUSTOMER VISUAL RESTORE + SHARED MOBILE DRAWER — customer routes only */
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) {
+  --customer-master-panel: #1C1C1F;
+  --customer-master-panel-raised: #24262B;
+  --customer-master-line: rgba(212,175,55,.28);
+  --customer-master-muted: #B7B0A4;
+  --customer-master-text: #F4F0E7;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-card,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-history,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-account-dashboard {
+  background: #1C1C1F !important;
+  border-color: rgba(232,214,163,.2) !important;
+  color: #F4F0E7;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-scroll {
+  background: #1C1C1F !important;
+  border-color: #42454D !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table {
+  background: #1C1C1F !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table thead th {
+  background: #303238 !important;
+  color: #F4F0E7 !important;
+  border-color: #50535B !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table thead th:first-child,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table tbody th {
+  background: #292B31 !important;
+  color: #F4F0E7 !important;
+  border-color: #454850 !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table tbody td {
+  background: #24262B !important;
+  border-color: #3B3E45 !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table tbody tr:nth-child(even) td,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table tbody tr:nth-child(even) th {
+  background: #202227 !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-account-dashboard .customer-account-details,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-history .customer-history-wrap {
+  background: #24262B !important;
+  border-color: rgba(232,214,163,.2) !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-account-details p {
+  color: #F4F0E7 !important;
+  border-color: rgba(244,240,231,.12) !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-account-details b {
+  color: #E8D6A3 !important;
+}
+/* The same drawer geometry, menu rows, active state and motion on all Customer pages. */
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav,
+.customer-shop .shop-customer-nav {
+  box-sizing: border-box !important;
+}
+@media (max-width:760px) {
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav,
+  .customer-shop .shop-customer-nav {
+    position: fixed !important;
+    inset: 12px auto 12px 12px !important;
+    z-index: 170 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    width: min(300px,calc(100vw - 24px)) !important;
+    max-width: calc(100vw - 24px) !important;
+    height: auto !important;
+    max-height: calc(100dvh - 24px) !important;
+    margin: 0 !important;
+    padding: 22px 18px 18px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    border: 1px solid rgba(212,175,55,.32) !important;
+    border-radius: 16px !important;
+    background: linear-gradient(155deg,#2A2A2F 0%,#0B0B0D 100%) !important;
+    box-shadow: 0 24px 70px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.045) !important;
+    transform: translateX(calc(-100% - 24px)) !important;
+    opacity: 0;
+    pointer-events: none;
+    visibility: visible !important;
+    will-change: transform,opacity;
+    transition: transform .34s cubic-bezier(.22,.8,.25,1),opacity .28s ease !important;
+    animation: none !important;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav.is-open,
+  .customer-shop .shop-customer-nav.is-open {
+    transform: translateX(0) !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav::before,
+  .customer-shop .shop-customer-nav::before {
+    display: block !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 0 5px !important;
+    padding: 3px 9px 7px !important;
+    border-bottom: 1px solid rgba(212,175,55,.28) !important;
+    color: #E8D6A3 !important;
+    font: 600 19px/1.3 Georgia,serif !important;
+    letter-spacing: .2em !important;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav::after,
+  .customer-shop .shop-customer-nav::after {
+    display: block !important;
+    flex: 0 0 auto !important;
+    padding: 0 9px 14px !important;
+    color: #B7B0A4 !important;
+    font: 500 9px/1.4 Arial,sans-serif !important;
+    letter-spacing: .2em !important;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav > button,
+  .customer-shop .shop-customer-nav > button {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 46px !important;
+    margin: 0 !important;
+    padding: 11px 13px !important;
+    border: 1px solid transparent !important;
+    border-radius: 10px !important;
+    background: transparent !important;
+    color: #F4F0E7 !important;
+    font: 500 13px/1.35 Arial,sans-serif !important;
+    text-align: left !important;
+    transform: none;
+    transition: color .2s ease,background .2s ease,border-color .2s ease !important;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav > button.active,
+  .customer-shop .shop-customer-nav > button.active {
+    border-color: rgba(212,175,55,.42) !important;
+    background: linear-gradient(100deg,rgba(212,175,55,.16),rgba(212,175,55,.035)) !important;
+    color: #E8D6A3 !important;
+    box-shadow: inset 3px 0 0 #D4AF37 !important;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav .customer-sidebar-logout,
+  .customer-shop .shop-customer-nav .customer-sidebar-logout {
+    margin-top: auto !important;
+    border-color: rgba(212,175,55,.24) !important;
+    background: rgba(212,175,55,.055) !important;
+    color: #E8D6A3 !important;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-mobile-sidebar-toggle,
+  .customer-shop .customer-mobile-sidebar-toggle {
+    position: fixed !important;
+    top: 14px !important;
+    left: 14px !important;
+    right: auto !important;
+    z-index: 151 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 46px !important;
+    min-width: 46px !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    margin: 0 !important;
+    padding: 10px !important;
+    border: 1px solid rgba(212,175,55,.42) !important;
+    border-radius: 10px !important;
+    background: linear-gradient(145deg,#2A2A2F,#0B0B0D) !important;
+    color: #E8D6A3 !important;
+    box-shadow: 0 8px 22px rgba(0,0,0,.28) !important;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-mobile-sidebar-toggle .hamburger-lines,
+  .customer-shop .customer-mobile-sidebar-toggle .hamburger-lines {
+    display: flex !important;
+    width: 22px !important;
+    flex: 0 0 22px !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-mobile-sidebar-toggle .hamburger-lines i,
+  .customer-shop .customer-mobile-sidebar-toggle .hamburger-lines i {
+    display: block !important;
+    width: 22px !important;
+    height: 2px !important;
+    border-radius: 2px !important;
+    background: #E8D6A3 !important;
+    transition: transform .22s ease,opacity .18s ease !important;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-mobile-sidebar-toggle[aria-expanded="true"] .hamburger-lines i:first-child,
+  .customer-shop .customer-mobile-sidebar-toggle[aria-expanded="true"] .hamburger-lines i:first-child {
+    transform: translateY(7px) rotate(45deg) !important;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-mobile-sidebar-toggle[aria-expanded="true"] .hamburger-lines i:nth-child(2),
+  .customer-shop .customer-mobile-sidebar-toggle[aria-expanded="true"] .hamburger-lines i:nth-child(2) {
+    opacity: 0 !important;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-mobile-sidebar-toggle[aria-expanded="true"] .hamburger-lines i:last-child,
+  .customer-shop .customer-mobile-sidebar-toggle[aria-expanded="true"] .hamburger-lines i:last-child {
+    transform: translateY(-7px) rotate(-45deg) !important;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-sidebar-backdrop,
+  .customer-shop .customer-sidebar-backdrop {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 160 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: rgba(0,0,0,.68) !important;
+    backdrop-filter: blur(3px);
+    animation: customerDrawerBackdropIn .24s ease both;
+  }
+}
+@keyframes customerDrawerBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav,
+  .customer-shop .shop-customer-nav,
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-mobile-sidebar-toggle .hamburger-lines i,
+  .customer-shop .customer-mobile-sidebar-toggle .hamburger-lines i {
+    transition: none !important;
+    animation: none !important;
+  }
+}
