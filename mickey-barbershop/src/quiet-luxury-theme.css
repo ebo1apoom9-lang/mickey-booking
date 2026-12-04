@@ -1,0 +1,303 @@
+/* FADE BARBER STUDIO — Quiet Luxury
+   Shared visual layer for Owner, Barber and Customer.
+   Presentation-only overrides: preserve existing app behavior and layout contracts. */
+:root {
+  --fade-black: #06110D;
+  --fade-bio-black: #06110D;
+  --fade-charcoal: #2A2A2F;
+  --fade-slate: #6B7280;
+  --fade-lime: #C8FF00;
+  --fade-ivory: #F4F5F2;
+  --fade-muted: #A4AAA5;
+  --fade-gold: transparent;
+  --fade-champagne: #E6EAE5;
+  --fade-line: rgba(164, 170, 165, .18);
+  --fade-line-strong: rgba(164, 170, 165, .34);
+  --fade-surface-soft: rgba(255, 255, 255, .035);
+  --fade-shadow: 0 12px 30px rgba(0, 0, 0, .20);
+  --fade-radius-sm: 9px;
+  --fade-radius-md: 13px;
+  --fade-radius-lg: 17px;
+  color-scheme: dark;
+}
+
+html { color-scheme: dark; }
+body {
+  background: var(--fade-black);
+  color: var(--fade-ivory);
+}
+.app-shell {
+  min-height: 100vh;
+  color: var(--fade-ivory);
+  background: var(--fade-black);
+}
+.app-shell :where(h1,h2,h3,h4,.sidebar-brand,.gold-text) {
+  color: var(--fade-ivory);
+}
+.app-shell :where(p,small,.muted,.hint,.description) {
+  color: var(--fade-muted);
+}
+.app-shell :where(.app-header,.staff-sidebar,.auth-card,.unified-booking-card,
+  .staff-booking-modal,.staff-logout-dialog,.customer-schedule-card,
+  .today-overview,.booking-modal,.staff-dayoff-manager,.customer-details-panel,
+  .customer-management,.owner-reports-section,.stock-page,.products-page) {
+  border-color: var(--fade-line);
+  box-shadow: var(--fade-shadow);
+}
+.app-shell :where(.staff-sidebar,.auth-card,.staff-booking-modal,.staff-logout-dialog,
+  .customer-schedule-card,.today-overview,.booking-modal,.staff-dayoff-manager,
+  .customer-details-panel,.customer-management,.unified-booking-card) {
+  background: rgba(42, 42, 47, .38);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.app-shell :where(.app-header,.staff-sidebar) {
+  border-color: var(--fade-line);
+}
+.app-shell .sidebar-brand,
+.app-shell .owner-reports-section h3,
+.app-shell .unified-schedule-heading h3 {
+  color: var(--fade-ivory);
+}
+.app-shell .staff-sidebar a,
+.app-shell .staff-sidebar button {
+  color: #D8DDD8;
+  border-color: transparent;
+  border-radius: 9px;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+.app-shell .staff-sidebar a:hover,
+.app-shell .staff-sidebar button:hover {
+  color: var(--fade-lime);
+  border-color: var(--fade-line);
+  background: rgba(200,255,0,.045);
+}
+.app-shell .staff-sidebar a.active {
+  color: var(--fade-lime);
+  border-color: rgba(200,255,0,.22);
+  background: rgba(200,255,0,.075);
+  box-shadow: inset 2px 0 0 var(--fade-lime);
+}
+.app-shell :where(button,input,select,textarea) {
+  font-family: inherit;
+}
+.app-shell :where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  select,textarea) {
+  color: var(--fade-ivory) !important;
+  background-color: rgba(6,17,13,.34) !important;
+  border: 1px solid var(--fade-line-strong) !important;
+  border-radius: var(--fade-radius-sm);
+  box-shadow: none !important;
+}
+.app-shell :where(input,select,textarea):focus {
+  outline: 2px solid rgba(200,255,0,.16);
+  outline-offset: 2px;
+  border-color: rgba(200,255,0,.52) !important;
+}
+.app-shell :where(input,textarea)::placeholder { color: #858D87; }
+.app-shell input[type="date"],
+.app-shell .customer-date-first input[type="date"],
+.app-shell .customer-schedule-toolbar input[type="date"],
+.app-shell .staff-schedule-heading input[type="date"] {
+  background: transparent !important;
+  border-color: var(--fade-line-strong) !important;
+  color: var(--fade-ivory) !important;
+  color-scheme: dark;
+}
+.app-shell .language-switch {
+  background: transparent;
+  border-color: var(--fade-line-strong);
+  border-radius: 999px;
+}
+.app-shell .language-switch button {
+  color: var(--fade-muted);
+  border-radius: 999px;
+  box-shadow: none;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+.app-shell .language-switch button.active {
+  color: #10150B;
+  background: var(--fade-lime);
+  box-shadow: none;
+}
+.app-shell :where(.schedule-refresh-button,.today-overview .refresh-button,
+  .unified-booking-footer button:not(.secondary),.primary-button,.btn-primary,.button-primary) {
+  color: #10150B !important;
+  background: var(--fade-lime) !important;
+  border: 1px solid var(--fade-lime) !important;
+  border-radius: 10px;
+  box-shadow: none !important;
+  font-weight: 700;
+  transition: transform 180ms ease, filter 180ms ease, background-color 180ms ease;
+}
+.app-shell :where(.schedule-refresh-button,.today-overview .refresh-button,
+  .unified-booking-footer button:not(.secondary),.primary-button,.btn-primary,.button-primary):hover:not(:disabled) {
+  filter: brightness(.96);
+  transform: translateY(-1px);
+  box-shadow: none !important;
+}
+.app-shell button {
+  transition-duration: 180ms;
+}
+.app-shell button:active:not(:disabled) { transform: scale(.985); }
+.app-shell :where(.staff-schedule-table,.customer-schedule-table) {
+  border-color: var(--fade-line);
+}
+.app-shell :where(.staff-schedule-table,.customer-schedule-table) thead th {
+  color: #E6EAE5;
+  background: #171D19;
+  border-color: var(--fade-line);
+}
+.app-shell :where(.staff-schedule-table,.customer-schedule-table) tbody th {
+  color: #E6EAE5;
+  background: #111914;
+}
+.app-shell :where(.staff-schedule-table,.customer-schedule-table) td,
+.app-shell :where(.staff-schedule-table,.customer-schedule-table) th {
+  border-color: var(--fade-line);
+}
+.app-shell .schedule-legend { color: var(--fade-muted); }
+.app-shell .legend-open { background: var(--fade-lime); }
+.app-shell .legend-busy { background: #51585A; }
+.app-shell .legend-closed { background: #747C78; }
+.app-shell .customer-schedule-scroll {
+  border-color: var(--fade-line);
+  border-radius: 13px;
+}
+.app-shell .schedule-slot {
+  border-radius: 8px;
+  box-shadow: none !important;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+.app-shell .schedule-slot.is-open,
+.app-shell .customer-schedule-table .schedule-slot.is-open {
+  color: var(--fade-lime);
+  background: rgba(200,255,0,.07);
+  border: 1px solid rgba(200,255,0,.34);
+}
+.app-shell .schedule-slot.is-open:hover:not(:disabled),
+.app-shell .customer-schedule-table .schedule-slot.is-open:hover:not(:disabled),
+.app-shell .schedule-slot.is-selected {
+  color: #10150B;
+  background: var(--fade-lime);
+  border-color: var(--fade-lime);
+  transform: none;
+  filter: none;
+}
+.app-shell .schedule-slot.is-busy,
+.app-shell .staff-day-off-slot {
+  color: #929A94;
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(164,170,165,.12);
+}
+.app-shell .staff-open-slot {
+  color: var(--fade-lime);
+  background: rgba(200,255,0,.045);
+  border: 1px dashed rgba(200,255,0,.30);
+}
+.app-shell .staff-open-slot:hover:not(:disabled) {
+  color: #10150B;
+  background: var(--fade-lime);
+}
+.app-shell .staff-blocked-slot {
+  color: #E5B7A5;
+  background: rgba(164,91,68,.12);
+  border-color: rgba(164,91,68,.36);
+}
+.app-shell .staff-booking-cell {
+  color: #E8ECE8;
+  background: rgba(107,114,128,.13);
+  border-color: var(--fade-line-strong);
+}
+.app-shell .staff-booking-cell small { color: var(--fade-muted); }
+.app-shell .unified-service-summary {
+  color: var(--fade-ivory);
+  background: rgba(200,255,0,.045);
+  border-color: rgba(200,255,0,.18);
+}
+.app-shell .unified-selected-time strong { color: var(--fade-lime); }
+.app-shell .booking-modal,
+.app-shell .staff-booking-modal {
+  color: var(--fade-ivory);
+  border-color: var(--fade-line-strong);
+  background: #101914;
+  box-shadow: 0 18px 48px rgba(0,0,0,.38);
+}
+.app-shell :where(.booking-modal h3,.staff-booking-modal h2,.booking-modal-time) {
+  color: var(--fade-lime);
+}
+.app-shell .booking-modal-close,
+.app-shell .staff-modal-close {
+  color: var(--fade-ivory);
+  border-color: var(--fade-line);
+}
+.app-shell .staff-modal-actions .secondary,
+.app-shell .staff-actions button,
+.app-shell .staff-actions select {
+  color: #DCE2DC;
+  background: rgba(255,255,255,.035);
+  border-color: var(--fade-line-strong);
+}
+.app-shell .staff-dayoff-manager { border-color: var(--fade-line); }
+.app-shell .staff-dayoff-heading h3 { color: var(--fade-ivory); }
+.app-shell .staff-schedule-heading label { color: var(--fade-muted); }
+.app-shell .summary-row { border-color: var(--fade-line); }
+.app-shell .summary-row strong { color: var(--fade-lime); }
+.app-shell .summary-revenue {
+  background: rgba(200,255,0,.045);
+  border-color: rgba(200,255,0,.18);
+}
+.app-shell .customer-schedule-card,
+.app-shell .unified-booking-card {
+  border-radius: var(--fade-radius-lg);
+}
+.app-shell .customer-date-first > label,
+.app-shell .unified-booking-controls label {
+  color: #DDE3DD;
+}
+.app-shell .customer-schedule-toolbar input,
+.app-shell .booking-card input,
+.app-shell .booking-card select,
+.app-shell .customer-schedule-card input,
+.app-shell .unified-booking-controls select,
+.app-shell .unified-booking-controls input {
+  background: transparent !important;
+  border-color: var(--fade-line-strong) !important;
+}
+.app-shell .unified-booking-controls :where(input,select):focus {
+  border-color: rgba(200,255,0,.52) !important;
+  box-shadow: 0 0 0 2px rgba(200,255,0,.08) !important;
+}
+.app-shell .schedule-hint,
+.app-shell .unified-schedule-heading p { color: var(--fade-muted); }
+.app-shell .staff-schedule-table,
+.app-shell .customer-schedule-table { border-collapse: separate; border-spacing: 0; }
+.app-shell :where(.staff-schedule-table,.customer-schedule-table) th:first-child { border-top-left-radius: 8px; }
+.app-shell :where(.staff-schedule-table,.customer-schedule-table) th:last-child { border-top-right-radius: 8px; }
+
+/* Motion: restrained, short, and non-blocking. */
+@keyframes fadeQuietEnter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.app-shell :where(.auth-card,.customer-schedule-card,.unified-booking-card,
+  .today-overview,.owner-reports-section,.staff-dayoff-manager) {
+  animation: fadeQuietEnter 260ms ease-out both;
+}
+.app-shell :where(.staff-sidebar a,.staff-sidebar button,.schedule-slot,.staff-open-slot,
+  .staff-booking-cell,.language-switch button) {
+  transition-duration: 180ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell *, .app-shell *::before, .app-shell *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+@media (max-width: 760px) {
+  .app-shell .customer-schedule-card { padding: 18px 12px; }
+  .app-shell .unified-booking-controls { gap: 12px; }
+  .app-shell .staff-sidebar { gap: 6px; }
+}
