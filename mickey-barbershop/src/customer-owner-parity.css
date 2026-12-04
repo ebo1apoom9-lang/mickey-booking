@@ -636,3 +636,61 @@
     animation: none !important;
   }
 }
+
+/* FADE CUSTOMER DARK LUXURY PALETTE — scoped to Customer pages */
+.customer-shop {
+  --shop-gold: #D4AF37;
+  --shop-gold-bright: #E8D6A3;
+  --fade-gold: #D4AF37;
+  --fade-gold-light: #E8D6A3;
+  --fade-line-strong: rgba(212,175,55,.42);
+}
+.customer-shop .shop-customer-nav,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav {
+  color: #F4F0E7 !important;
+  border-color: rgba(212,175,55,.24) !important;
+}
+.customer-shop .shop-side-link,
+.customer-shop .shop-customer-nav > button,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav > button {
+  color: #D8D2C7 !important;
+}
+.customer-shop .shop-side-link.active,
+.customer-shop .shop-side-link[aria-current="page"],
+.customer-shop .shop-customer-nav > button.active,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav > button.active {
+  color: #E8D6A3 !important;
+  background: linear-gradient(100deg,rgba(212,175,55,.12),rgba(212,175,55,.025)) !important;
+  border-color: rgba(212,175,55,.30) !important;
+  box-shadow: inset 2px 0 0 rgba(212,175,55,.78) !important;
+}
+.customer-shop .shop-side-link b {
+  background: rgba(212,175,55,.10) !important;
+  color: #E8D6A3 !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-card,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-scroll,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table {
+  background: #101013 !important;
+  border-color: rgba(212,175,55,.20) !important;
+  color: #F4F0E7 !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table thead th {
+  background: #202025 !important;
+  color: #E8D6A3 !important;
+  border-color: rgba(212,175,55,.24) !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table thead th:first-child,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table tbody th {
+  background: #18181D !important;
+  color: #E8D6A3 !important;
+  border-color: rgba(212,175,55,.18) !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table tbody td {
+  background: #141418 !important;
+  border-color: rgba(212,175,55,.13) !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table tbody tr:nth-child(even) td,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table tbody tr:nth-child(even) th {
+  background: #101013 !important;
+}
