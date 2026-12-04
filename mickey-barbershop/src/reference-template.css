@@ -578,3 +578,16 @@
     font-size:10px !important;
   }
 }
+
+/* Restore the original FADE lime action color while retaining the compact footer size. */
+.app-shell:not(:has(.booking-customer-nav)) .schedule-refresh-footer .schedule-refresh-button {
+  background:linear-gradient(110deg,#B5ED00,#D6FF22 50%,#A8E600) !important;
+  color:#070900 !important;
+  border:1px solid #C8FF00 !important;
+  box-shadow:0 0 12px rgba(200,255,0,.12),inset 0 1px 0 rgba(255,255,255,.28) !important;
+}
+.app-shell:not(:has(.booking-customer-nav)) .schedule-refresh-footer .schedule-refresh-button:hover:not(:disabled) {
+  background:linear-gradient(110deg,#C8FF00,#E0FF55 50%,#B8F000) !important;
+  border-color:#D6FF22 !important;
+  color:#070900 !important;
+}
