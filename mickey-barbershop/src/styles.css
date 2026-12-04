@@ -5,7 +5,7 @@
   color: #f5f0e6;
   background: #0b0b0b;
   --gold: #C8FF00;
-  --gold-light: #f5d779;
+  --gold-light: #E6EAE5;
   --card: #171717;
 }
 
@@ -129,7 +129,7 @@ button {
   padding: 14px;
   border: 0;
   border-radius: 6px;
-  background: linear-gradient(135deg, #f5d779, #b68b20);
+  background: linear-gradient(135deg, #E6EAE5, #C8FF00);
   color: #111;
   font-size: 17px;
   font-weight: 600;
@@ -424,7 +424,7 @@ footer {
   padding: 11px 24px;
   border: 1px solid var(--gold);
   border-radius: 7px;
-  background: linear-gradient(135deg, #f5d779, #b68b20);
+  background: linear-gradient(135deg, #E6EAE5, #C8FF00);
   color: #111;
   font-family: inherit;
   font-size: 14px;
@@ -577,7 +577,7 @@ footer {
   padding: 13px 26px;
   border: 1px solid var(--gold);
   border-radius: 7px;
-  background: linear-gradient(135deg, #f5d779, #b68b20);
+  background: linear-gradient(135deg, #E6EAE5, #C8FF00);
   color: #111;
   font-family: inherit;
   font-size: 14px;
@@ -637,18 +637,18 @@ footer {
 }
 
 .language-switch button:hover {
-  color: #f5d779;
+  color: #E6EAE5;
   background: rgba(200, 255, 0, 0.1);
 }
 
 .language-switch button.active {
-  background: linear-gradient(135deg, #f5d779, #b68b20);
+  background: linear-gradient(135deg, #E6EAE5, #C8FF00);
   color: #111;
   box-shadow: 0 2px 8px rgba(200, 255, 0, 0.2);
 }
 
 .language-switch button:focus-visible {
-  outline: 2px solid #f5d779;
+  outline: 2px solid #E6EAE5;
   outline-offset: 2px;
 }
 
@@ -675,7 +675,7 @@ footer {
 .customer-schedule-toolbar label { display:flex; flex-direction:column; gap:7px; color:#ddd; font-size:14px; }
 .customer-schedule-toolbar input,.booking-card input,.booking-card select,.customer-schedule-card input { min-height:44px; padding:10px 12px; color:#f5f0e6 !important; background:#0d0d0d !important; border:1px solid rgba(200, 255, 0,.45) !important; border-radius:7px; color-scheme:dark; }
 .customer-schedule-toolbar input:focus,.booking-card input:focus,.booking-card select:focus { outline:none; border-color:var(--gold-light) !important; box-shadow:0 0 0 3px rgba(200, 255, 0,.12); }
-.schedule-refresh-button { min-height:44px; padding:10px 18px; color:#111; font:inherit; font-weight:600; background:linear-gradient(135deg,#f5d779,#b68b20); border:1px solid var(--gold); border-radius:7px; }
+.schedule-refresh-button { min-height:44px; padding:10px 18px; color:#111; font:inherit; font-weight:600; background:linear-gradient(135deg,#E6EAE5,#C8FF00); border:1px solid var(--gold); border-radius:7px; }
 .schedule-refresh-button:disabled { opacity:.55; cursor:wait; }
 .schedule-legend { display:flex; gap:18px; margin:14px 0; color:#c9c1ae; font-size:13px; }
 .schedule-legend span { display:inline-flex; align-items:center; gap:7px; }
@@ -687,7 +687,7 @@ footer {
 .customer-schedule-table tbody th { text-align:left; padding-left:16px; color:#f5f0e6; }
 .customer-schedule-table td { padding:7px 5px; border-bottom:1px solid rgba(255,255,255,.06); }
 .schedule-slot { width:100%; min-width:54px; min-height:36px; padding:5px 7px; border-radius:6px; font:inherit; font-size:12px; font-weight:600; transition:.2s ease; }
-.schedule-slot.is-open { color:#17130a; background:linear-gradient(135deg,#f5d779,#b68b20); border:1px solid #C8FF00; }
+.schedule-slot.is-open { color:#17130a; background:linear-gradient(135deg,#E6EAE5,#C8FF00); border:1px solid #C8FF00; }
 .schedule-slot.is-open:hover:not(:disabled),.schedule-slot.is-selected { transform:translateY(-1px); box-shadow:0 0 0 2px rgba(245,215,121,.35); filter:brightness(1.12); }
 .schedule-slot.is-busy { color:#777; background:#292929; border:1px solid #3b3b3b; cursor:not-allowed; }
 .schedule-slot:disabled { opacity:.78; }
@@ -781,7 +781,7 @@ footer {
 
 /* Date-first customer booking and modal */
 .customer-date-first { display: grid; gap: 18px; }
-.customer-date-first > label { display: grid; gap: 8px; max-width: 360px; color: var(--gold, #d6b56d); font-weight: 600; }
+.customer-date-first > label { display: grid; gap: 8px; max-width: 360px; color: var(--gold, #E6EAE5); font-weight: 600; }
 .customer-date-first input[type="date"], .staff-schedule-heading input[type="date"] { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid rgba(214,181,109,.45); border-radius: 10px; background: #111; color: #f6f0e4; color-scheme: dark; }
 .legend-closed { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #6b7280; margin-right: 7px; }
 .booking-modal-backdrop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 18px; background: rgba(0,0,0,.78); }
@@ -796,7 +796,7 @@ footer {
 .booking-modal-actions button { min-height: 44px; }
 .customer-schedule-table .schedule-slot { min-width: 64px; min-height: 38px; }
 .customer-schedule-table .schedule-slot.is-open { border: 1px solid rgba(218,184,111,.65); background: rgba(218,184,111,.12); color: #f1d18a; font-weight: 800; }
-.customer-schedule-table .schedule-slot.is-open:hover:not(:disabled) { background: #d6b56d; color: #17120a; }
+.customer-schedule-table .schedule-slot.is-open:hover:not(:disabled) { background: #E6EAE5; color: #17120a; }
 .customer-schedule-table .schedule-slot:disabled { opacity: .55; cursor: not-allowed; }
 
 /* Shared owner / barber shop schedule */
@@ -944,7 +944,7 @@ footer {
 }
 .staff-open-slot:hover:not(:disabled) {
   color: #17120a;
-  background: #d6b56d;
+  background: #E6EAE5;
 }
 .staff-blocked-slot {
   color: #ffd39a;
@@ -1008,7 +1008,7 @@ footer {
 }
 .staff-dayoff-days input {
   width: auto;
-  accent-color: #d6b56d;
+  accent-color: #E6EAE5;
 }
 @media (max-width: 600px) {
   .staff-dayoff-manager { padding: 14px; }
@@ -1044,7 +1044,7 @@ footer {
 .staff-logout-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .staff-logout-actions button {
   min-height: 44px; padding: 10px 16px; border: 1px solid #C8FF00;
-  border-radius: 8px; background: linear-gradient(135deg, #f5d779, #b68b20);
+  border-radius: 8px; background: linear-gradient(135deg, #E6EAE5, #C8FF00);
   color: #17130a; font: inherit; font-weight: 700; cursor: pointer;
 }
 .staff-logout-actions button.secondary { border-color: rgba(200, 255, 0,.4); background: transparent; color: #eee6d5; }

@@ -528,3 +528,8 @@ html, body, #root { min-height:100%; background:#06110D; color:#F4F5F2; }
   .app-shell .auth-card { padding:18px 16px; }
   .app-shell .app-header :where(h1,.brand-title) { font-size:clamp(16px,5vw,20px); letter-spacing:.12em; }
 }
+/* Final palette enforcement: remove legacy gold accents from every role. */
+.app-shell :where(.gold-text,.sidebar-brand,.summary-row strong,.unified-schedule-heading h3,.unified-selected-time strong,.customer-schedule-table th,.customer-date-first > label) { color: var(--fade-ivory) !important; }
+.app-shell :where(.schedule-refresh-button,.schedule-slot.is-open,.customer-schedule-table .schedule-slot.is-open:hover:not(:disabled),.staff-sidebar .active) { background: var(--fade-lime) !important; color: var(--fade-black) !important; border-color: var(--fade-lime) !important; }
+.app-shell :where(.staff-sidebar a:hover,.staff-sidebar button:hover,.staff-sidebar a.active) { color: var(--fade-lime) !important; }
+.app-shell :where(button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible) { outline-color: rgba(200,255,0,.55) !important; }
