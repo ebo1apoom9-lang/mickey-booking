@@ -2845,7 +2845,7 @@ const renderStaffScheduleCell = (barber, hour) => {
 
         {selectedStaffBooking && (
           <div className="staff-booking-overlay" onClick={(event) => { if (event.target === event.currentTarget) setSelectedStaffBooking(null) }}>
-            <section className="staff-booking-modal" role="dialog" aria-modal="true" aria-label={tr('จัดการคิว', 'Manage booking')}>
+            <section className={`staff-booking-modal${selectedStaffBooking?.customer?.id && String(editingCustomerId) === String(selectedStaffBooking.customer.id) ? ' is-customer-editing' : ''}`} role="dialog" aria-modal="true" aria-label={tr('จัดการคิว', 'Manage booking')}>
               {selectedStaffBooking?.customer?.id && String(editingCustomerId) !== String(selectedStaffBooking.customer.id) && (
                 <div className="customer-edit-entry">
                   <button
@@ -2859,7 +2859,14 @@ const renderStaffScheduleCell = (barber, hour) => {
                   </button>
                 </div>
               )}
-              {selectedStaffBooking?.customer?.id && String(editingCustomerId) === String(selectedStaffBooking.customer.id) && renderCustomerEditForm(selectedStaffBooking.customer.id)}
+              {selectedStaffBooking?.customer?.id && String(editingCustomerId) === String(selectedStaffBooking.customer.id) && (
+                <div className="customer-edit-screen">
+                  <span className="gold-text">CUSTOMER PROFILE / EDIT</span>
+                  <h2>{tr('แก้ไขข้อมูลลูกค้า', 'Edit Customer Details')}</h2>
+                  <p className="customer-edit-description">{tr('แก้ไขข้อมูลลูกค้าในส่วนนี้ แล้วกดบันทึกเพื่ออัปเดตข้อมูล', 'Update the customer information below and save your changes.')}</p>
+                  {renderCustomerEditForm(selectedStaffBooking.customer.id)}
+                </div>
+              )}
 
               <button className="staff-modal-close" type="button" onClick={() => { setEditingCustomerId(''); setSelectedStaffBooking(null) }}>×</button>
               <span className="gold-text">BOOKING DETAILS</span>

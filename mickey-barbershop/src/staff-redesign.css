@@ -124,14 +124,28 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 .customer-edit-pencil {
   display:grid; place-items:center; width:34px; height:34px; padding:7px;
-  color:#d8dfd7; background:rgba(255,255,255,.045);
-  border:1px solid rgba(230,234,229,.22); border-radius:9px;
-  cursor:pointer; transition:background .18s ease,border-color .18s ease,color .18s ease;
+  color:#102015; background:#35B86B;
+  border:1px solid #35B86B; border-radius:9px;
+  cursor:pointer; transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease;
 }
+.customer-edit-pencil svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 .customer-edit-pencil:hover {
-  color:#fff; background:rgba(230,234,229,.12);
-  border-color:rgba(230,234,229,.48);
+  color:#08170d; background:#55D985;
+  border-color:#55D985; transform:translateY(-1px);
 }
+.staff-booking-modal .customer-edit-entry > .customer-edit-pencil {
+  width:34px; min-height:34px; padding:7px;
+  color:#102015; background:#35B86B; border:1px solid #35B86B;
+}
+.staff-booking-modal .customer-edit-entry > .customer-edit-pencil:hover {
+  color:#08170d; background:#55D985; border-color:#55D985;
+}
+.staff-booking-modal.is-customer-editing > :not(.staff-modal-close):not(.customer-edit-screen) {
+  display:none !important;
+}
+.customer-edit-screen { display:grid; gap:12px; padding-top:8px; }
+.customer-edit-screen h2 { margin:0; padding-right:42px; }
+.customer-edit-description { margin:0 0 8px; color:rgba(235,240,235,.68); line-height:1.6; }
 .customer-edit-pencil svg {
   width:17px; height:17px; fill:none; stroke:currentColor;
   stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;
