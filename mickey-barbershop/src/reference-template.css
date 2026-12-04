@@ -591,3 +591,54 @@
   border-color:#D6FF22 !important;
   color:#070900 !important;
 }
+
+/* FADE action hierarchy: primary actions stand out; cancel/close stay secondary. */
+.app-shell :where(
+  .staff-modal-actions button:not(.secondary),
+  .staff-logout-actions button:not(.secondary),
+  .schedule-action-add,
+  .booking-modal-actions button[type="submit"],
+  .owner-add-booking-form button[type="submit"],
+  .primary-button,.btn-primary,.button-primary,.primary-action,
+  .confirm-button,.confirmation-button,.confirm-action,
+  .save-button,.save-action,.approve-button,.complete-button,.accept-button,
+  .success-button,.shop-primary-button,.shop-checkout-button
+) {
+  color:#080B05 !important;
+  background:linear-gradient(110deg,#D7FF43 0%,#C8FF00 52%,#B5ED00 100%) !important;
+  border:1px solid #D5FF35 !important;
+  box-shadow:0 6px 18px rgba(200,255,0,.16),inset 0 1px 0 rgba(255,255,255,.42) !important;
+  font-weight:750 !important;
+}
+.app-shell :where(
+  button.secondary,
+  .staff-modal-actions button.secondary,
+  .staff-logout-actions button.secondary,
+  .booking-modal-actions button.secondary,
+  .schedule-action-block,
+  .text-button,.booking-modal-close,.staff-modal-close,
+  .customer-sidebar-logout
+) {
+  color:#D5DBD5 !important;
+  background:rgba(255,255,255,.055) !important;
+  border:1px solid rgba(190,198,190,.22) !important;
+  box-shadow:none !important;
+  font-weight:600 !important;
+}
+.app-shell :where(.cancel-button,.customer-profile-cancel) {
+  color:#D9A7A0 !important;
+  background:rgba(135,55,49,.12) !important;
+  border:1px solid rgba(190,100,90,.32) !important;
+  box-shadow:none !important;
+  font-weight:600 !important;
+}
+.app-shell :where(
+  .staff-modal-actions button.secondary,
+  .staff-logout-actions button.secondary,
+  .booking-modal-actions button.secondary,
+  button.secondary,.schedule-action-block,
+  .cancel-button,.customer-profile-cancel
+):not(:disabled):hover {
+  filter:brightness(1.12) !important;
+  box-shadow:none !important;
+}
