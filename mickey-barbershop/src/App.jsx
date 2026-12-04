@@ -1018,7 +1018,7 @@ setMessage(tr('บันทึกข้อมูลสมาชิกเรี�
 
   async function handleOwnerAddWalkInBooking(event) {
     event.preventDefault()
-    if (!isOwner || ownerWalkInSaving) return
+    if (!isStaffDashboard || ownerWalkInSaving) return
     const service = services.find(item => String(item.id) === String(ownerWalkInService))
     if (!service || !ownerWalkInBarber || !ownerWalkInTime) {
       setMessage(tr('กรุณาเลือกบริการ ช่าง และเวลาให้ครบถ้วน', 'Please select a service, barber and time.'))
@@ -1473,7 +1473,7 @@ const renderStaffScheduleCell = (barber, hour) => {
       <button
         type="button"
         className="staff-blocked-slot"
-        onClick={() => isOwner ? setSelectedScheduleAction({ barber, hour, blocked: true }) : handleToggleScheduleBlock(barber.id, hour)}
+        onClick={() => setSelectedScheduleAction({ barber, hour, blocked: true })}
         disabled={loading}
         title={tr('กดเพื่อปลด Block', 'Click to unblock this time')}
       >
@@ -1491,7 +1491,7 @@ const renderStaffScheduleCell = (barber, hour) => {
     <button
       type="button"
       className="staff-open-slot"
-      onClick={() => isOwner ? setSelectedScheduleAction({ barber, hour, blocked: false }) : handleToggleScheduleBlock(barber.id, hour)}
+      onClick={() => setSelectedScheduleAction({ barber, hour, blocked: false })}
       disabled={loading}
       title={tr('กดเพื่อ Block เวลานี้', 'Click to block this time')}
     >
@@ -1898,68 +1898,6 @@ const renderStaffScheduleCell = (barber, hour) => {
               <article className="owner-kpi-card"><span>{tr('ยกเลิก', 'CANCELLED')}</span><strong><AnimatedNumber value={todayCancelledBookings.length} /></strong><small>{tr('รายการ', 'appointments')}</small></article>
               <article className="owner-kpi-card"><span>{tr('ไม่มาตามนัด', 'NO SHOW')}</span><strong><AnimatedNumber value={todayNoShowBookings.length} /></strong><small>{tr('รายการ', 'appointments')}</small></article>
               <article className="owner-kpi-card owner-kpi-revenue"><span>{tr('รายได้วันนี้', "TODAY'S REVENUE")}</span><strong>{money(todayRevenue)}</strong><small>{tr('เฉพาะบริการที่เสร็จสิ้น', 'completed services only')}</small></article>
-            </section>
-            <section className="auth-card owner-add-booking-section">
-              <div className="staff-schedule-heading">
-                <div>
-                  <span className="gold-text">OWNER · WALK-IN BOOKING</span>
-                  <h2>{tr('เพิ่มคิวหน้าร้าน', 'Add Walk-in Booking')}</h2>
-                  <p>{tr('สำหรับเจ้าของร้านเพิ่มคิวลูกค้าที่หน้าร้านในวันนี้', 'Add an in-store customer booking for today.')}</p>
-                </div>
-                <button type="button" onClick={() => { setShowOwnerAddBooking(value => !value); setMessage('') }} disabled={ownerWalkInSaving}>
-                  {showOwnerAddBooking ? tr('ปิดฟอร์ม', 'Close Form') : tr('+ เพิ่มคิว', '+ Add Booking')}
-                </button>
-              </div>
-              {showOwnerAddBooking && (
-                <form id="owner-add-booking-form" className="customer-edit-form owner-add-booking-form" onSubmit={handleOwnerAddWalkInBooking}>
-                  <label>{tr('ชื่อลูกค้า', 'Customer name')}
-                    <input value={ownerWalkInName} onChange={event => setOwnerWalkInName(event.target.value)} placeholder={tr('กรอกชื่อลูกค้า', 'Enter customer name')} required maxLength={120} disabled={ownerWalkInSaving} />
-                  </label>
-                  <label>{tr('เบอร์โทรศัพท์', 'Phone number')}
-                    <input type="tel" value={ownerWalkInPhone} onChange={event => setOwnerWalkInPhone(event.target.value)} placeholder="08XXXXXXXX" required minLength={9} maxLength={20} disabled={ownerWalkInSaving} />
-                  </label>
-                  <label>{tr('อีเมล (ไม่บังคับ)', 'Email (optional)')}
-                    <input type="email" value={ownerWalkInEmail} onChange={event => setOwnerWalkInEmail(event.target.value)} placeholder="customer@email.com" disabled={ownerWalkInSaving} />
-                  </label>
-                  <label>{tr('บริการ', 'Service')}
-                    <select value={ownerWalkInService} onChange={event => { setOwnerWalkInService(event.target.value); setOwnerWalkInTime('') }} required disabled={ownerWalkInSaving}>
-                      <option value="">{tr('เลือกบริการ', 'Select service')}</option>
-                      {services.map(service => <option key={service.id} value={service.id}>{service.name} · {money(service.price_thb)} · {service.duration_minutes} {tr('นาที', 'min')}</option>)}
-                    </select>
-                  </label>
-                  <label>{tr('ช่างตัดผม', 'Barber')}
-                    <select value={ownerWalkInBarber} onChange={event => setOwnerWalkInBarber(event.target.value)} required disabled={ownerWalkInSaving}>
-                      <option value="">{tr('เลือกช่าง', 'Select barber')}</option>
-                      {barbers.map(barber => <option key={barber.id} value={barber.id}>{barber.full_name}</option>)}
-                    </select>
-                  </label>
-                  <label>{tr('เวลาเริ่มคิววันนี้', "Today's start time")}
-                    <select value={ownerWalkInTime} onChange={event => setOwnerWalkInTime(event.target.value)} required disabled={ownerWalkInSaving || !ownerWalkInService}>
-                      <option value="">{tr('เลือกเวลา', 'Select time')}</option>
-                      {Array.from({ length: 20 }, (_, index) => {
-                        const minutes = 10 * 60 + index * 30
-                        const hour = Math.floor(minutes / 60)
-                        const minute = minutes % 60
-                        const time = ('0' + hour).slice(-2) + ':' + ('0' + minute).slice(-2)
-                        const service = services.find(item => String(item.id) === String(ownerWalkInService))
-                        const finish = minutes + Number(service?.duration_minutes || 60)
-                        const startDate = new Date(bangkokDate() + 'T' + time + ':00+07:00')
-                        const allowed = finish <= 20 * 60 && startDate.getTime() >= Date.now() - 30 * 60 * 1000
-                        return allowed ? <option key={time} value={time}>{time}</option> : null
-                      })}
-                    </select>
-                  </label>
-                  <div className="staff-modal-actions">
-                    <button type="submit" disabled={ownerWalkInSaving || !services.length || !barbers.length}>
-                      {ownerWalkInSaving ? tr('กำลังเพิ่มคิว...', 'Adding booking...') : tr('ยืนยันเพิ่มคิว', 'Add Booking')}
-                    </button>
-                    <button type="button" className="secondary" onClick={() => setShowOwnerAddBooking(false)} disabled={ownerWalkInSaving}>{tr('ยกเลิก', 'Cancel')}</button>
-                  </div>
-                  {!services.length && <p className="booking-note">{tr('ยังไม่มีบริการที่เปิดใช้งาน', 'No active services are available.')}</p>}
-                  {!barbers.length && <p className="booking-note">{tr('ยังไม่มีรายชื่อช่างที่เปิดใช้งาน', 'No active barbers are available.')}</p>}
-                  <p className="booking-note">{tr('ระบบจะตรวจสอบวันหยุด เวลาทำงาน และคิวซ้ำก่อนบันทึก · รับคิววันนี้เท่านั้น', 'The system checks shop hours, days off and schedule conflicts before saving. Today only.')}</p>
-                </form>
-              )}
             </section>
             <section id="staff-schedule" className="auth-card staff-schedule-section">
               <span className="gold-text">SHOP & BARBER DAILY SCHEDULE</span>
@@ -2797,7 +2735,7 @@ const renderStaffScheduleCell = (barber, hour) => {
         )}
         {user && !isOwner && customer && ['/products', '/cart'].includes(route) && <CustomerShopPage tr={tr} navigate={navigate} route={route} onLogout={() => setShowLogoutConfirm(true)} />}
 
-        {isOwner && selectedScheduleAction && (
+        {isStaffDashboard && selectedScheduleAction && (
           <div className="staff-booking-overlay" onClick={(event) => { if (event.target === event.currentTarget) setSelectedScheduleAction(null) }}>
             <section className="staff-booking-modal" role="dialog" aria-modal="true" aria-label="Manage time slot">
               <button className="staff-modal-close" type="button" onClick={() => setSelectedScheduleAction(null)}>{'\u00D7'}</button>
@@ -2808,11 +2746,33 @@ const renderStaffScheduleCell = (barber, hour) => {
                 <button type="button" disabled={loading} onClick={async () => { await handleToggleScheduleBlock(selectedScheduleAction.barber.id, selectedScheduleAction.hour); setSelectedScheduleAction(null) }}>Unblock this time</button>
               ) : (
                 <div className="staff-modal-actions">
-                  {scheduleDate === bangkokDate() && <button type="button" onClick={() => { setOwnerWalkInBarber(selectedScheduleAction.barber.id); setOwnerWalkInTime(String(selectedScheduleAction.hour).padStart(2, '0') + ':00'); setShowOwnerAddBooking(true); setSelectedScheduleAction(null); document.getElementById('owner-add-booking-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' }) }}>Add Walk-in Booking</button>}
+                  {scheduleDate === bangkokDate() && (isOwner || String(selectedScheduleAction.barber.id) === String(user?.id)) && <button type="button" onClick={() => { setOwnerWalkInBarber(isBarber ? user.id : selectedScheduleAction.barber.id); setOwnerWalkInTime(String(selectedScheduleAction.hour).padStart(2, '0') + ':00'); setShowOwnerAddBooking(true); setSelectedScheduleAction(null); setMessage('') }}>Add Walk-in Booking</button>}
                   <button type="button" className="secondary" disabled={loading} onClick={async () => { await handleToggleScheduleBlock(selectedScheduleAction.barber.id, selectedScheduleAction.hour); setSelectedScheduleAction(null) }}>Block this time</button>
                 </div>
               )}
               <button type="button" className="secondary" onClick={() => setSelectedScheduleAction(null)}>Close</button>
+            </section>
+          </div>
+        )}
+
+        {isStaffDashboard && showOwnerAddBooking && (
+          <div className="staff-booking-overlay" onClick={(event) => { if (event.target === event.currentTarget && !ownerWalkInSaving) setShowOwnerAddBooking(false) }}>
+            <section className="staff-booking-modal owner-walkin-modal" role="dialog" aria-modal="true" aria-label={tr('Add Walk-in Booking', 'Add Walk-in Booking')}>
+              <button className="staff-modal-close" type="button" onClick={() => setShowOwnerAddBooking(false)} disabled={ownerWalkInSaving}>{'X'}</button>
+              <span className="gold-text">{isOwner ? 'OWNER' : 'BARBER'} {'X'} WALK-IN BOOKING</span>
+              <h2>{tr('Add Walk-in Booking', 'Add Walk-in Booking')}</h2>
+              <form id="owner-add-booking-form" className="customer-edit-form owner-add-booking-form" onSubmit={handleOwnerAddWalkInBooking}>
+                <label>{tr('Customer name', 'Customer name')}<input value={ownerWalkInName} onChange={event => setOwnerWalkInName(event.target.value)} placeholder={tr('Enter customer name', 'Enter customer name')} required maxLength={120} disabled={ownerWalkInSaving} /></label>
+                <label>{tr('Phone number', 'Phone number')}<input type="tel" value={ownerWalkInPhone} onChange={event => setOwnerWalkInPhone(event.target.value)} placeholder="08XXXXXXXX" required minLength={9} maxLength={20} disabled={ownerWalkInSaving} /></label>
+                <label>{tr('Email (optional)', 'Email (optional)')}<input type="email" value={ownerWalkInEmail} onChange={event => setOwnerWalkInEmail(event.target.value)} placeholder="customer@email.com" disabled={ownerWalkInSaving} /></label>
+                <label>{tr('Service', 'Service')}<select value={ownerWalkInService} onChange={event => { setOwnerWalkInService(event.target.value); setOwnerWalkInTime('') }} required disabled={ownerWalkInSaving}><option value="">{tr('Select service', 'Select service')}</option>{services.map(service => <option key={service.id} value={service.id}>{service.name} {'X'} {money(service.price_thb)} {'X'} {service.duration_minutes} {tr('min', 'min')}</option>)}</select></label>
+                {isOwner && <label>{tr('Barber', 'Barber')}<select value={ownerWalkInBarber} onChange={event => setOwnerWalkInBarber(event.target.value)} required disabled={ownerWalkInSaving}><option value="">{tr('Select barber', 'Select barber')}</option>{barbers.map(barber => <option key={barber.id} value={barber.id}>{barber.full_name}</option>)}</select></label>}
+                <label>{tr("Today's start time", "Today's start time")}<select value={ownerWalkInTime} onChange={event => setOwnerWalkInTime(event.target.value)} required disabled={ownerWalkInSaving || !ownerWalkInService}><option value="">{tr('Select time', 'Select time')}</option>{Array.from({ length: 20 }, (_, index) => { const minutes=10*60+index*30; const hour=Math.floor(minutes/60); const minute=minutes%60; const time=('0'+hour).slice(-2)+':'+('0'+minute).slice(-2); const service=services.find(item=>String(item.id)===String(ownerWalkInService)); const finish=minutes+Number(service?.duration_minutes||60); const startDate=new Date(bangkokDate()+'T'+time+':00+07:00'); const allowed=finish<=20*60&&startDate.getTime()>=Date.now()-30*60*1000; return allowed?<option key={time} value={time}>{time}</option>:null; })}</select></label>
+                <div className="staff-modal-actions"><button type="submit" disabled={ownerWalkInSaving || !services.length || !ownerWalkInBarber}>{ownerWalkInSaving?tr('Adding booking...', 'Adding booking...'):tr('Add Booking', 'Add Booking')}</button><button type="button" className="secondary" onClick={()=>setShowOwnerAddBooking(false)} disabled={ownerWalkInSaving}>{tr('Cancel', 'Cancel')}</button></div>
+                {!services.length && <p className="booking-note">{tr('No active services are available.', 'No active services are available.')}</p>}
+                {isOwner && !barbers.length && <p className="booking-note">{tr('No active barbers are available.', 'No active barbers are available.')}</p>}
+                <p className="booking-note">{tr('The system checks shop hours, days off and schedule conflicts before saving. Today only.', 'The system checks shop hours, days off and schedule conflicts before saving. Today only.')}</p>
+              </form>
             </section>
           </div>
         )}
