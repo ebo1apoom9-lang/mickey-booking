@@ -2898,7 +2898,7 @@ const renderStaffScheduleCell = (barber, hour) => {
                   const saved = await handleStaffBookingUpdate(selectedStaffBooking.id, { status: nextStatus })
                   if (saved) setSelectedStaffBooking((previous) => previous ? { ...previous, status: nextStatus } : previous)
                 }}>
-                  {['Confirmed', 'Checked In', 'Cancelled', 'No Show', ...(['In Progress', 'Completed'].includes(selectedStaffBooking.status) ? [selectedStaffBooking.status] : [])].map((status) => <option key={status} value={status} disabled={['In Progress', 'Completed'].includes(status)}>{statusLabel(status, language)}</option>)}
+                  {['Confirmed', 'Checked In', 'No Show', ...(['In Progress', 'Completed'].includes(selectedStaffBooking.status) ? [selectedStaffBooking.status] : [])].map((status) => <option key={status} value={status} disabled={['In Progress', 'Completed'].includes(status)}>{statusLabel(status, language)}</option>)}
                 </select>
               </label>
               <label>{tr('การชำระเงิน', 'Payment status')}
