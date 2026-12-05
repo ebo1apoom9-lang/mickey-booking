@@ -816,3 +816,355 @@
 .customer-shop .shop-customer-nav > button.active :where(svg,i) {
   color: #C8FF00 !important;
 }
+
+/* ==========================================================
+   FADE CUSTOMER PREMIUM DARK — unified customer experience
+   Scoped only to customer booking/account and customer shop.
+   Palette: black, charcoal, neutral gray, forest green, lime.
+   ========================================================== */
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) {
+  --customer-bg: #0B0B0D;
+  --customer-panel: #1C1C1F;
+  --customer-panel-raised: #25272B;
+  --customer-border: #34383A;
+  --customer-text: #F1F3EF;
+  --customer-muted: #A7ADA8;
+  --customer-green: #173322;
+  --customer-lime: #C8FF00;
+  color: var(--customer-text);
+  background: var(--customer-bg);
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .main {
+  background: var(--customer-bg) !important;
+  color: var(--customer-text) !important;
+  padding-top: clamp(18px, 3vw, 34px) !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav,
+.customer-shop .shop-customer-nav {
+  background: #111315 !important;
+  border: 1px solid #34383A !important;
+  border-radius: 18px !important;
+  box-shadow: 0 18px 48px rgba(0,0,0,.42) !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav::before,
+.customer-shop .shop-customer-nav::before {
+  color: #F1F3EF !important;
+  font-family: Georgia, 'Times New Roman', serif !important;
+  letter-spacing: .22em !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav::after,
+.customer-shop .shop-customer-nav::after {
+  color: #A7ADA8 !important;
+  letter-spacing: .2em !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav > button,
+.customer-shop .shop-customer-nav > button {
+  color: #C5CBC6 !important;
+  border: 1px solid transparent !important;
+  border-radius: 11px !important;
+  background: transparent !important;
+  transition: color .22s ease, background .22s ease, border-color .22s ease, transform .22s ease !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav > button:hover,
+.customer-shop .shop-customer-nav > button:hover {
+  color: #F1F3EF !important;
+  background: #202522 !important;
+  border-color: #3C5143 !important;
+  transform: translateX(2px);
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav > button.active,
+.customer-shop .shop-customer-nav > button.active {
+  color: #C8FF00 !important;
+  background: #173322 !important;
+  border-color: #456B39 !important;
+  box-shadow: inset 3px 0 0 #C8FF00 !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav .customer-sidebar-logout,
+.customer-shop .shop-customer-nav .customer-sidebar-logout {
+  margin-top: auto !important;
+  color: #C5CBC6 !important;
+  border-color: #34383A !important;
+  background: #17191A !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .unified-booking-card,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-booking-history,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-account-dashboard,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-card {
+  color: #F1F3EF !important;
+  background: linear-gradient(145deg,#202225 0%,#141618 72%,#101211 100%) !important;
+  border: 1px solid #34383A !important;
+  border-radius: 22px !important;
+  box-shadow: 0 20px 56px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.035) !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .unified-booking-card > .gold-text,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-booking-history > .gold-text,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-account-dashboard > .gold-text {
+  color: #C8FF00 !important;
+  letter-spacing: .2em !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .unified-booking-card > .gold-text::before,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-booking-history > .gold-text::before,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-account-dashboard > .gold-text::before {
+  background: #C8FF00 !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .unified-booking-card h1,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .unified-booking-card h2,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-booking-history h1,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-booking-history h2,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-account-dashboard h1,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-account-dashboard h2 {
+  color: #F1F3EF !important;
+  text-shadow: none !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .auth-description,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-booking-history p,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-account-dashboard p {
+  color: #A7ADA8 !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-date-first,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-account-details,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-history-wrap {
+  background: #171A19 !important;
+  border: 1px solid #34383A !important;
+  border-radius: 16px !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-scroll {
+  background: #121514 !important;
+  border: 1px solid #34383A !important;
+  border-radius: 14px !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table {
+  background: #141716 !important;
+  color: #E5EAE5 !important;
+  border-color: #34383A !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table thead th {
+  background: #252A27 !important;
+  color: #D9E0DA !important;
+  border-color: #3B443E !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table thead th:first-child,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table tbody th {
+  background: #1D2220 !important;
+  color: #C8FF00 !important;
+  border-color: #343D37 !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table tbody td {
+  background: #171B19 !important;
+  border-color: #303733 !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-schedule-table tbody tr:nth-child(even) td {
+  background: #1C211E !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-account-details p,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-account-details b {
+  color: #E5EAE5 !important;
+  border-color: #34383A !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) input,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) select,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) textarea {
+  color: #F1F3EF !important;
+  background: #111514 !important;
+  border-color: #3A423D !important;
+  border-radius: 10px !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) input:focus,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) select:focus,
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) textarea:focus {
+  border-color: #91B83B !important;
+  box-shadow: 0 0 0 3px rgba(200,255,0,.09) !important;
+  outline: none !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) button:not(.customer-mobile-sidebar-toggle) {
+  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-mobile-sidebar-toggle,
+.customer-shop .customer-mobile-sidebar-toggle {
+  color: #C8FF00 !important;
+  background: #151A17 !important;
+  border: 1px solid #3C5143 !important;
+  border-radius: 11px !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.35) !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-mobile-sidebar-toggle .hamburger-lines i,
+.customer-shop .customer-mobile-sidebar-toggle .hamburger-lines i {
+  background: #C8FF00 !important;
+}
+.app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-sidebar-backdrop,
+.customer-shop .customer-sidebar-backdrop {
+  background: rgba(0,0,0,.72) !important;
+  backdrop-filter: blur(5px) !important;
+}
+
+/* Customer storefront shares the same premium dark tokens and restrained cards. */
+.customer-shop {
+  --shop-bg: #0B0B0D;
+  --shop-panel: #1C1C1F;
+  --shop-line: #34383A;
+  --shop-text: #F1F3EF;
+  --shop-muted: #A7ADA8;
+  --shop-accent: #C8FF00;
+  color: var(--shop-text) !important;
+  background: var(--shop-bg) !important;
+}
+.customer-shop .shop-main-area,
+.customer-shop .shop-catalog,
+.customer-shop .shop-full-cart {
+  color: #F1F3EF !important;
+  background: #0B0B0D !important;
+}
+.customer-shop .shop-toolbar,
+.customer-shop .shop-products-panel,
+.customer-shop .shop-product-card,
+.customer-shop .shop-full-cart-item,
+.customer-shop .shop-order-summary {
+  background: #1C1C1F !important;
+  border: 1px solid #34383A !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 36px rgba(0,0,0,.24) !important;
+}
+.customer-shop .shop-page-heading h1,
+.customer-shop .shop-products-panel h2,
+.customer-shop .shop-product-copy h3,
+.customer-shop .shop-full-item-copy h3,
+.customer-shop .shop-order-summary h2,
+.customer-shop .shop-drawer-header h2,
+.customer-shop .shop-detail-copy h2 {
+  color: #F1F3EF !important;
+}
+.customer-shop .shop-page-heading p,
+.customer-shop .shop-product-copy small,
+.customer-shop .shop-products-panel-head span,
+.customer-shop .shop-footer,
+.customer-shop .shop-order-summary p {
+  color: #A7ADA8 !important;
+}
+.customer-shop .shop-page-heading small,
+.customer-shop .shop-product-copy strong,
+.customer-shop .shop-full-item-copy strong,
+.customer-shop .shop-order-total strong,
+.customer-shop .shop-detail-copy > strong {
+  color: #C8FF00 !important;
+}
+.customer-shop .shop-search,
+.customer-shop .shop-products-panel-head select {
+  color: #E5EAE5 !important;
+  background: #111514 !important;
+  border: 1px solid #3A423D !important;
+  border-radius: 10px !important;
+}
+.customer-shop .shop-search input {
+  color: #F1F3EF !important;
+  background: transparent !important;
+}
+.customer-shop .shop-product-image,
+.customer-shop .shop-product-placeholder,
+.customer-shop .shop-image-placeholder,
+.customer-shop .shop-detail-image {
+  background: #151A17 !important;
+  color: #A7ADA8 !important;
+}
+.customer-shop .shop-product-card-bottom button,
+.customer-shop .shop-toolbar-cart,
+.customer-shop .shop-detail-add {
+  color: #0B0B0D !important;
+  background: #C8FF00 !important;
+  border: 1px solid #C8FF00 !important;
+  border-radius: 10px !important;
+}
+.customer-shop .shop-product-card,
+.customer-shop .shop-full-cart-item {
+  overflow: hidden;
+}
+.customer-shop .shop-qty button,
+.customer-shop .shop-delete-item,
+.customer-shop .shop-detail-close,
+.customer-shop .shop-drawer-header > button {
+  color: #D7DDD7 !important;
+  background: #252A27 !important;
+  border: 1px solid #3A423D !important;
+  border-radius: 9px !important;
+}
+.customer-shop .shop-cart-drawer,
+.customer-shop .shop-detail-modal {
+  color: #F1F3EF !important;
+  background: #171A19 !important;
+  border: 1px solid #3A423D !important;
+}
+.customer-shop .shop-drawer-bottom,
+.customer-shop .shop-drawer-item,
+.customer-shop .shop-detail-copy {
+  border-color: #34383A !important;
+}
+.customer-shop .shop-empty-state,
+.customer-shop .shop-drawer-empty {
+  color: #A7ADA8 !important;
+}
+.customer-shop .shop-empty-state h2,
+.customer-shop .shop-drawer-empty h3 {
+  color: #F1F3EF !important;
+}
+.customer-shop .shop-order-summary > button,
+.customer-shop .shop-drawer-bottom > button:disabled {
+  color: #A7ADA8 !important;
+  background: #252A27 !important;
+  border: 1px solid #3A423D !important;
+}
+.customer-shop .shop-nav-cart-count,
+.customer-shop .shop-toolbar-cart i {
+  color: #0B0B0D !important;
+  background: #C8FF00 !important;
+}
+@media (max-width: 760px) {
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .booking-customer-nav,
+  .customer-shop .shop-customer-nav {
+    background: linear-gradient(160deg,#191D1A 0%,#0B0B0D 76%) !important;
+    border: 1px solid #34383A !important;
+    border-radius: 0 18px 18px 0 !important;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-mobile-sidebar-toggle,
+  .customer-shop .customer-mobile-sidebar-toggle {
+    top: 14px !important;
+    left: 14px !important;
+    z-index: 151 !important;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .main {
+    padding: 76px 12px 24px !important;
+  }
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .unified-booking-card,
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-booking-history,
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) .customer-account-dashboard {
+    padding: 20px 16px !important;
+    border-radius: 17px !important;
+  }
+  .customer-shop .shop-main-area {
+    padding: 76px 12px 22px !important;
+  }
+  .customer-shop .shop-toolbar {
+    padding: 10px !important;
+    gap: 8px !important;
+  }
+  .customer-shop .shop-page-heading {
+    gap: 12px !important;
+    align-items: flex-start !important;
+  }
+  .customer-shop .shop-product-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    gap: 12px !important;
+  }
+  .customer-shop .shop-product-copy {
+    padding: 12px !important;
+  }
+  .customer-shop .shop-product-copy h3 {
+    font-size: 13px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell:has(.booking-customer-nav):not(:has(.staff-sidebar)) *,
+  .customer-shop * {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
