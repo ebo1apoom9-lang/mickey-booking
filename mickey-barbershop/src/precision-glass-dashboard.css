@@ -118,3 +118,161 @@
     transition: none !important;
   }
 }
+
+/* Premium glass treatment for the schedule slot action panel */
+.app-shell .schedule-action-overlay {
+  background: rgba(0,0,0,.72);
+  -webkit-backdrop-filter: blur(12px) saturate(115%);
+  backdrop-filter: blur(12px) saturate(115%);
+  animation: scheduleOverlayIn .2s ease both;
+}
+.app-shell .schedule-action-modal {
+  width: min(460px, 100%);
+  padding: 34px;
+  overflow: hidden;
+  border: 1px solid rgba(204,255,0,.24);
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(204,255,0,.12), transparent 46%),
+    linear-gradient(145deg, rgba(25,28,21,.96), rgba(8,9,8,.98));
+  -webkit-backdrop-filter: blur(32px) saturate(150%);
+  backdrop-filter: blur(32px) saturate(150%);
+  box-shadow: 0 34px 100px rgba(0,0,0,.7), 0 0 50px rgba(204,255,0,.055), inset 0 1px 0 rgba(255,255,255,.09);
+  animation: schedulePanelIn .28s cubic-bezier(.2,.8,.2,1) both;
+}
+.app-shell .schedule-action-modal > .gold-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #CCFF00;
+  font: 700 10px/1.2 'JetBrains Mono', monospace;
+  letter-spacing: .2em;
+}
+.app-shell .schedule-action-modal > .gold-text::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #CCFF00;
+  box-shadow: 0 0 14px rgba(204,255,0,.8);
+}
+.app-shell .schedule-action-modal h2 {
+  margin: 16px 0 8px;
+  color: #f2f5ed;
+  font-size: clamp(24px, 5vw, 30px);
+  letter-spacing: -.035em;
+}
+.app-shell .schedule-action-time {
+  margin: 0;
+  color: rgba(235,235,235,.62);
+  font: 500 13px/1.5 'JetBrains Mono', monospace;
+  letter-spacing: .035em;
+}
+.app-shell .schedule-action-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0 22px;
+  padding: 13px 15px;
+  border: 1px solid rgba(204,255,0,.2);
+  border-radius: 13px;
+  background: rgba(204,255,0,.065);
+  color: #dfff80;
+  font: 600 11px/1.4 'JetBrains Mono', monospace;
+  letter-spacing: .035em;
+}
+.app-shell .schedule-action-status.is-blocked {
+  border-color: rgba(248,113,113,.24);
+  background: rgba(248,113,113,.075);
+  color: #ffaaaa;
+}
+.schedule-action-status-dot {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #CCFF00;
+  box-shadow: 0 0 12px rgba(204,255,0,.65);
+}
+.schedule-action-status.is-blocked .schedule-action-status-dot {
+  background: #fb7777;
+  box-shadow: 0 0 12px rgba(251,119,119,.6);
+}
+.app-shell .schedule-action-buttons {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 11px;
+}
+.app-shell .schedule-action-buttons button {
+  min-height: 52px;
+  padding: 13px 18px;
+  border-radius: 13px;
+  font: 700 13px/1.3 'Space Grotesk', sans-serif;
+  letter-spacing: .015em;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+}
+.app-shell .schedule-action-buttons .schedule-action-add {
+  border: 1px solid rgba(204,255,0,.9);
+  background: linear-gradient(110deg, #d7ff45, #b8ed00);
+  color: #10120a;
+  box-shadow: 0 8px 25px rgba(204,255,0,.15), inset 0 1px 0 rgba(255,255,255,.38);
+}
+.app-shell .schedule-action-buttons .schedule-action-block {
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.045);
+  color: #e7e9e2;
+}
+.app-shell .schedule-action-buttons button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+.app-shell .schedule-action-buttons .schedule-action-add:hover:not(:disabled) {
+  box-shadow: 0 12px 32px rgba(204,255,0,.25);
+}
+.app-shell .schedule-action-buttons .schedule-action-block:hover:not(:disabled) {
+  border-color: rgba(204,255,0,.38);
+  background: rgba(204,255,0,.075);
+}
+.app-shell .schedule-action-buttons button:disabled {
+  opacity: .38;
+  cursor: not-allowed;
+  filter: saturate(.55);
+}
+.app-shell .schedule-action-close {
+  top: 15px;
+  right: 16px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 50%;
+  background: rgba(255,255,255,.045);
+  color: rgba(255,255,255,.72);
+  font-size: 23px;
+  transition: transform .2s ease, background .2s ease, color .2s ease;
+}
+.app-shell .schedule-action-close:hover {
+  transform: rotate(90deg);
+  background: rgba(204,255,0,.12);
+  color: #CCFF00;
+}
+@keyframes scheduleOverlayIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes schedulePanelIn {
+  from { opacity: 0; transform: translateY(14px) scale(.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width: 600px) {
+  .app-shell .schedule-action-overlay { align-items: flex-end; padding: 12px; }
+  .app-shell .schedule-action-modal {
+    width: 100%;
+    padding: 30px 20px 22px;
+    border-radius: 24px;
+  }
+  .app-shell .schedule-action-status { margin: 20px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell .schedule-action-overlay,
+  .app-shell .schedule-action-modal,
+  .app-shell .schedule-action-buttons button,
+  .app-shell .schedule-action-close { animation: none !important; transition: none !important; }
+}

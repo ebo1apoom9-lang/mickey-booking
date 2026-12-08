@@ -2527,6 +2527,10 @@ const renderStaffScheduleCell = (barber, hour) => {
               <span className="gold-text">SCHEDULE ACTIONS</span>
               <h2>{selectedScheduleAction.barber.full_name}</h2>
               <p className="schedule-action-time">{scheduleDate}{' ? '}{String(selectedScheduleAction.hour).padStart(2, '0')}:00</p>
+              <div className={`schedule-action-status ${selectedScheduleAction.blocked ? 'is-blocked' : 'is-open'}`}>
+                <span className="schedule-action-status-dot" />
+                {selectedScheduleAction.blocked ? tr('BLOCKED · ไม่เปิดให้จอง', 'BLOCKED · Unavailable') : tr('AVAILABLE · พร้อมให้บริการ', 'AVAILABLE · Open for booking')}
+              </div>
               <div className="schedule-action-buttons">
                 <button type="button" className="schedule-action-add" disabled={loading || selectedScheduleAction.blocked || scheduleDate !== bangkokDate()} onClick={() => { setOwnerWalkInBarber(selectedScheduleAction.barber.id); setOwnerWalkInTime(String(selectedScheduleAction.hour).padStart(2, '0') + ':00'); setShowOwnerAddBooking(true); setSelectedScheduleAction(null); setMessage('') }}>Add Walk-in Booking</button>
                 <button type="button" className="schedule-action-block" disabled={loading} onClick={async () => { await handleToggleScheduleBlock(selectedScheduleAction.barber.id, selectedScheduleAction.hour); setSelectedScheduleAction(null) }}>{selectedScheduleAction.blocked ? 'Unblock this time' : 'Block this time'}</button>
