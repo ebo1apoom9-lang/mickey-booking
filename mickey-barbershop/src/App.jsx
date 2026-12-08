@@ -2390,7 +2390,7 @@ const renderStaffScheduleCell = (barber, hour) => {
                         </div>
                         <ol>
                           <li>{tr('กรุณายกเลิกคิวล่วงหน้าอย่างน้อย 2 ชั่วโมงก่อนเวลานัด', 'Please cancel at least 2 hours before your appointment.')}</li>
-                          <li>{tr('หากยกเลิกภายใน 2 ชั่วโมงก่อนเวลานัด สามารถยกเลิกได้ภายใน 10 นาทีแรกหลังจากจองเท่านั้น', 'Within 2 hours of the appointment, cancellation is allowed only within the first 10 minutes after booking.')}</li>
+                          <li>{tr('หากคุณจองคิวก่อนถึงเวลานัดไม่ถึง 2 ชั่วโมง คุณสามารถยกเลิกคิวได้เองภายใน 10 นาทีหลังจากจองเท่านั้น หากเกิน 10 นาทีแล้ว กรุณาติดต่อร้านโดยตรง ตัวอย่าง: จองเวลา 14:00 น. เพื่อนัด 15:00 น. จะยกเลิกเองได้ถึง 14:10 น.', 'If you book less than 2 hours before your appointment, you can cancel it yourself only within 10 minutes of booking. After that, please contact the shop directly. Example: If you book at 2:00 PM for a 3:00 PM appointment, you can cancel it yourself until 2:10 PM.')}</li>
                           <li>{tr('กรณีฉุกเฉิน กรุณาติดต่อร้านโดยตรง การพิจารณาขึ้นอยู่กับดุลยพินิจของทางร้าน', 'For emergencies, contact the shop directly. Exceptions are at the shop’s discretion.')}</li>
                           <li>{tr('การไม่มาตามนัดโดยไม่แจ้งยกเลิก อาจถูกบันทึกเป็นประวัติ No-show', 'Missing an appointment without cancelling may be recorded as a No-show.')}</li>
                           <li>{tr('หากร้านหรือช่างจำเป็นต้องยกเลิก ร้านจะแจ้งให้ทราบโดยเร็ว และลูกค้าสามารถเลือกวันเวลาใหม่ได้', 'If the shop or barber must cancel, we will notify you promptly so you can choose a new date and time.')}</li>
