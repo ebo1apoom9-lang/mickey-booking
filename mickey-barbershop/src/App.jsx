@@ -105,6 +105,7 @@ const [avatarFileInputKey, setAvatarFileInputKey] = useState(0)
   const [scheduleDate, setScheduleDate] = useState(bangkokDate())
   const [selectedTime, setSelectedTime] = useState('')
   const [showBookingModal, setShowBookingModal] = useState(false)
+  const [cancellationPolicyAccepted, setCancellationPolicyAccepted] = useState(false)
   const [dismissedBookingDurationNotice, setDismissedBookingDurationNotice] = useState(false)
   const [selectedStaffBooking, setSelectedStaffBooking] = useState(null)
   const [selectedScheduleAction, setSelectedScheduleAction] = useState(null)
@@ -799,6 +800,9 @@ setMessage(tr('บันทึกข้อมูลสมาชิกเรี�
   setBookingResult(null)
 
   try {
+    if (!cancellationPolicyAccepted) {
+      throw new Error(tr('กรุณาอ่านและยอมรับกฎระเบียบการยกเลิกคิวก่อนยืนยันการจอง', 'Please read and accept the cancellation policy before confirming your booking.'))
+    }
     if (!user || !customer) {
       throw new Error(tr('กรุณาเข้าสู่ระบบก่อนจองคิว', 'Please log in before booking.'))
     }
@@ -2306,6 +2310,7 @@ const renderStaffScheduleCell = (barber, hour) => {
                                     setSelectedService('')
                                     setSelectedBarber(barber.id)
                                     setDismissedBookingDurationNotice(false)
+                                    setCancellationPolicyAccepted(false)
                                     setMessage('')
                                     setShowBookingModal(true)
                                   }}
@@ -2377,9 +2382,26 @@ const renderStaffScheduleCell = (barber, hour) => {
                       {selectedService && selectedBarber && !isSelectedDurationWindowUnavailable && !isCustomerSlotAvailable(selectedBarber, Number(selectedTime.slice(0, 2))) && (
                         <p className="schedule-error">{tr('ช่างคนนี้ไม่ว่างในช่วงเวลานี้ กรุณาเลือกช่างคนอื่นหรือ Any Barber', 'This barber is unavailable for this time. Choose another barber or Any Barber.')}</p>
                       )}
+                      <section className="booking-cancellation-policy" aria-labelledby="booking-cancellation-policy-title">
+                        <div className="booking-cancellation-policy-heading">
+                          <span className="gold-text">CANCELLATION POLICY</span>
+                          <h4 id="booking-cancellation-policy-title">{tr('กฎระเบียบการยกเลิกคิว', 'Cancellation Policy')}</h4>
+                        </div>
+                        <ol>
+                          <li>{tr('กรุณายกเลิกคิวล่วงหน้าอย่างน้อย 2 ชั่วโมงก่อนเวลานัด', 'Please cancel at least 2 hours before your appointment.')}</li>
+                          <li>{tr('หากยกเลิกภายใน 2 ชั่วโมงก่อนเวลานัด สามารถยกเลิกได้ภายใน 10 นาทีแรกหลังจากจองเท่านั้น', 'Within 2 hours of the appointment, cancellation is allowed only within the first 10 minutes after booking.')}</li>
+                          <li>{tr('กรณีฉุกเฉิน กรุณาติดต่อร้านโดยตรง การพิจารณาขึ้นอยู่กับดุลยพินิจของทางร้าน', 'For emergencies, contact the shop directly. Exceptions are at the shop’s discretion.')}</li>
+                          <li>{tr('การไม่มาตามนัดโดยไม่แจ้งยกเลิก อาจถูกบันทึกเป็นประวัติ No-show', 'Missing an appointment without cancelling may be recorded as a No-show.')}</li>
+                          <li>{tr('หากร้านหรือช่างจำเป็นต้องยกเลิก ร้านจะแจ้งให้ทราบโดยเร็ว และลูกค้าสามารถเลือกวันเวลาใหม่ได้', 'If the shop or barber must cancel, we will notify you promptly so you can choose a new date and time.')}</li>
+                        </ol>
+                        <label className="booking-policy-acceptance">
+                          <input type="checkbox" checked={cancellationPolicyAccepted} onChange={(event) => setCancellationPolicyAccepted(event.target.checked)} />
+                          <span>{tr('ฉันได้อ่านและยอมรับกฎระเบียบการยกเลิกคิวแล้ว', 'I have read and agree to the cancellation policy.')}</span>
+                        </label>
+                      </section>
                       <div className="booking-modal-actions">
                         <button type="button" className="text-button" onClick={() => setShowBookingModal(false)}>{tr('กลับไปดูตาราง', 'Back to Schedule')}</button>
-                        <button type="submit" disabled={loading || !selectedService || !selectedTime || !availableTimes.includes(selectedTime) || (selectedBarber && !isCustomerSlotAvailable(selectedBarber, Number(selectedTime.slice(0, 2))))}>
+                        <button type="submit" disabled={loading || !cancellationPolicyAccepted || !selectedService || !selectedTime || !availableTimes.includes(selectedTime) || (selectedBarber && !isCustomerSlotAvailable(selectedBarber, Number(selectedTime.slice(0, 2))))}>
                           {loading ? tr('กำลังจอง...', 'Booking...') : tr('ยืนยันการจอง', 'Confirm Booking')}
                         </button>
                       </div>
