@@ -1331,6 +1331,10 @@ async function handleUpdatePassword() {
     () => services.find((service) => service.id === selectedService),
     [services, selectedService]
   )
+  const chosenBarber = useMemo(
+    () => barbers.find((barber) => String(barber.id) === String(selectedBarber)),
+    [barbers, selectedBarber]
+  )
 
   const availableTimes = useMemo(() => {
     const times = []
@@ -2355,13 +2359,10 @@ const renderStaffScheduleCell = (barber, hour) => {
                           ))}
                         </select>
                       </label>
-                      <label>
-                        {tr('เลือกช่าง', 'Choose Barber')}
-                        <div className="customer-barber-picker">
-                          <button type="button" className={"customer-barber-option customer-any-barber " + (!selectedBarber ? "is-selected" : "")} onClick={() => { setSelectedBarber(''); setDismissedBookingDurationNotice(false) }}><span className="customer-barber-avatar-fallback">{"\u2726"}</span><span>{tr('\u0e0a\u0e48\u0e32\u0e07\u0e04\u0e19\u0e44\u0e2b\u0e19\u0e01\u0e47\u0e44\u0e14\u0e49', 'Any Barber')}</span><small>{tr('\u0e43\u0e2b\u0e49\u0e23\u0e30\u0e1a\u0e1a\u0e08\u0e31\u0e14\u0e2a\u0e23\u0e23\u0e0a\u0e48\u0e32\u0e07', 'Auto-assign')}</small></button>
-                          {barbers.map((barber) => <button type="button" key={barber.id} className={"customer-barber-option " + (String(selectedBarber) === String(barber.id) ? "is-selected" : "")} onClick={() => { setSelectedBarber(barber.id); setDismissedBookingDurationNotice(false) }}>{barber.avatar_url ? <img src={barber.avatar_url} alt={barber.full_name} loading="lazy" /> : <span className="customer-barber-avatar-fallback">{(barber.full_name || 'B').trim().charAt(0).toUpperCase()}</span>}<span>{barber.full_name}</span></button>)}
-                        </div>
-                      </label>
+                      <div className="booking-selected-barber" aria-live="polite">
+                        <span>{tr('ช่างที่เลือกจากตารางคิว', 'BARBER SELECTED FROM SCHEDULE')}</span>
+                        <strong>{chosenBarber?.full_name || tr('ไม่พบข้อมูลช่าง', 'Barber information unavailable')}</strong>
+                      </div>
                       {chosenService && (
                         <div className="unified-service-summary">
                           <span>{chosenService.name}</span>
