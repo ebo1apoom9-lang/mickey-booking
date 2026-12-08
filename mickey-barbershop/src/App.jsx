@@ -1699,7 +1699,7 @@ const renderStaffScheduleCell = (barber, hour) => {
 
         {!user && route === '/login' && (
           <section className="auth-card signin-card">
-            <span className="fade-member-label">POOM MEMBER</span>
+            <span className="fade-member-label">FADE MEMBER</span>
             <h2>{tr('เข้าสู่ระบบ', 'Welcome Back')}</h2>
             <p className="auth-description">
               {tr('เลือกบัญชีเพื่อเข้าสู่ระบบ FADE', 'Choose an account to continue to FADE.')}
