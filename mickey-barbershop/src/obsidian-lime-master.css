@@ -1,0 +1,151 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+:root {
+  color-scheme: dark;
+  --ol-black: #000000;
+  --ol-obsidian: #0C0C0C;
+  --ol-lime: #CCFF00;
+  --ol-emerald: #10B981;
+  --ol-text: #EBEBEB;
+  --ol-secondary: rgba(255,255,255,.6);
+  --ol-muted: rgba(255,255,255,.3);
+  --ol-glass: rgba(255,255,255,.03);
+  --ol-glass-hover: rgba(255,255,255,.06);
+  --ol-border: rgba(255,255,255,.1);
+  --ol-border-lime: rgba(204,255,0,.4);
+  --ol-blur: 16px;
+  --ol-radius: 2rem;
+  --ol-radius-shell: 2.5rem;
+  --fade-black: var(--ol-obsidian);
+  --fade-charcoal: #171717;
+  --fade-gold: var(--ol-lime);
+  --fade-gold-light: var(--ol-lime);
+  --fade-champagne: var(--ol-text);
+  --fade-ivory: var(--ol-text);
+  --fade-muted: var(--ol-secondary);
+  --fade-line: var(--ol-border);
+  --fade-line-strong: var(--ol-border-lime);
+  --fade-surface-soft: var(--ol-glass);
+  --fade-radius-sm: 2rem;
+  --fade-radius-md: 2rem;
+  --fade-radius-lg: 2.5rem;
+  --fade-shadow: 0 24px 80px rgba(0,0,0,.48);
+  font-family: 'Space Grotesk', 'Noto Sans Thai', sans-serif;
+  color: var(--ol-text);
+  background: var(--ol-black);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { min-width: 320px; background: var(--ol-black); }
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ol-text);
+  font-family: 'Space Grotesk', 'Noto Sans Thai', sans-serif;
+  background-color: var(--ol-black);
+  background-image:
+    radial-gradient(ellipse at 15% 0%, rgba(204,255,0,.075), transparent 34%),
+    radial-gradient(ellipse at 92% 35%, rgba(16,185,129,.055), transparent 32%),
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: auto, auto, 60px 60px, 60px 60px;
+  background-attachment: fixed;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .15;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+}
+#root { position: relative; z-index: 1; min-height: 100vh; padding: 20px; }
+.app-shell {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 1600px);
+  min-height: calc(100vh - 40px);
+  margin: 0 auto;
+  overflow: clip;
+  color: var(--ol-text) !important;
+  background: linear-gradient(145deg, rgba(18,18,18,.98), rgba(8,8,8,.985)) !important;
+  border: 1px solid var(--ol-border) !important;
+  border-radius: var(--ol-radius-shell) !important;
+  box-shadow: 0 30px 100px rgba(0,0,0,.58), 0 0 0 1px rgba(255,255,255,.025) !important;
+}
+.app-shell :where(h1,h2,h3,h4,h5,h6) {
+  font-family: 'Space Grotesk', 'Noto Sans Thai', sans-serif !important;
+  letter-spacing: -.045em;
+  color: var(--ol-text);
+}
+.app-shell :where(p, label, li, a, span, div, button, input, select, textarea) {
+  font-family: 'Space Grotesk', 'Noto Sans Thai', sans-serif;
+}
+.app-shell :where(.workspace-meta, .workspace-live, .system-status, .technical-label, .eyebrow, .schedule-time, .status-code, time, code, .mono) {
+  font-family: 'JetBrains Mono', monospace !important;
+  letter-spacing: .06em;
+}
+.app-shell :where(.app-header, .staff-sidebar, .customer-main-nav, .auth-card, .unified-booking-card, .customer-schedule-card, .staff-booking-modal, .staff-logout-dialog, .staff-dayoff-manager, .staff-booking-details, .customer-shop-card, .product-card, .inventory-card) {
+  border: 1px solid var(--ol-border) !important;
+  border-radius: var(--ol-radius) !important;
+  background: rgba(255,255,255,.035) !important;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 18px 54px rgba(0,0,0,.28);
+}
+.app-shell .app-header {
+  background: rgba(8,8,8,.78) !important;
+  border-color: rgba(255,255,255,.08) !important;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+.app-shell :where(.fade-reference-brand span, .sidebar-brand, .gold-text, .staff-sidebar a.active, .staff-sidebar a:hover, .staff-sidebar button:hover) {
+  color: var(--ol-lime) !important;
+}
+.app-shell :where(button:not(:disabled)) { transition: color .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+.app-shell :where(button:not(.secondary):not(.text-button):not(.icon-button):not(.language-switch button):not(.customer-main-nav button):not(.staff-sidebar button), .primary-button, .submit-button, .cta-button) {
+  border-color: var(--ol-lime) !important;
+}
+.app-shell :where(.auth-card form button, .hero button, .staff-logout-actions button:not(.secondary), .mobile-sidebar-toggle, .primary-button, .submit-button, .cta-button) {
+  color: #050505 !important;
+  background: var(--ol-lime) !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 0 30px rgba(204,255,0,.18);
+  font-weight: 700;
+}
+.app-shell :where(.auth-card form button:hover, .hero button:hover, .primary-button:hover, .submit-button:hover, .cta-button:hover) { transform: translateY(-2px) scale(1.02); box-shadow: 0 0 36px rgba(204,255,0,.3); }
+.app-shell :where(input:not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea) {
+  color: var(--ol-text) !important;
+  background: rgba(0,0,0,.45) !important;
+  border: 1px solid var(--ol-border) !important;
+  border-radius: 2rem !important;
+}
+.app-shell :where(input:focus, select:focus, textarea:focus) { outline: 2px solid rgba(204,255,0,.22); border-color: var(--ol-lime) !important; }
+.app-shell :where(input::placeholder, textarea::placeholder) { color: var(--ol-muted) !important; }
+.app-shell :where(.staff-sidebar a.active, .customer-main-nav button.active, .staff-sidebar button.active) {
+  color: var(--ol-lime) !important;
+  background: rgba(204,255,0,.09) !important;
+  border-color: rgba(204,255,0,.3) !important;
+}
+.app-shell :where(.staff-schedule-table, .customer-schedule-table) { border-color: var(--ol-border) !important; }
+.app-shell :where(.staff-schedule-table thead th, .customer-schedule-table thead th) { background: #171717 !important; color: var(--ol-text) !important; border-color: var(--ol-border) !important; }
+.app-shell :where(.staff-schedule-table td, .staff-schedule-table th, .customer-schedule-table td, .customer-schedule-table th) { border-color: rgba(255,255,255,.08) !important; }
+.app-shell :where(.staff-open-slot, .staff-booking-cell) { border-color: rgba(204,255,0,.35) !important; background: rgba(204,255,0,.07) !important; }
+.app-shell :where(.staff-open-slot:hover:not(:disabled), .staff-booking-cell:hover) { border-color: var(--ol-lime) !important; background: rgba(204,255,0,.14) !important; }
+.app-shell :where(.workspace-live i, .system-status-dot) { background: var(--ol-lime) !important; box-shadow: 0 0 14px rgba(204,255,0,.65); }
+.app-shell :where(.app-header a, .app-header button, .staff-sidebar a, .staff-sidebar button, .customer-main-nav button) { border-radius: 9999px; }
+.app-shell footer { color: var(--ol-muted); border-color: var(--ol-border); }
+.float-anim { animation: ol-float 6s ease-in-out infinite; }
+@keyframes ol-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+@media (max-width: 900px) {
+  #root { padding: 12px; }
+  .app-shell { min-height: calc(100vh - 24px); border-radius: 2rem !important; }
+}
+@media (max-width: 600px) {
+  #root { padding: 8px; }
+  .app-shell { min-height: calc(100vh - 16px); border-radius: 2rem !important; }
+  .app-shell :where(.auth-card, .unified-booking-card, .customer-schedule-card, .staff-booking-modal) { padding: clamp(16px, 4vw, 24px); }
+}

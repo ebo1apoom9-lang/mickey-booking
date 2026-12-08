@@ -1,0 +1,17 @@
+﻿# Project-wide generated and private files
+mickey-barbershop/node_modules/
+mickey-barbershop/dist/
+mickey-barbershop/.env
+mickey-barbershop/.env.*
+!mickey-barbershop/.env.example
+mickey-barbershop/supabase/.temp/
+
+# Local backups and temporary artifacts (kept on this computer, not published)
+*.bak
+*.bak-*
+*.before-*.bak
+*.pre-*.bak
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
