@@ -1,0 +1,120 @@
+/* FADE — Precision Glass Dashboard refinement
+   Shared surface language for Owner, Barber and Customer. Functional styles stay untouched. */
+:root {
+  --fade-glass-bg: rgba(255,255,255,.035);
+  --fade-glass-bg-strong: rgba(255,255,255,.055);
+  --fade-glass-border: rgba(255,255,255,.105);
+  --fade-glass-shadow: 0 22px 64px rgba(0,0,0,.32);
+  --fade-glass-blur: 22px;
+}
+
+/* Owner + Barber workspaces */
+.app-shell:has(.staff-sidebar) .staff-workspace-heading,
+.app-shell:has(.staff-sidebar) .owner-kpi-card,
+.app-shell:has(.staff-sidebar) .staff-schedule-section,
+.app-shell:has(.staff-sidebar) .owner-reports-section,
+.app-shell:has(.staff-sidebar) .customer-management,
+.app-shell:has(.staff-sidebar) .today-overview,
+.app-shell:has(.staff-sidebar) .barber-admin-hero,
+.app-shell:has(.staff-sidebar) .barber-admin-card,
+.app-shell:has(.staff-sidebar) .barber-dayoff-panel,
+.app-shell:has(.staff-sidebar) .auth-card {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--fade-glass-border) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(204,255,0,.055), transparent 42%),
+    linear-gradient(145deg, rgba(255,255,255,.065), rgba(255,255,255,.018)) !important;
+  -webkit-backdrop-filter: blur(var(--fade-glass-blur)) saturate(135%);
+  backdrop-filter: blur(var(--fade-glass-blur)) saturate(135%);
+  box-shadow: var(--fade-glass-shadow), inset 0 1px 0 rgba(255,255,255,.045);
+}
+.app-shell:has(.staff-sidebar) .owner-kpi-card {
+  overflow: hidden;
+  border-radius: 1.65rem;
+}
+.app-shell:has(.staff-sidebar) .owner-kpi-card::after,
+.app-shell:has(.staff-sidebar) .barber-admin-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(255,255,255,.045), transparent 38%);
+}
+.app-shell:has(.staff-sidebar) .staff-schedule-section,
+.app-shell:has(.staff-sidebar) .owner-reports-section,
+.app-shell:has(.staff-sidebar) .customer-management,
+.app-shell:has(.staff-sidebar) .today-overview,
+.app-shell:has(.staff-sidebar) .barber-dayoff-panel {
+  border-radius: 2rem;
+}
+.app-shell:has(.staff-sidebar) .staff-sidebar {
+  background: rgba(9,10,8,.76) !important;
+  border-color: rgba(204,255,0,.16) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(145%);
+  backdrop-filter: blur(28px) saturate(145%);
+  box-shadow: 0 28px 80px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.055);
+}
+.app-shell:has(.staff-sidebar) .staff-schedule-section .customer-schedule-scroll,
+.app-shell:has(.staff-sidebar) .staff-schedule-section .staff-schedule-scroll,
+.app-shell:has(.staff-sidebar) .owner-table-wrap,
+.app-shell:has(.staff-sidebar) .customer-history-wrap {
+  background: rgba(0,0,0,.24) !important;
+  border-color: rgba(255,255,255,.09) !important;
+  border-radius: 1.35rem;
+}
+
+/* Customer workspace shares the same glass depth and navigation language */
+.app-shell:has(.customer-owner-sidebar) .customer-owner-sidebar {
+  border: 1px solid rgba(255,255,255,.11);
+  border-radius: 2rem;
+  background: rgba(9,10,8,.76);
+  -webkit-backdrop-filter: blur(28px) saturate(145%);
+  backdrop-filter: blur(28px) saturate(145%);
+  box-shadow: 0 28px 80px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.055);
+}
+.app-shell:has(.customer-owner-sidebar) .customer-schedule-card,
+.app-shell:has(.customer-owner-sidebar) .unified-booking-card,
+.app-shell:has(.customer-owner-sidebar) .customer-shop-card,
+.app-shell:has(.customer-owner-sidebar) .customer-main-nav,
+.app-shell:has(.customer-owner-sidebar) .customer-account-card,
+.app-shell:has(.customer-owner-sidebar) .customer-booking-card {
+  border: 1px solid var(--fade-glass-border) !important;
+  border-radius: 2rem !important;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(204,255,0,.055), transparent 44%),
+    linear-gradient(145deg, rgba(255,255,255,.065), rgba(255,255,255,.018)) !important;
+  -webkit-backdrop-filter: blur(var(--fade-glass-blur)) saturate(135%);
+  backdrop-filter: blur(var(--fade-glass-blur)) saturate(135%);
+  box-shadow: var(--fade-glass-shadow), inset 0 1px 0 rgba(255,255,255,.045);
+}
+.app-shell:has(.customer-owner-sidebar) .customer-schedule-scroll {
+  border-color: rgba(255,255,255,.1);
+  border-radius: 1.35rem;
+  background: rgba(0,0,0,.24);
+}
+.app-shell :where(.owner-kpi-card, .barber-admin-card, .customer-schedule-card, .unified-booking-card) {
+  transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease, background .24s ease;
+}
+.app-shell :where(.owner-kpi-card:hover, .barber-admin-card:hover) {
+  border-color: rgba(204,255,0,.32) !important;
+  box-shadow: 0 28px 72px rgba(0,0,0,.4), 0 0 28px rgba(204,255,0,.045), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.app-shell :where(.customer-owner-sidebar button, .staff-sidebar a, .staff-sidebar button) {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+@media (max-width: 700px) {
+  .app-shell:has(.customer-owner-sidebar) .customer-owner-sidebar.is-open {
+    background: rgba(8,9,8,.94);
+    -webkit-backdrop-filter: blur(30px) saturate(145%);
+    backdrop-filter: blur(30px) saturate(145%);
+    box-shadow: 0 30px 90px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,255,255,.06);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell :where(.owner-kpi-card, .barber-admin-card, .customer-schedule-card, .unified-booking-card) {
+    transition: none !important;
+  }
+}
