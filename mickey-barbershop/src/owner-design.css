@@ -193,12 +193,6 @@
   color: rgba(255,255,255,.55);
   font: 10px 'JetBrains Mono', monospace;
 }
-.app-shell:has(.staff-sidebar) .staff-schedule-heading input[type="date"] {
-  min-height: 44px;
-  border: 1px solid rgba(255,255,255,.12);
-  border-radius: 999px;
-  background: rgba(0,0,0,.45);
-}
 .app-shell:has(.staff-sidebar) .customer-schedule-scroll {
   overflow: auto;
   border: 1px solid rgba(255,255,255,.1);
@@ -322,7 +316,6 @@
   .app-shell:has(.staff-sidebar) .auth-card { padding: 22px 16px; border-radius: 2rem; }
   .app-shell:has(.staff-sidebar) .staff-schedule-heading { align-items: stretch; flex-direction: column; }
   .app-shell:has(.staff-sidebar) .staff-schedule-heading label { width: 100%; }
-  .app-shell:has(.staff-sidebar) .staff-schedule-heading input[type="date"] { width: 100%; }
 }
 @media (max-width: 380px) {
   .app-shell:has(.staff-sidebar) .main { padding-inline: 12px !important; }

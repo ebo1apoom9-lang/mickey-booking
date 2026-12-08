@@ -20,3 +20,4 @@ import './owner-design.css'
 
 // Last-resort compatibility overrides for legacy selectors only.
 import './legacy-compat.css'
+import './calendar-date-picker.css'

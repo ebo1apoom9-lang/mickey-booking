@@ -1,53 +1,17 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { supabase } from './supabase'
-const ProductsPage = lazy(() => import('./ProductsPage'))
-const StockPage = lazy(() => import('./StockPage'))
-
+import { money, bangkokDate, formatDateTime, statusLabel } from './utils'
 import CustomerNavigation from './CustomerNavigation'
 import StaffPageSkeleton from './StaffPageSkeleton'
 import AnimatedNumber from './AnimatedNumber'
-const money = (value) =>
-  new Intl.NumberFormat('th-TH').format(Number(value) || 0) + ' บาท'
+import CalendarDatePicker from './CalendarDatePicker'
+import WorkspaceHeading from './WorkspaceHeading'
+import StaffNavigation from './StaffNavigation'
+import OwnerOverviewCards from './OwnerOverviewCards'
+import OwnerReports from './OwnerReports'
 
-const bangkokDate = (date = new Date()) => {
-  const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Asia/Bangkok',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).formatToParts(date)
-
-  const get = (type) => parts.find((part) => part.type === type)?.value
-  return `${get('year')}-${get('month')}-${get('day')}`
-}
-
-const formatDateTime = (value, language = 'th') => {
-  if (!value) return '-'
-
-  return new Date(value).toLocaleString(
-    language === 'th' ? 'th-TH' : 'en-GB',
-    {
-      timeZone: 'Asia/Bangkok',
-      dateStyle: 'medium',
-      timeStyle: 'short',
-    }
-  )
-}
-
-const statusLabel = (status, language = 'th') => {
-  const labels = {
-    Confirmed: ['ยืนยันแล้ว', 'Confirmed'],
-    'Checked In': ['เช็กอินแล้ว', 'Checked In'],
-    'In Progress': ['กำลังให้บริการ', 'In Progress'],
-    Completed: ['เสร็จสิ้น', 'Completed'],
-    Cancelled: ['ยกเลิกแล้ว', 'Cancelled'],
-    'No Show': ['ไม่มาตามนัด', 'No Show'],
-  }
-
-  return labels[status]
-    ? labels[status][language === 'en' ? 1 : 0]
-    : status || '-'
-}
+const ProductsPage = lazy(() => import('./ProductsPage'))
+const StockPage = lazy(() => import('./StockPage'))
 function App() {
   const [user, setUser] = useState(null)
   const [customer, setCustomer] = useState(null)
@@ -1635,17 +1599,13 @@ const renderStaffScheduleCell = (barber, hour) => {
 </header>
       <main key={`${route}-${isStaffDashboard ? activeStaffPage : 'customer'}`} className="main">
         {user && !isOwner && customer && ['/booking', '/account'].includes(route) && (
-          <section className='staff-workspace-heading customer-workspace-heading'>
-            <div>
-              <span className='gold-text'>POOM BARBER STUDIO · CUSTOMER PORTAL</span>
-              <h1>{route === '/booking' ? 'Book an Appointment' : 'Account Management'}</h1>
-              <p>Welcome, {customer.full_name || user.email}</p>
-            </div>
-            <div className='workspace-meta'>
-              <span className='workspace-live'><i />SYSTEM ONLINE</span>
-              <span>{new Date().toLocaleDateString(language === 'th' ? 'th-TH' : 'en-GB', { timeZone: 'Asia/Bangkok', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</span>
-            </div>
-          </section>
+          <WorkspaceHeading
+            className="customer-workspace-heading"
+            eyebrow="POOM BARBER STUDIO · CUSTOMER PORTAL"
+            title={route === '/booking' ? 'Book an Appointment' : 'Account Management'}
+            description={`Welcome, ${customer.full_name || user.email}`}
+            language={language}
+          />
         )}
         {route === '/reset-password' && recoveryReady && (
           <section className="auth-card">
@@ -1727,140 +1687,25 @@ const renderStaffScheduleCell = (barber, hour) => {
 
         {user && (isOwner || isBarber) && (route === '/owner' || route === '/barber') && (
           <>
-          <button
-            type="button"
-            className="mobile-sidebar-toggle"
-            aria-label="Open navigation menu"
-            aria-controls="staff-navigation"
-            aria-expanded={mobileSidebarOpen}
-            onClick={() => setMobileSidebarOpen((open) => !open)}
-          >
-            <span className="hamburger-lines" aria-hidden="true"><i /><i /><i /></span>
-          </button>
-          {mobileSidebarOpen && <button type="button" className="staff-sidebar-backdrop" aria-label="Close navigation menu" onClick={() => setMobileSidebarOpen(false)} />}
-          <aside id="staff-navigation" className={"staff-sidebar " + (mobileSidebarOpen ? "is-open" : "")} onClick={(event) => {
-            if (event.target.closest('a')) setMobileSidebarOpen(false)
-          }}>
-  <div className="sidebar-brand">
-    FADE<span>BARBER STUDIO</span>
-  </div>
-
-  <a
-    href="#schedule"
-    className={activeStaffPage === 'schedule' ? 'active' : ''}
-    onClick={(e) => {
-      e.preventDefault()
-      setActiveStaffPage('schedule')
-    }}
-  >
-    {tr('ตารางคิวร้าน', 'Shop Schedule')}
-  </a>
-
-  {isBarber && (
-    <>
-    <a
-      href="#stock"
-      className={activeStaffPage === 'stock' ? 'active' : ''}
-      onClick={(e) => {
-        e.preventDefault()
-        setActiveStaffPage('stock')
-      }}
-    >
-      {tr('สต๊อกสินค้า', 'Stock Inventory')}
-    </a>
-    <a
-      href="#account"
-      className={activeStaffPage === 'account' ? 'active' : ''}
-      onClick={(e) => {
-        e.preventDefault()
-        startBarberAccountEdit()
-        setActiveStaffPage('account')
-        setMobileSidebarOpen(false)
-      }}
-    >
-      {tr('แก้ไขบัญชี', 'Edit Account')}
-    </a>
-    </>
-  )}
-
-  {isOwner && (
-    <>
-      <a
-        href="#reports"
-        className={activeStaffPage === 'reports' ? 'active' : ''}
-        onClick={(e) => {
-          e.preventDefault()
-          setActiveStaffPage('reports')
-        }}
-      >
-        {tr('รายงานร้าน', 'Reports')}
-      </a>
-
-      <a
-        href="#customers"
-        className={activeStaffPage === 'customers' ? 'active' : ''}
-        onClick={(e) => {
-          e.preventDefault()
-          setActiveStaffPage('customers')
-        }}
-      >
-        {tr('\u0e08\u0e31\u0e14\u0e01\u0e32\u0e23 User', 'User Management')}
-      </a>
-
-      <a
-        href="#products"
-        className={activeStaffPage === 'products' ? 'active' : ''}
-        onClick={(e) => {
-          e.preventDefault()
-          setActiveStaffPage('products')
-        }}
-      >
-        {tr('\u0e08\u0e31\u0e14\u0e01\u0e32\u0e23\u0e2a\u0e34\u0e19\u0e04\u0e49\u0e32', 'Products')}
-      </a>
-
-      <a
-        href="#barbers"
-        className={activeStaffPage === 'barbers' ? 'active' : ''}
-        onClick={(e) => {
-          e.preventDefault()
-          setActiveStaffPage('barbers')
-        }}
-      >
-        {tr('จัดการช่างตัดผม', 'Barbers')}
-      </a>
-
-      <a
-        href="#settings"
-        className={activeStaffPage === 'settings' ? 'active' : ''}
-        onClick={(e) => {
-          e.preventDefault()
-          setActiveStaffPage('settings')
-        }}
-      >
-        {tr('ตั้งค่าร้าน', 'Settings')}
-      </a>
-    </>
-  )}
-
-  <button
-    type="button"
-    onClick={() => setShowLogoutConfirm(true)}
-    disabled={loading}
-  >
-    {tr('ออกจากระบบ', 'Sign Out')}
-  </button>
-</aside>
-          <section className="staff-workspace-heading">
-            <div>
-              <span className="gold-text">FADE BARBER STUDIO · {isOwner ? 'OWNER CONSOLE' : 'BARBER WORKSPACE'}</span>
-              <h1>{isOwner ? tr('ระบบจัดการร้าน', 'Management Dashboard') : tr('พื้นที่ทำงานช่าง', 'Barber Workspace')}</h1>
-              <p>{tr('ยินดีต้อนรับ', 'Welcome')}, {staffProfile?.full_name || user.email}</p>
-            </div>
-            <div className="workspace-meta">
-              <span className="workspace-live"><i />{tr('ระบบพร้อมใช้งาน', 'SYSTEM ONLINE')}</span>
-              <span>{new Date().toLocaleDateString(language === 'th' ? 'th-TH' : 'en-GB', { timeZone: 'Asia/Bangkok', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</span>
-            </div>
-          </section>
+          <StaffNavigation
+            isBarber={isBarber}
+            isOwner={isOwner}
+            mobileSidebarOpen={mobileSidebarOpen}
+            setMobileSidebarOpen={setMobileSidebarOpen}
+            activeStaffPage={activeStaffPage}
+            setActiveStaffPage={setActiveStaffPage}
+            startBarberAccountEdit={startBarberAccountEdit}
+            setShowLogoutConfirm={setShowLogoutConfirm}
+            loading={loading}
+            tr={tr}
+          />
+          <WorkspaceHeading
+            eyebrow={`FADE BARBER STUDIO · ${isOwner ? 'OWNER CONSOLE' : 'BARBER WORKSPACE'}`}
+            title={isOwner ? tr('ระบบจัดการร้าน', 'Management Dashboard') : tr('พื้นที่ทำงานช่าง', 'Barber Workspace')}
+            description={`${tr('ยินดีต้อนรับ', 'Welcome')}, ${staffProfile?.full_name || user.email}`}
+            language={language}
+            onlineLabel={tr('ระบบพร้อมใช้งาน', 'SYSTEM ONLINE')}
+          />
           </>
         )}
 
@@ -1868,15 +1713,16 @@ const renderStaffScheduleCell = (barber, hour) => {
           <>
             {activeStaffPage === 'schedule' && (
               <>
-            <section className="owner-kpi-grid motion-stagger" aria-label={tr('ภาพรวมวันนี้', 'Today at a glance')}>
-              <article className="owner-kpi-card"><span>{tr('คิวทั้งหมดวันนี้', "Today's Bookings")}</span><strong><AnimatedNumber value={todayOwnerBookings.length} /></strong><small>{tr('รายการจอง', 'appointments')}</small></article>
-              <article className="owner-kpi-card"><span>ONLINE</span><strong><AnimatedNumber value={todayOnlineBookings.length} /></strong><small>{tr('การจองออนไลน์', 'online bookings')}</small></article>
-              <article className="owner-kpi-card"><span>WALK-IN</span><strong><AnimatedNumber value={todayWalkInBookings.length} /></strong><small>{tr('ลูกค้าหน้าร้าน', 'walk-in visits')}</small></article>
-              <article className="owner-kpi-card"><span>{tr('เสร็จสิ้น', 'COMPLETED')}</span><strong><AnimatedNumber value={todayCompletedBookings.length} /></strong><small>{tr('ให้บริการแล้ว', 'served today')}</small></article>
-              <article className="owner-kpi-card"><span>{tr('ยกเลิก', 'CANCELLED')}</span><strong><AnimatedNumber value={todayCancelledBookings.length} /></strong><small>{tr('รายการ', 'appointments')}</small></article>
-              <article className="owner-kpi-card"><span>{tr('ไม่มาตามนัด', 'NO SHOW')}</span><strong><AnimatedNumber value={todayNoShowBookings.length} /></strong><small>{tr('รายการ', 'appointments')}</small></article>
-              <article className="owner-kpi-card owner-kpi-revenue"><span>{tr('รายได้วันนี้', "TODAY'S REVENUE")}</span><strong>{money(todayRevenue)}</strong><small>{tr('เฉพาะบริการที่เสร็จสิ้น', 'completed services only')}</small></article>
-            </section>
+            <OwnerOverviewCards
+  total={todayOwnerBookings.length}
+  online={todayOnlineBookings.length}
+  walkIn={todayWalkInBookings.length}
+  completed={todayCompletedBookings.length}
+  cancelled={todayCancelledBookings.length}
+  noShow={todayNoShowBookings.length}
+  revenue={money(todayRevenue)}
+  tr={tr}
+/>
             <section id="staff-schedule" className="auth-card staff-schedule-section">
               <span className="gold-text">SHOP & BARBER DAILY SCHEDULE</span>
               <div className="staff-schedule-heading">
@@ -1884,8 +1730,8 @@ const renderStaffScheduleCell = (barber, hour) => {
                   <h2>{tr('ตารางคิวช่างและคิวร้าน', 'Shop & Barber Schedule')}</h2>
                   <p>{tr('รวมคิวทุกคนไว้หน้าเดียว โดยแถวเป็นเวลาและคอลัมน์เป็นช่าง · คลิกคิวเพื่อจัดการ หรือกด + เพื่อ Block เวลา', 'All barbers in one view: time rows and barber columns. Select a booking to manage it, or press + to choose an action.')}</p>
                 </div>
-                <label>{tr('วันที่', 'Date')}
-                  <input type="date" value={scheduleDate} onChange={(event) => setScheduleDate(event.target.value)} />
+                <label className="staff-date-picker-field">{tr('วันที่', 'Date')}
+                  <CalendarDatePicker value={scheduleDate} onChange={setScheduleDate} language={language} label={tr('เลือกวันที่ตารางคิว', 'Choose schedule date')} />
                 </label>
               </div>
               <div className="customer-schedule-scroll">
@@ -1924,96 +1770,22 @@ const renderStaffScheduleCell = (barber, hour) => {
                 <ProductsPage tr={tr} />
               </Suspense>
             )}
-
             {activeStaffPage === 'reports' && (
-              <>
-            <section id="owner-reports" className="auth-card owner-reports-section">
-              <span className="gold-text">OWNER REPORTS</span>
-              <h2>{tr('รายงานยอดขายและบริการ', 'Sales & Service Reports')}</h2>
-<section className="auth-card today-overview">
-  <span className="gold-text">TODAY OVERVIEW</span>
-  <h2>{tr('ภาพรวมวันนี้', 'Today Overview')}</h2>
-
-  <div className="booking-summary">
-
-    <div className="summary-row">
-      <span>{tr('คิววันนี้', "Today's Bookings")}</span>
-     <strong>
-        {todayOwnerBookings.length} {tr('รายการ', 'bookings')}
-     </strong>
-    </div>
-
-    <div className="summary-row">
-      <span>{tr('คิวที่เสร็จสิ้นวันนี้', 'Completed Today')}</span>
-      <strong>{todayCompletedBookings.length} {tr('รายการ', 'bookings')}</strong>
-    </div>
-    <div className="summary-row">
-      <span>{tr('ยกเลิกวันนี้', 'Cancelled Today')}</span>
-      <strong>{todayCancelledBookings.length} {tr('รายการ', 'bookings')}</strong>
-    </div>
-    <div className="summary-row">
-      <span>{tr('ไม่มาตามนัดวันนี้', 'No-show Today')}</span>
-      <strong>{todayNoShowBookings.length} {tr('รายการ', 'bookings')}</strong>
-    </div>
-
-    <div className="summary-row summary-revenue">
-      <span>{tr('ยอดบริการที่เสร็จสิ้นวันนี้', "Today's Revenue")}</span>
-      <strong>{money(todayRevenue)}</strong>
-    </div>
-
-  </div>
-
-  <button
-    type="button"
-    className="refresh-button"
-    onClick={loadOwnerBookings}
-    disabled={loading}
-  >
-    {tr('รีเฟรชข้อมูล', 'Refresh Data')}
-  </button>
-</section>
-              <div className="booking-summary">
-                <div className="summary-row">
-                  <span>{tr('รายได้เดือนนี้ (เฉพาะ Completed)', 'Monthly Revenue (Completed Only)')}</span>
-                  <strong>{money(monthRevenue)}</strong>
-                </div>
-                <div className="summary-row">
-                  <span>{tr('จำนวนบริการที่เสร็จสิ้นเดือนนี้', 'Completed Services This Month')}</span>
-                  <strong><AnimatedNumber value={monthCompletedBookings.length} /></strong>
-                </div>
-              </div>
-              <h3>{tr('ภาพรวมจำนวนบริการที่เสร็จสิ้น', 'Completed Service Activity')}</h3>
-              <div className="motion-service-bars" aria-label={tr('กราฟแท่งจำนวนบริการที่เสร็จสิ้น', 'Completed services bar chart')}>
-                {completedServicePerformance.slice(0, 8).map((item, index) => {
-                  const maxCount = Math.max(1, ...completedServicePerformance.map((entry) => entry.count))
-                  return <div className="motion-service-bar-row" key={`${item.service}-${item.barber}-bar`}>
-                    <span>{item.service} · {item.barber}</span>
-                    <div className="motion-service-bar-track"><i className="motion-bar" style={{ width: `${(item.count / maxCount) * 100}%`, animationDelay: `${index * 70}ms` }} /></div>
-                    <b>{item.count}</b>
-                  </div>
-                })}
-                {!completedServicePerformance.length && <p className="booking-note">{tr('กราฟจะแสดงเมื่อมีรายการ Completed', 'The chart will appear when completed services are recorded.')}</p>}
-              </div>
-              <h3>{tr('บริการยอดนิยมแยกตามช่าง', 'Popular Services by Barber')}</h3>
-              <div className="owner-table-wrap">
-                <table className="owner-booking-table">
-                  <thead><tr><th>{tr('บริการ', 'Service')}</th><th>{tr('ช่าง', 'Barber')}</th><th>{tr('จำนวนที่ให้บริการจริง', 'Completed')}</th><th>{tr('รายได้', 'Revenue')}</th></tr></thead>
-                  <tbody>
-                    {completedServicePerformance.map((item) => (
-                      <tr key={`${item.service}-${item.barber}`}>
-                        <td>{item.service}</td><td>{item.barber}</td><td>{item.count}</td><td>{money(item.revenue)}</td>
-                      </tr>
-                    ))}
-                    {!completedServicePerformance.length && <tr><td colSpan={4}>{tr('ยังไม่มีรายการ Completed สำหรับรายงาน', 'No completed bookings available for reports yet.')}</td></tr>}
-                  </tbody>
-                </table>
-              </div>
-              <p className="booking-note">{tr('รายงานนี้นับเฉพาะคิว Completed และอ้างอิงรายการจองที่โหลดจากระบบ', 'Reports count Completed bookings only and use bookings currently loaded from the system.')}</p>
-            </section>
-
-              </>
+              <OwnerReports
+                todayBookings={todayOwnerBookings.length}
+                todayCompleted={todayCompletedBookings.length}
+                todayCancelled={todayCancelledBookings.length}
+                todayNoShow={todayNoShowBookings.length}
+                todayRevenue={todayRevenue}
+                monthRevenue={monthRevenue}
+                monthCompleted={monthCompletedBookings.length}
+                completedServicePerformance={completedServicePerformance}
+                onRefresh={loadOwnerBookings}
+                loading={loading}
+                money={money}
+                tr={tr}
+              />
             )}
-
             {activeStaffPage === 'customers' && (
               <section className="auth-card customer-management">
               <span id="owner-customers" className="gold-text">USER MANAGEMENT | CUSTOMERS</span>
@@ -2343,13 +2115,9 @@ const renderStaffScheduleCell = (barber, hour) => {
         <p>{tr('รวมคิวทุกคนไว้หน้าเดียว โดยแถวเป็นเวลาและคอลัมน์เป็นช่าง', 'All barbers in one view: time rows and barber columns.')}</p>
       </div>
 
-      <label>
+      <label className="staff-date-picker-field">
         {tr('วันที่', 'Date')}
-        <input
-          type="date"
-          value={scheduleDate}
-          onChange={(event) => setScheduleDate(event.target.value)}
-        />
+        <CalendarDatePicker value={scheduleDate} onChange={setScheduleDate} language={language} label={tr('เลือกวันที่ตารางคิว', 'Choose schedule date')} />
       </label>
     </div>
 
@@ -2471,20 +2239,20 @@ const renderStaffScheduleCell = (barber, hour) => {
               <div className="customer-date-first">
                 <label>
                   {tr('เลือกวันที่ต้องการจอง', 'Choose Booking Date')}
-                  <input
-                    type="date"
+                  <CalendarDatePicker
                     value={selectedDate}
                     min={today}
                     max={maxBookingDate}
-                    onChange={(event) => {
+                    language={language}
+                    label={tr('เลือกวันที่ต้องการจอง', 'Choose booking date')}
+                    onChange={(date) => {
                       setAvailabilityLoading(true)
                       setPublicAvailability([])
-                      setSelectedDate(event.target.value)
+                      setSelectedDate(date)
                       setSelectedTime('')
                       setDismissedBookingDurationNotice(false)
                       setShowBookingModal(false)
                     }}
-                    required
                   />
                 </label>
                 <div className="unified-schedule-heading">

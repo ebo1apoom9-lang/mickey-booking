@@ -1,4 +1,4 @@
-﻿import React from 'react'
+import React from 'react'
 
 /** Customer navigation styled to match the Owner sidebar while retaining customer-only destinations. */
 export default function CustomerNavigation({ tr, route, navigate, onLogout, mobileOpen, setMobileOpen, id = 'customer-navigation', variantClassName = '' }) {

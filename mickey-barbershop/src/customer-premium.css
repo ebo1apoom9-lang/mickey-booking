@@ -22,7 +22,7 @@
   display: block;
   padding: 10px 12px 2px;
   color: var(--cx-gold-soft);
-  font: 600 18px/1.2 Georgia, serif;
+  font: 600 18px/1.2 'Space Grotesk', 'Noto Sans Thai', sans-serif;
   letter-spacing: 4px;
 }
 .app-shell .booking-customer-nav::after {
@@ -95,7 +95,7 @@
 .customer-account-dashboard > h2 {
   margin: 14px 0 9px !important;
   color: #f4eddf !important;
-  font: 500 clamp(29px, 3.3vw, 42px)/1.12 Georgia, "Times New Roman", serif !important;
+  font: 500 clamp(29px, 3.3vw, 42px)/1.12 'Space Grotesk', 'Noto Sans Thai', sans-serif !important;
   letter-spacing: -.5px;
 }
 .unified-booking-card > .auth-description {
@@ -136,7 +136,7 @@
 }
 .unified-schedule-heading h3 {
   color: #f0e7d5;
-  font: 500 24px/1.2 Georgia, serif;
+  font: 500 24px/1.2 'Space Grotesk', 'Noto Sans Thai', sans-serif;
 }
 .unified-schedule-heading p {
   color: #9e9584;
@@ -247,7 +247,7 @@
 }
 .booking-modal h3 {
   color: #f3ead8;
-  font: 500 30px Georgia,serif;
+  font: 500 30px 'Space Grotesk', 'Noto Sans Thai', sans-serif;
 }
 .booking-modal label { color: #d9c9a8; }
 .booking-modal select {
@@ -331,7 +331,7 @@
 }
 .customer-shop .shop-page-heading h1 {
   color: #f3ead8;
-  font: 500 clamp(30px,3.4vw,42px)/1.1 Georgia,serif;
+  font: 500 clamp(30px,3.4vw,42px)/1.1 'Space Grotesk', 'Noto Sans Thai', sans-serif;
 }
 .customer-shop .shop-products-panel,
 .customer-shop .shop-full-cart-items,
@@ -385,7 +385,6 @@
   .customer-schedule-table .schedule-slot { transition: none !important; }
 }
 
-
 /* Customer booking timetable — refined editorial luxury */
 .customer-schedule-scroll {
   position: relative;
@@ -412,7 +411,7 @@
   border-bottom: 1px solid rgba(204,255,0,.2) !important;
   background: linear-gradient(180deg,#28251d,#1b1a15) !important;
   color: #CCFF00 !important;
-  font: 600 10px/1.2 Arial,sans-serif !important;
+  font: 600 10px/1.2 'Space Grotesk', 'Noto Sans Thai', sans-serif !important;
   letter-spacing: 1px;
   text-align: center;
   white-space: nowrap;
@@ -434,9 +433,6 @@
 .customer-schedule-table tbody tr:nth-child(even) {
   background: rgba(255,255,255,.022);
 }
-.customer-schedule-table tbody tr:hover {
-  background: rgba(204,255,0,.035);
-}
 .customer-schedule-table tbody th {
   position: sticky;
   left: 0;
@@ -448,7 +444,7 @@
   border-right: 1px solid rgba(204,255,0,.12) !important;
   background: #171713 !important;
   color: #eee5d4 !important;
-  font: 500 13px/1.4 Georgia,serif !important;
+  font: 500 13px/1.4 'Space Grotesk', 'Noto Sans Thai', sans-serif !important;
   letter-spacing: .1px;
   text-align: left;
   white-space: normal;
@@ -468,7 +464,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 8px !important;
-  font: 600 9px/1 Arial,sans-serif !important;
+  font: 600 9px/1 'Space Grotesk', 'Noto Sans Thai', sans-serif !important;
   letter-spacing: 1px;
   transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
 }
@@ -545,7 +541,6 @@
   .customer-schedule-table .schedule-slot { transition: none !important; }
 }
 
-
 /* Unified schedule layout: Owner is the reference for Barber and Customer. */
 .staff-schedule-section,
 .customer-schedule-card.unified-booking-card {
@@ -585,11 +580,6 @@
   display: grid;
   gap: 7px;
   margin: 0;
-}
-.staff-schedule-heading input[type="date"] {
-  width: 100%;
-  min-height: 44px;
-  box-sizing: border-box;
 }
 .staff-schedule-section .customer-schedule-scroll,
 .customer-schedule-card .customer-schedule-scroll {
@@ -700,7 +690,6 @@
   }
 }
 
-
 /* Schedule date control: place the date selector in its own top row on Owner and Barber pages. */
 .staff-schedule-section .staff-schedule-heading {
   display: flex !important;
@@ -724,12 +713,6 @@
   font-size: 13px !important;
   font-weight: 650 !important;
 }
-.staff-schedule-section .staff-schedule-heading > label input[type="date"] {
-  width: 100% !important;
-  min-width: 0 !important;
-  min-height: 44px !important;
-  margin: 0 !important;
-}
 .staff-schedule-section .staff-schedule-heading > div {
   width: 100% !important;
   min-width: 0 !important;
@@ -739,9 +722,6 @@
     grid-template-columns: 1fr !important;
     width: 100% !important;
     gap: 7px !important;
-  }
-  .staff-schedule-section .staff-schedule-heading > label input[type="date"] {
-    width: 100% !important;
   }
 }
 

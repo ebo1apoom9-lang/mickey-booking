@@ -444,7 +444,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .barber-stock-heading h2 {
   margin:12px 0 8px;
   color:#f1e8d7;
-  font:500 clamp(27px,3vw,36px)/1.15 Georgia,serif;
+  font:500 clamp(27px,3vw,36px)/1.15 'Space Grotesk', 'Noto Sans Thai', sans-serif;
 }
 .barber-stock-heading p { max-width:650px; color:#aaa18f; line-height:1.75; }
 .barber-stock-refresh,.barber-stock-save {
@@ -473,7 +473,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   display:block;
   margin-top:9px;
   color:#EBEBEB;
-  font:500 27px Georgia,serif;
+  font:500 27px 'Space Grotesk', 'Noto Sans Thai', sans-serif;
 }
 .barber-stock-toolbar {
   display:flex;
@@ -665,12 +665,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   }
   .app-shell:has(.staff-sidebar) .staff-schedule-heading label {
     width:100%;
-  }
-  .app-shell:has(.staff-sidebar) .staff-schedule-heading input[type="date"] {
-    width:100%;
-    box-sizing:border-box;
-    min-height:46px;
-    font-size:16px;
   }
   .app-shell:has(.staff-sidebar) .staff-schedule-section .customer-schedule-scroll {
     overflow:visible;

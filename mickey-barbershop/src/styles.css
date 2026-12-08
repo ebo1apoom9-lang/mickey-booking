@@ -232,7 +232,6 @@ footer {
   }
 }
 
-
 .owner-table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -694,7 +693,6 @@ footer {
 .schedule-hint { margin-top:14px; color:#b9ad91; font-size:13px; }
 @media(max-width:600px) { .customer-schedule-card { padding:22px 14px; } .customer-schedule-toolbar { align-items:stretch; flex-direction:column; } .customer-schedule-toolbar input,.schedule-refresh-button { width:100%; } }
 
-
 /* Unified customer booking experience */
 .unified-booking-card { max-width:1200px; }
 .unified-booking-controls {
@@ -777,11 +775,9 @@ footer {
   .unified-booking-footer button { width:100%; min-width:0; }
 }
 
-
 /* Date-first customer booking and modal */
 .customer-date-first { display: grid; gap: 18px; }
 .customer-date-first > label { display: grid; gap: 8px; max-width: 360px; color: var(--gold, #CCFF00); font-weight: 600; }
-.customer-date-first input[type="date"], .staff-schedule-heading input[type="date"] { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid rgba(204,255,0,.45); border-radius: 10px; background: #111; color: #f6f0e4; color-scheme: dark; }
 .legend-closed { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #6b7280; margin-right: 7px; }
 .booking-modal-backdrop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 18px; background: rgba(0,0,0,.78); }
 .booking-modal { position: relative; width: min(100%, 520px); max-height: min(90vh, 760px); overflow: auto; padding: 30px; border: 1px solid rgba(204,255,0,.55); border-radius: 18px; background: #111; color: #f5f0e7; box-shadow: 0 24px 80px rgba(0,0,0,.55); }
@@ -825,7 +821,6 @@ footer {
 
 .owner-reports-section { margin-top: 22px; }
 .owner-reports-section h3 { margin-top: 20px; color: #CCFF00; }
-
 
 /* Staff dashboard: integrated schedule actions + compact sidebar */
 .staff-sidebar {
@@ -919,7 +914,6 @@ footer {
   background: linear-gradient(100deg, rgba(204,255,0,.18), rgba(204,255,0,.06));
   box-shadow: inset 3px 0 0 #CCFF00;
 }
-
 
 /* Dashboard prototype merge: live blocked slots and recurring barber days off */
 .staff-open-slot,
@@ -1148,7 +1142,6 @@ footer {
 .customer-main-nav .customer-sidebar-logout{margin-top:18px;border-color:rgba(204,255,0,.55);color:#CCFF00;background:#17130c;font-weight:600}
 .customer-main-nav .customer-sidebar-logout:hover{background:#CCFF00;color:#111;border-color:#CCFF00}
 
-
 /* Customer booking grid follows the same time-row / barber-column layout as Owner and Barber. */
 .customer-date-first .customer-booking-grid {
   width: 100%;
@@ -1205,7 +1198,6 @@ footer {
   }
   .customer-date-first .customer-booking-grid { min-width: 940px; }
 }
-
 
 /* Responsive booking grid: fit the available viewport without horizontal scrolling. */
 .customer-schedule-scroll {

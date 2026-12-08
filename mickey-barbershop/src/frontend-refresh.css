@@ -291,7 +291,6 @@ footer { border-color: var(--lux-line); }
   background:#17150f; color:var(--lux-gold-light);
 }
 .staff-sidebar-backdrop { display:none; }
-.staff-schedule-heading input[type="date"] { min-height:44px; padding:9px 12px; color:#f5f0e6; background:#0c0c0c; border:1px solid var(--lux-line); border-radius:8px; }
 .booking-history { max-width:none!important; }
 .booking-note { color:#a99f8e; }
 .customer-status { display:inline-flex; padding:5px 9px; border:1px solid var(--lux-line); border-radius:999px; color:var(--lux-gold-light); font-size:11px; white-space:nowrap; }

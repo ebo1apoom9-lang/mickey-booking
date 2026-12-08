@@ -119,7 +119,7 @@ body.shop-overlay-open { overflow:hidden; }
 .shop-drawer-header { display:flex; justify-content:space-between; align-items:center; padding-bottom:17px; border-bottom:1px solid #171717; }
 .shop-drawer-header small { color:#CCFF00; font-size:9px; letter-spacing:2px; }
 .shop-drawer-header h2 { margin:6px 0 0; font-family:'Space Grotesk','Noto Sans Thai',sans-serif; font-size:22px; font-weight:500; }
-.shop-drawer-header h2 span { color:#CCFF00; font:12px Arial,sans-serif; }
+.shop-drawer-header h2 span { color:#CCFF00; font:12px 'Space Grotesk', 'Noto Sans Thai', sans-serif; }
 .shop-drawer-header>button { width:36px; height:36px; border:1px solid #CCFF00; border-radius:50%; background:#1b1914; color:#CCFF00; font-size:24px; cursor:pointer; }
 .shop-drawer-items { flex:1; overflow:auto; padding:6px 2px; }
 .shop-drawer-item { display:flex; align-items:center; gap:11px; padding:14px 0; border-bottom:1px solid #30291e; }
@@ -425,7 +425,7 @@ body.shop-overlay-open { overflow:hidden; }
   display: block;
   padding: 10px 12px 2px;
   color: #CCFF00;
-  font: 600 18px/1.2 Georgia,serif;
+  font: 600 18px/1.2 'Space Grotesk', 'Noto Sans Thai', sans-serif;
   letter-spacing: 4px;
 }
 .customer-shop .shop-customer-nav::after {
@@ -463,10 +463,6 @@ body.shop-overlay-open { overflow:hidden; }
   border: 1px solid rgba(204,255,0,.25);
   background: rgba(204,255,0,.045);
   color: #CCFF00;
-}
-.customer-shop .shop-customer-nav .customer-sidebar-logout:hover {
-  background: #CCFF00;
-  color: #111;
 }
 @media (max-width:760px) {
   .customer-shop .shop-customer-nav::before {
