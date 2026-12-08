@@ -164,21 +164,27 @@
 }
 .app-shell .schedule-action-time {
   display: grid;
-  gap: 4px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
   margin: 0;
-  color: #A3A3A3;
-  font: 400 12.5px/1.5 'JetBrains Mono', monospace;
-  letter-spacing: .035em;
 }
-.app-shell .schedule-action-time span:first-child {
+.app-shell .schedule-action-time-group {
+  display: grid;
+  gap: 5px;
+}
+.app-shell .schedule-action-time-label {
+  color: #A3A3A3;
+  font: 600 9px/1.3 'JetBrains Mono', monospace;
+  letter-spacing: .16em;
+}
+.app-shell .schedule-action-time-value {
   color: #EBEBEB;
-  font-size: 14.5px;
-  font-weight: 500;
+  font: 500 14.5px/1.5 'JetBrains Mono', monospace;
+  letter-spacing: .015em;
 }
-.app-shell .schedule-action-time span:last-child {
-  color: #A3A3A3;
-  font-size: 12.5px;
-  font-weight: 400;
+@media (max-width: 380px) {
+  .app-shell .schedule-action-time { gap: 12px; }
+  .app-shell .schedule-action-time-value { font-size: 13px; }
 }
 .app-shell .schedule-action-status {
   display: flex;
