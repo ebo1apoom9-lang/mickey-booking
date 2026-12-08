@@ -163,6 +163,8 @@
   letter-spacing: -.035em;
 }
 .app-shell .schedule-action-time {
+  display: grid;
+  gap: 4px;
   margin: 0;
   color: rgba(235,235,235,.62);
   font: 500 13px/1.5 'JetBrains Mono', monospace;
@@ -277,7 +279,7 @@
   .app-shell .schedule-action-close { animation: none !important; transition: none !important; }
 }
 
-/* SCHEDULE ACTIONS — primary Add Walk-in Booking action */
+/* SCHEDULE ACTIONS ï¿½ primary Add Walk-in Booking action */
 .app-shell .schedule-action-buttons .schedule-action-add {
   border: 1px solid rgba(204, 255, 0, .95);
   background: #CCFF00;

@@ -2526,7 +2526,7 @@ const renderStaffScheduleCell = (barber, hour) => {
               <button className="staff-modal-close schedule-action-close" type="button" aria-label="Close" onClick={() => setSelectedScheduleAction(null)}>{'\u00D7'}</button>
               <span className="gold-text">SCHEDULE ACTIONS</span>
               <h2>{selectedScheduleAction.barber.full_name}</h2>
-              <p className="schedule-action-time">{scheduleDate}{' ? '}{String(selectedScheduleAction.hour).padStart(2, '0')}:00</p>
+              <p className="schedule-action-time"><span>{scheduleDate}</span><span>{String(selectedScheduleAction.hour).padStart(2, '0')}:00</span></p>
               <div className={`schedule-action-status ${selectedScheduleAction.blocked ? 'is-blocked' : 'is-open'}`}>
                 <span className="schedule-action-status-dot" />
                 {selectedScheduleAction.blocked ? tr('BLOCKED · ไม่เปิดให้จอง', 'BLOCKED · Unavailable') : tr('AVAILABLE · พร้อมให้บริการ', 'AVAILABLE · Open for booking')}
