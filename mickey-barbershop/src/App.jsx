@@ -1,16 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { supabase } from './supabase'
-import './styles.css'
-import './staff-redesign.css'
-import './frontend-refresh.css'
-import './customer-premium.css'
 import ProductsPage from './ProductsPage'
 import StockPage from './StockPage'
 
 import CustomerNavigation from './CustomerNavigation'
 import StaffPageSkeleton from './StaffPageSkeleton'
 import AnimatedNumber from './AnimatedNumber'
-import './motion.css'
 const money = (value) =>
   new Intl.NumberFormat('th-TH').format(Number(value) || 0) + ' บาท'
 

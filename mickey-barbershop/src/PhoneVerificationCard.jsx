@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { supabase } from './supabase';
+import './phone-verification.css';
 
 export default function PhoneVerificationCard({ phone = '', verifiedAt = null, onVerified, tr }) {
   const [phoneValue, setPhoneValue] = useState(phone || '');

@@ -123,7 +123,7 @@
 }
 .app-shell .signin-card .google-auth-icon {
   color: #fff;
-  font-family: Arial, sans-serif !important;
+  font-family: 'Space Grotesk', 'Noto Sans Thai', sans-serif !important;
   font-size: 17px;
   font-weight: 700;
 }

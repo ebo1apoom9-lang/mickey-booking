@@ -1,11 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap');
 
 :root {
-  font-family: Tahoma, 'Leelawadee UI', sans-serif;
+  font-family: 'Space Grotesk', 'Noto Sans Thai', sans-serif;
   color: #f5f0e6;
   background: #0b0b0b;
-  --gold: #d4af37;
-  --gold-light: #f5d779;
+  --gold: #CCFF00;
+  --gold-light: #CCFF00;
   --card: #171717;
 }
 
@@ -40,14 +39,14 @@ button {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  border-bottom: 1px solid rgba(212,175,55,.3);
+  border-bottom: 1px solid rgba(204,255,0,.3);
   background: #080808;
   padding: 18px;
 }
 
 .header h1 {
   color: var(--gold);
-  font-family: 'Playfair Display', serif;
+  font-family: 'Space Grotesk', 'Noto Sans Thai', sans-serif;
   font-size: 30px;
   letter-spacing: 4px;
   text-align: center;
@@ -71,7 +70,7 @@ button {
   margin: 20px auto;
   padding: 38px;
   background: var(--card);
-  border: 1px solid rgba(212,175,55,.35);
+  border: 1px solid rgba(204,255,0,.35);
   border-radius: 12px;
   box-shadow: 0 15px 50px rgba(0,0,0,.5);
 }
@@ -129,7 +128,7 @@ button {
   padding: 14px;
   border: 0;
   border-radius: 6px;
-  background: linear-gradient(135deg, #f5d779, #b68b20);
+  background: linear-gradient(135deg, #CCFF00, #CCFF00);
   color: #111;
   font-size: 17px;
   font-weight: 600;
@@ -170,7 +169,7 @@ button {
 .auth-message {
   margin-top: 20px;
   padding: 12px;
-  border: 1px solid rgba(212,175,55,.3);
+  border: 1px solid rgba(204,255,0,.3);
   border-radius: 6px;
   color: var(--gold-light);
   text-align: center;
@@ -186,7 +185,7 @@ button {
   gap: 18px;
   text-align: center;
   background: var(--card);
-  border: 1px solid rgba(212,175,55,.3);
+  border: 1px solid rgba(204,255,0,.3);
   border-radius: 12px;
   padding: 35px;
 }
@@ -213,7 +212,7 @@ button {
 footer {
   padding: 28px;
   text-align: center;
-  border-top: 1px solid rgba(212,175,55,.2);
+  border-top: 1px solid rgba(204,255,0,.2);
   color: #777;
   font-size: 13px;
 }
@@ -238,7 +237,7 @@ footer {
   width: 100%;
   overflow-x: auto;
   margin-top: 20px;
-  border: 1px solid rgba(212, 175, 55, 0.3);
+  border: 1px solid rgba(204,255,0, 0.3);
   border-radius: 10px;
 }
 
@@ -252,7 +251,7 @@ footer {
 }
 
 .owner-booking-table th {
-  background: #b8943f;
+  background: #CCFF00;
   color: #111;
   padding: 14px 12px;
   text-align: left;
@@ -260,12 +259,12 @@ footer {
 
 .owner-booking-table td {
   padding: 13px 12px;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  border-bottom: 1px solid rgba(204,255,0, 0.2);
   text-align: left;
 }
 
 .owner-booking-table tbody tr:hover {
-  background: rgba(212, 175, 55, 0.08);
+  background: rgba(204,255,0, 0.08);
 }
 
 .owner-booking-table tbody tr:last-child td {
@@ -282,7 +281,7 @@ footer {
   width: 100%;
   overflow-x: auto;
   margin-top: 20px;
-  border: 1px solid rgba(212, 175, 55, 0.25);
+  border: 1px solid rgba(204,255,0, 0.25);
   border-radius: 12px;
 }
 
@@ -296,11 +295,11 @@ footer {
 
 .customer-history-table th {
   padding: 16px 14px;
-  color: #d4af37;
+  color: #CCFF00;
   background: #1b1b1b;
   text-align: left;
   white-space: nowrap;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+  border-bottom: 1px solid rgba(204,255,0, 0.4);
 }
 
 .customer-history-table td {
@@ -310,12 +309,12 @@ footer {
 }
 
 .customer-history-table tbody tr:hover {
-  background: rgba(212, 175, 55, 0.06);
+  background: rgba(204,255,0, 0.06);
 }
 
 .customer-status {
   display: inline-block;
-  color: #d4af37;
+  color: #CCFF00;
   font-weight: 600;
 }
 
@@ -339,7 +338,7 @@ footer {
   max-width: 1200px;
   margin: 30px auto;
   background: linear-gradient(145deg, #191919, #101010);
-  border: 1px solid rgba(212, 175, 55, 0.35);
+  border: 1px solid rgba(204,255,0, 0.35);
 }
 
 .customer-management > p {
@@ -354,7 +353,7 @@ footer {
 
 .customer-management input[type="search"]:focus {
   border-color: var(--gold);
-  box-shadow: 0 0 12px rgba(212, 175, 55, .18);
+  box-shadow: 0 0 12px rgba(204,255,0, .18);
 }
 
 /* Customer details panel */
@@ -364,7 +363,7 @@ footer {
   margin-top: 28px;
   padding: 28px;
   background: linear-gradient(145deg, #202020, #111);
-  border: 1px solid rgba(212, 175, 55, .45);
+  border: 1px solid rgba(204,255,0, .45);
   border-radius: 12px;
   box-shadow: 0 12px 35px rgba(0, 0, 0, .35);
   animation: customerPanelIn .3s ease;
@@ -373,7 +372,7 @@ footer {
 .customer-details-header {
   padding-bottom: 20px;
   margin-bottom: 10px;
-  border-bottom: 1px solid rgba(212, 175, 55, .3);
+  border-bottom: 1px solid rgba(204,255,0, .3);
 }
 
 .customer-details-header h3 {
@@ -395,13 +394,13 @@ footer {
   gap: 8px;
   width: 100%;
   padding: 18px 16px;
-  border-bottom: 1px solid rgba(212, 175, 55, .15);
+  border-bottom: 1px solid rgba(204,255,0, .15);
   border-radius: 6px;
   transition: background .25s, padding-left .25s;
 }
 
 .customer-detail-item:hover {
-  background: rgba(212, 175, 55, .07);
+  background: rgba(204,255,0, .07);
   padding-left: 22px;
 }
 
@@ -424,7 +423,7 @@ footer {
   padding: 11px 24px;
   border: 1px solid var(--gold);
   border-radius: 7px;
-  background: linear-gradient(135deg, #f5d779, #b68b20);
+  background: linear-gradient(135deg, #CCFF00, #CCFF00);
   color: #111;
   font-family: inherit;
   font-size: 14px;
@@ -436,7 +435,7 @@ footer {
 .customer-close-button:hover {
   transform: translateY(-2px);
   filter: brightness(1.12);
-  box-shadow: 0 6px 20px rgba(212, 175, 55, .25);
+  box-shadow: 0 6px 20px rgba(204,255,0, .25);
 }
 
 .customer-management .refresh-button:active,
@@ -498,7 +497,7 @@ footer {
   max-width: 1200px;
   margin: 30px auto;
   background: linear-gradient(145deg, #191919, #101010);
-  border: 1px solid rgba(212, 175, 55, 0.35);
+  border: 1px solid rgba(204,255,0, 0.35);
 }
 
 .booking-summary {
@@ -514,13 +513,13 @@ footer {
   align-items: center;
   gap: 16px;
   padding: 20px 16px;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  border-bottom: 1px solid rgba(204,255,0, 0.2);
   border-radius: 6px;
   transition: background 0.25s ease, padding 0.25s ease;
 }
 
 .summary-row:hover {
-  background: rgba(212, 175, 55, 0.07);
+  background: rgba(204,255,0, 0.07);
   padding-left: 22px;
 }
 
@@ -537,8 +536,8 @@ footer {
 
 .summary-revenue {
   grid-column: 1 / -1;
-  background: rgba(212, 175, 55, 0.06);
-  border: 1px solid rgba(212, 175, 55, 0.25);
+  background: rgba(204,255,0, 0.06);
+  border: 1px solid rgba(204,255,0, 0.25);
   margin-top: 12px;
 }
 
@@ -577,7 +576,7 @@ footer {
   padding: 13px 26px;
   border: 1px solid var(--gold);
   border-radius: 7px;
-  background: linear-gradient(135deg, #f5d779, #b68b20);
+  background: linear-gradient(135deg, #CCFF00, #CCFF00);
   color: #111;
   font-family: inherit;
   font-size: 14px;
@@ -589,7 +588,7 @@ footer {
 .today-overview .refresh-button:hover:not(:disabled) {
   transform: translateY(-2px);
   filter: brightness(1.12);
-  box-shadow: 0 6px 20px rgba(212, 175, 55, .3);
+  box-shadow: 0 6px 20px rgba(204,255,0, .3);
 }
 
 .today-overview .refresh-button:active:not(:disabled) {
@@ -618,7 +617,7 @@ footer {
   gap: 4px;
   padding: 4px;
   margin-left: 16px;
-  border: 1px solid rgba(212, 175, 55, 0.45);
+  border: 1px solid rgba(204,255,0, 0.45);
   border-radius: 8px;
   background: #111;
 }
@@ -637,18 +636,18 @@ footer {
 }
 
 .language-switch button:hover {
-  color: #f5d779;
-  background: rgba(212, 175, 55, 0.1);
+  color: #CCFF00;
+  background: rgba(204,255,0, 0.1);
 }
 
 .language-switch button.active {
-  background: linear-gradient(135deg, #f5d779, #b68b20);
+  background: linear-gradient(135deg, #CCFF00, #CCFF00);
   color: #111;
-  box-shadow: 0 2px 8px rgba(212, 175, 55, 0.2);
+  box-shadow: 0 2px 8px rgba(204,255,0, 0.2);
 }
 
 .language-switch button:focus-visible {
-  outline: 2px solid #f5d779;
+  outline: 2px solid #CCFF00;
   outline-offset: 2px;
 }
 
@@ -670,24 +669,24 @@ footer {
 }
 
 /* Customer availability schedule — Luxury Black & Gold */
-.customer-schedule-card { width:100%; max-width:1200px; margin:28px auto; padding:30px; background:linear-gradient(145deg,#191919,#101010); border:1px solid rgba(212,175,55,.38); }
+.customer-schedule-card { width:100%; max-width:1200px; margin:28px auto; padding:30px; background:linear-gradient(145deg,#191919,#101010); border:1px solid rgba(204,255,0,.38); }
 .customer-schedule-toolbar { display:flex; align-items:end; flex-wrap:wrap; gap:12px; margin:18px 0; }
 .customer-schedule-toolbar label { display:flex; flex-direction:column; gap:7px; color:#ddd; font-size:14px; }
-.customer-schedule-toolbar input,.booking-card input,.booking-card select,.customer-schedule-card input { min-height:44px; padding:10px 12px; color:#f5f0e6 !important; background:#0d0d0d !important; border:1px solid rgba(212,175,55,.45) !important; border-radius:7px; color-scheme:dark; }
-.customer-schedule-toolbar input:focus,.booking-card input:focus,.booking-card select:focus { outline:none; border-color:var(--gold-light) !important; box-shadow:0 0 0 3px rgba(212,175,55,.12); }
-.schedule-refresh-button { min-height:44px; padding:10px 18px; color:#111; font:inherit; font-weight:600; background:linear-gradient(135deg,#f5d779,#b68b20); border:1px solid var(--gold); border-radius:7px; }
+.customer-schedule-toolbar input,.booking-card input,.booking-card select,.customer-schedule-card input { min-height:44px; padding:10px 12px; color:#f5f0e6 !important; background:#0d0d0d !important; border:1px solid rgba(204,255,0,.45) !important; border-radius:7px; color-scheme:dark; }
+.customer-schedule-toolbar input:focus,.booking-card input:focus,.booking-card select:focus { outline:none; border-color:var(--gold-light) !important; box-shadow:0 0 0 3px rgba(204,255,0,.12); }
+.schedule-refresh-button { min-height:44px; padding:10px 18px; color:#111; font:inherit; font-weight:600; background:linear-gradient(135deg,#CCFF00,#CCFF00); border:1px solid var(--gold); border-radius:7px; }
 .schedule-refresh-button:disabled { opacity:.55; cursor:wait; }
 .schedule-legend { display:flex; gap:18px; margin:14px 0; color:#c9c1ae; font-size:13px; }
 .schedule-legend span { display:inline-flex; align-items:center; gap:7px; }
 .schedule-legend i { width:11px; height:11px; border-radius:3px; display:inline-block; }
-.legend-open { background:#b8943f; } .legend-busy { background:#414141; }
-.customer-schedule-scroll { width:100%; overflow-x:auto; border:1px solid rgba(212,175,55,.25); border-radius:9px; }
+.legend-open { background:#CCFF00; } .legend-busy { background:#414141; }
+.customer-schedule-scroll { width:100%; overflow-x:auto; border:1px solid rgba(204,255,0,.25); border-radius:9px; }
 .customer-schedule-table { width:100%; min-width:930px; border-collapse:collapse; text-align:center; }
-.customer-schedule-table th { padding:12px 9px; color:var(--gold-light); background:#202020; border-bottom:1px solid rgba(212,175,55,.25); white-space:nowrap; }
+.customer-schedule-table th { padding:12px 9px; color:var(--gold-light); background:#202020; border-bottom:1px solid rgba(204,255,0,.25); white-space:nowrap; }
 .customer-schedule-table tbody th { text-align:left; padding-left:16px; color:#f5f0e6; }
 .customer-schedule-table td { padding:7px 5px; border-bottom:1px solid rgba(255,255,255,.06); }
 .schedule-slot { width:100%; min-width:54px; min-height:36px; padding:5px 7px; border-radius:6px; font:inherit; font-size:12px; font-weight:600; transition:.2s ease; }
-.schedule-slot.is-open { color:#17130a; background:linear-gradient(135deg,#f5d779,#b68b20); border:1px solid #d4af37; }
+.schedule-slot.is-open { color:#17130a; background:linear-gradient(135deg,#CCFF00,#CCFF00); border:1px solid #CCFF00; }
 .schedule-slot.is-open:hover:not(:disabled),.schedule-slot.is-selected { transform:translateY(-1px); box-shadow:0 0 0 2px rgba(245,215,121,.35); filter:brightness(1.12); }
 .schedule-slot.is-busy { color:#777; background:#292929; border:1px solid #3b3b3b; cursor:not-allowed; }
 .schedule-slot:disabled { opacity:.78; }
@@ -720,7 +719,7 @@ footer {
   padding:10px 12px;
   color:#f5f0e6 !important;
   background:#0d0d0d !important;
-  border:1px solid rgba(212,175,55,.45) !important;
+  border:1px solid rgba(204,255,0,.45) !important;
   border-radius:8px;
   color-scheme:dark;
 }
@@ -728,7 +727,7 @@ footer {
 .unified-booking-controls input:focus {
   outline:none;
   border-color:var(--gold-light) !important;
-  box-shadow:0 0 0 3px rgba(212,175,55,.12);
+  box-shadow:0 0 0 3px rgba(204,255,0,.12);
 }
 .unified-service-summary {
   display:flex;
@@ -738,8 +737,8 @@ footer {
   padding:12px 15px;
   margin:0 0 22px;
   color:#f5e7bd;
-  background:rgba(212,175,55,.08);
-  border:1px solid rgba(212,175,55,.25);
+  background:rgba(204,255,0,.08);
+  border:1px solid rgba(204,255,0,.25);
   border-radius:8px;
 }
 .unified-service-summary span:first-child { flex:1 1 auto; font-weight:700; }
@@ -759,7 +758,7 @@ footer {
   gap:18px;
   margin-top:22px;
   padding-top:18px;
-  border-top:1px solid rgba(212,175,55,.22);
+  border-top:1px solid rgba(204,255,0,.22);
 }
 .unified-selected-time { display:flex; flex-direction:column; gap:3px; }
 .unified-selected-time span { color:#aaa; font-size:12px; }
@@ -781,22 +780,22 @@ footer {
 
 /* Date-first customer booking and modal */
 .customer-date-first { display: grid; gap: 18px; }
-.customer-date-first > label { display: grid; gap: 8px; max-width: 360px; color: var(--gold, #d6b56d); font-weight: 600; }
-.customer-date-first input[type="date"], .staff-schedule-heading input[type="date"] { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid rgba(214,181,109,.45); border-radius: 10px; background: #111; color: #f6f0e4; color-scheme: dark; }
+.customer-date-first > label { display: grid; gap: 8px; max-width: 360px; color: var(--gold, #CCFF00); font-weight: 600; }
+.customer-date-first input[type="date"], .staff-schedule-heading input[type="date"] { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid rgba(204,255,0,.45); border-radius: 10px; background: #111; color: #f6f0e4; color-scheme: dark; }
 .legend-closed { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #6b7280; margin-right: 7px; }
 .booking-modal-backdrop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 18px; background: rgba(0,0,0,.78); }
-.booking-modal { position: relative; width: min(100%, 520px); max-height: min(90vh, 760px); overflow: auto; padding: 30px; border: 1px solid rgba(214,181,109,.55); border-radius: 18px; background: #111; color: #f5f0e7; box-shadow: 0 24px 80px rgba(0,0,0,.55); }
-.booking-modal h3 { margin: 8px 0; color: #f1d18a; font-size: 1.45rem; }
+.booking-modal { position: relative; width: min(100%, 520px); max-height: min(90vh, 760px); overflow: auto; padding: 30px; border: 1px solid rgba(204,255,0,.55); border-radius: 18px; background: #111; color: #f5f0e7; box-shadow: 0 24px 80px rgba(0,0,0,.55); }
+.booking-modal h3 { margin: 8px 0; color: #CCFF00; font-size: 1.45rem; }
 .booking-modal form { display: grid; gap: 16px; margin-top: 20px; }
 .booking-modal label { display: grid; gap: 8px; }
-.booking-modal select { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid rgba(214,181,109,.4); border-radius: 10px; background: #191919; color: #fff; }
-.booking-modal-time { color: #e8c77e; font-weight: 700; }
-.booking-modal-close { position: absolute; top: 10px; right: 14px; width: 38px; height: 38px; border: 1px solid #66532c; border-radius: 50%; background: transparent; color: #f1d18a; font-size: 24px; cursor: pointer; }
+.booking-modal select { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid rgba(204,255,0,.4); border-radius: 10px; background: #191919; color: #fff; }
+.booking-modal-time { color: #CCFF00; font-weight: 700; }
+.booking-modal-close { position: absolute; top: 10px; right: 14px; width: 38px; height: 38px; border: 1px solid #CCFF00; border-radius: 50%; background: transparent; color: #CCFF00; font-size: 24px; cursor: pointer; }
 .booking-modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 8px; }
 .booking-modal-actions button { min-height: 44px; }
 .customer-schedule-table .schedule-slot { min-width: 64px; min-height: 38px; }
-.customer-schedule-table .schedule-slot.is-open { border: 1px solid rgba(218,184,111,.65); background: rgba(218,184,111,.12); color: #f1d18a; font-weight: 800; }
-.customer-schedule-table .schedule-slot.is-open:hover:not(:disabled) { background: #d6b56d; color: #17120a; }
+.customer-schedule-table .schedule-slot.is-open { border: 1px solid rgba(204,255,0,.65); background: rgba(204,255,0,.12); color: #CCFF00; font-weight: 800; }
+.customer-schedule-table .schedule-slot.is-open:hover:not(:disabled) { background: #CCFF00; color: #17120a; }
 .customer-schedule-table .schedule-slot:disabled { opacity: .55; cursor: not-allowed; }
 
 /* Shared owner / barber shop schedule */
@@ -804,17 +803,17 @@ footer {
 .staff-schedule-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 18px; }
 .staff-schedule-heading h2 { margin-bottom: 5px; }
 .staff-schedule-heading p { margin: 0; color: #aaa; }
-.staff-schedule-heading label { display: grid; gap: 6px; min-width: 180px; color: #e4c477; }
+.staff-schedule-heading label { display: grid; gap: 6px; min-width: 180px; color: #CCFF00; }
 .staff-schedule-table { width: 100%; min-width: 900px; border-collapse: separate; border-spacing: 0; }
-.staff-schedule-table th, .staff-schedule-table td { padding: 8px; border-bottom: 1px solid rgba(214,181,109,.15); text-align: center; }
-.staff-schedule-table thead th { position: sticky; top: 0; z-index: 1; background: #171717; color: #e8c77e; }
+.staff-schedule-table th, .staff-schedule-table td { padding: 8px; border-bottom: 1px solid rgba(204,255,0,.15); text-align: center; }
+.staff-schedule-table thead th { position: sticky; top: 0; z-index: 1; background: #171717; color: #CCFF00; }
 .staff-schedule-table tbody th { position: sticky; left: 0; z-index: 1; min-width: 130px; background: #151515; color: #f2e6c8; text-align: left; }
-.staff-booking-cell { display: grid; gap: 4px; width: 100%; min-width: 90px; padding: 8px; border: 1px solid rgba(214,181,109,.4); border-radius: 8px; background: rgba(214,181,109,.1); color: #f6e8c4; cursor: pointer; }
+.staff-booking-cell { display: grid; gap: 4px; width: 100%; min-width: 90px; padding: 8px; border: 1px solid rgba(204,255,0,.4); border-radius: 8px; background: rgba(204,255,0,.1); color: #f6e8c4; cursor: pointer; }
 .staff-booking-cell strong, .staff-booking-cell small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.staff-booking-cell small { color: #c7b68f; font-size: 11px; }
+.staff-booking-cell small { color: #999999; font-size: 11px; }
 .staff-empty-slot { display: inline-block; padding: 8px 10px; color: #8f8f8f; font-size: 11px; }
 .staff-actions { min-width: 180px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.staff-actions button, .staff-actions select { min-height: 36px; padding: 6px 9px; border: 1px solid rgba(214,181,109,.35); border-radius: 7px; background: #171717; color: #e8c77e; }
+.staff-actions button, .staff-actions select { min-height: 36px; padding: 6px 9px; border: 1px solid rgba(204,255,0,.35); border-radius: 7px; background: #171717; color: #CCFF00; }
 .staff-actions select { max-width: 145px; }
 @media (max-width: 640px) {
   .booking-modal { padding: 25px 18px 20px; }
@@ -825,7 +824,7 @@ footer {
 }
 
 .owner-reports-section { margin-top: 22px; }
-.owner-reports-section h3 { margin-top: 20px; color: #e8c77e; }
+.owner-reports-section h3 { margin-top: 20px; color: #CCFF00; }
 
 
 /* Staff dashboard: integrated schedule actions + compact sidebar */
@@ -839,18 +838,18 @@ footer {
   flex-direction: column;
   gap: 8px;
   padding: 18px 12px;
-  border: 1px solid rgba(205, 166, 83, .32);
+  border: 1px solid rgba(204,255,0, .32);
   border-radius: 14px;
   background: rgba(13, 13, 13, .97);
   box-shadow: 0 12px 36px rgba(0,0,0,.28);
 }
 .sidebar-brand {
-  color: #d7b56d;
+  color: #CCFF00;
   font-weight: 800;
   letter-spacing: .12em;
   font-size: 13px;
   padding: 4px 8px 14px;
-  border-bottom: 1px solid rgba(205,166,83,.25);
+  border-bottom: 1px solid rgba(204,255,0,.25);
   margin-bottom: 5px;
 }
 .sidebar-brand span { display:block; color:#f3eee3; font-size:10px; letter-spacing:.2em; margin-top:4px; }
@@ -868,15 +867,15 @@ footer {
   cursor:pointer;
 }
 .staff-sidebar a:hover, .staff-sidebar button:hover {
-  color:#e4c47d;
-  border-color:rgba(205,166,83,.4);
-  background:rgba(205,166,83,.08);
+  color:#CCFF00;
+  border-color:rgba(204,255,0,.4);
+  background:rgba(204,255,0,.08);
 }
-.staff-sidebar button { margin-top:12px; border-color:rgba(205,166,83,.3); }
+.staff-sidebar button { margin-top:12px; border-color:rgba(204,255,0,.3); }
 .app-shell:has(.staff-sidebar) .main { width:min(1120px, calc(100% - 230px)); margin-left:max(215px, calc((100vw - 1440px) / 2 + 215px)); }
 .staff-schedule-section, .owner-reports-section { scroll-margin-top:20px; }
 .staff-booking-cell { min-width:104px; cursor:pointer; transition:transform .16s ease, border-color .16s ease, background .16s ease; }
-.staff-booking-cell:hover { transform:translateY(-2px); border-color:#d8b66d; background:rgba(205,166,83,.14); }
+.staff-booking-cell:hover { transform:translateY(-2px); border-color:#CCFF00; background:rgba(204,255,0,.14); }
 .staff-booking-cell::after { content:' · ' attr(data-action); }
 .staff-booking-overlay {
   position:fixed; inset:0; z-index:100;
@@ -888,8 +887,8 @@ footer {
   padding:28px; border:1px solid rgba(213,177,104,.55); border-radius:16px;
   background:#111; color:#f4efe5; box-shadow:0 24px 80px rgba(0,0,0,.5);
 }
-.staff-booking-modal h2 { margin:8px 0 18px; color:#e4c47d; }
-.staff-modal-close { position:absolute; right:14px; top:10px; border:0; background:none; color:#e4c47d; font-size:28px; cursor:pointer; }
+.staff-booking-modal h2 { margin:8px 0 18px; color:#CCFF00; }
+.staff-modal-close { position:absolute; right:14px; top:10px; border:0; background:none; color:#CCFF00; font-size:28px; cursor:pointer; }
 .staff-booking-details { padding:12px 0; border-top:1px solid rgba(213,177,104,.2); border-bottom:1px solid rgba(213,177,104,.2); margin-bottom:16px; }
 .staff-booking-details p { margin:8px 0; }
 .staff-booking-modal label { display:grid; gap:8px; }
@@ -907,18 +906,18 @@ footer {
   .app-shell:has(.staff-sidebar) .main { width:100%; margin:0 auto; }
 }
 .staff-sidebar a.active {
-  color: #f0d18a;
-  border-color: rgba(205,166,83,.58);
-  background: rgba(205,166,83,.13);
-  box-shadow: inset 3px 0 0 #d7b56d;
+  color: #CCFF00;
+  border-color: rgba(204,255,0,.58);
+  background: rgba(204,255,0,.13);
+  box-shadow: inset 3px 0 0 #CCFF00;
 }
 
 /* Selected staff navigation item */
 .staff-sidebar a.active {
-  color: #f1d28a;
-  border-color: rgba(205, 166, 83, .62);
-  background: linear-gradient(100deg, rgba(205,166,83,.18), rgba(205,166,83,.06));
-  box-shadow: inset 3px 0 0 #d7b56d;
+  color: #CCFF00;
+  border-color: rgba(204,255,0, .62);
+  background: linear-gradient(100deg, rgba(204,255,0,.18), rgba(204,255,0,.06));
+  box-shadow: inset 3px 0 0 #CCFF00;
 }
 
 
@@ -938,16 +937,16 @@ footer {
   font-weight: 700;
 }
 .staff-open-slot {
-  color: #e6c879;
-  background: rgba(214, 181, 109, .06);
-  border: 1px dashed rgba(214, 181, 109, .45);
+  color: #CCFF00;
+  background: rgba(204,255,0, .06);
+  border: 1px dashed rgba(204,255,0, .45);
 }
 .staff-open-slot:hover:not(:disabled) {
   color: #17120a;
-  background: #d6b56d;
+  background: #CCFF00;
 }
 .staff-blocked-slot {
-  color: #ffd39a;
+  color: #CCFF00;
   background: rgba(190, 105, 35, .2);
   border: 1px solid rgba(220, 137, 66, .7);
 }
@@ -965,7 +964,7 @@ footer {
 .staff-dayoff-manager {
   margin-top: 18px;
   padding: 18px;
-  border: 1px solid rgba(214,181,109,.22);
+  border: 1px solid rgba(204,255,0,.22);
   border-radius: 12px;
   background: rgba(255,255,255,.025);
 }
@@ -978,7 +977,7 @@ footer {
 }
 .staff-dayoff-heading h3 {
   margin: 0 0 5px;
-  color: #e8c77e;
+  color: #CCFF00;
   font-size: 16px;
 }
 .staff-dayoff-heading p {
@@ -1001,14 +1000,14 @@ footer {
   align-items: center;
   gap: 7px;
   padding: 8px 11px;
-  border: 1px solid rgba(214,181,109,.25);
+  border: 1px solid rgba(204,255,0,.25);
   border-radius: 8px;
   color: #e8dfcc;
   background: #141414;
 }
 .staff-dayoff-days input {
   width: auto;
-  accent-color: #d6b56d;
+  accent-color: #CCFF00;
 }
 @media (max-width: 600px) {
   .staff-dayoff-manager { padding: 14px; }
@@ -1033,29 +1032,29 @@ footer {
 .staff-logout-dialog {
   width: min(420px, 100%);
   padding: 28px;
-  border: 1px solid rgba(212, 175, 55, .55);
+  border: 1px solid rgba(204,255,0, .55);
   border-radius: 16px;
   background: linear-gradient(145deg, #191919, #0d0d0d);
   color: #f5f0e6;
   box-shadow: 0 24px 80px rgba(0, 0, 0, .6);
 }
-.staff-logout-dialog h2 { margin: 0 0 10px; color: #e8c77e; font-size: 1.25rem; }
+.staff-logout-dialog h2 { margin: 0 0 10px; color: #CCFF00; font-size: 1.25rem; }
 .staff-logout-dialog p { color: #c9c1ae; line-height: 1.6; }
 .staff-logout-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .staff-logout-actions button {
-  min-height: 44px; padding: 10px 16px; border: 1px solid #d4af37;
-  border-radius: 8px; background: linear-gradient(135deg, #f5d779, #b68b20);
+  min-height: 44px; padding: 10px 16px; border: 1px solid #CCFF00;
+  border-radius: 8px; background: linear-gradient(135deg, #CCFF00, #CCFF00);
   color: #17130a; font: inherit; font-weight: 700; cursor: pointer;
 }
-.staff-logout-actions button.secondary { border-color: rgba(212,175,55,.4); background: transparent; color: #eee6d5; }
+.staff-logout-actions button.secondary { border-color: rgba(204,255,0,.4); background: transparent; color: #eee6d5; }
 .staff-logout-actions button:disabled { opacity: .55; cursor: wait; }
 
 @media (max-width: 900px) {
   .mobile-sidebar-toggle {
     position: fixed; top: 14px; left: 14px; z-index: 151;
     display: inline-flex; width: 46px; height: 46px; align-items: center;
-    justify-content: center; border: 1px solid rgba(214,181,109,.55);
-    border-radius: 10px; background: #111; color: #e8c77e;
+    justify-content: center; border: 1px solid rgba(204,255,0,.55);
+    border-radius: 10px; background: #111; color: #CCFF00;
     font-size: 24px; cursor: pointer; box-shadow: 0 8px 28px rgba(0,0,0,.35);
   }
   .staff-sidebar-backdrop {
@@ -1089,48 +1088,48 @@ footer {
 /* MICKEY BARBERSHOP product inventory */
 .mickey-products-page { width: min(1180px, 100%); margin: 0 auto 28px; }
 .mickey-products-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; margin-bottom:24px; }
-.mickey-products-heading h2 { margin:8px 0; color:#f2dfb0; }
+.mickey-products-heading h2 { margin:8px 0; color:#EBEBEB; }
 .mickey-products-heading p { margin:0; color:#b8ad98; }
-.mickey-product-primary { border:1px solid #d7b65d; border-radius:9px; padding:11px 17px; background:linear-gradient(135deg,#e8cc7b,#a77b25); color:#17130a; font-weight:800; cursor:pointer; }
+.mickey-product-primary { border:1px solid #CCFF00; border-radius:9px; padding:11px 17px; background:linear-gradient(135deg,#CCFF00,#CCFF00); color:#17130a; font-weight:800; cursor:pointer; }
 .mickey-product-primary:hover { filter:brightness(1.08); }
 .mickey-product-toolbar { display:flex; align-items:center; gap:12px; margin:20px 0; flex-wrap:wrap; }
-.mickey-product-toolbar input,.mickey-product-toolbar select,.mickey-product-modal input,.mickey-product-modal textarea { min-height:44px; padding:10px 12px; border:1px solid rgba(210,177,105,.35); border-radius:8px; background:#111; color:#f5eedf; outline:none; }
+.mickey-product-toolbar input,.mickey-product-toolbar select,.mickey-product-modal input,.mickey-product-modal textarea { min-height:44px; padding:10px 12px; border:1px solid rgba(204,255,0,.35); border-radius:8px; background:#111; color:#f5eedf; outline:none; }
 .mickey-product-toolbar input { flex:1 1 260px; }
 .mickey-product-toolbar select { min-width:180px; }
-.mickey-product-toolbar span { color:#c5b58f; font-size:13px; }
-.mickey-product-notice { padding:10px 13px; border:1px solid rgba(212,175,55,.35); border-radius:8px; color:#e7ce91; background:rgba(212,175,55,.07); }
+.mickey-product-toolbar span { color:#999999; font-size:13px; }
+.mickey-product-notice { padding:10px 13px; border:1px solid rgba(204,255,0,.35); border-radius:8px; color:#CCFF00; background:rgba(204,255,0,.07); }
 .mickey-product-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; }
-.mickey-product-card { min-width:0; padding:12px; border:1px solid rgba(212,175,55,.22); border-radius:13px; background:linear-gradient(155deg,#191919,#0d0d0d); }
-.mickey-product-image { position:relative; display:grid; place-items:center; width:100%; aspect-ratio:4/3; overflow:hidden; border:0; border-radius:9px; background:radial-gradient(circle at 30% 25%,#554321,#17130b 70%); color:#d8b85e; font-size:52px; cursor:pointer; }
+.mickey-product-card { min-width:0; padding:12px; border:1px solid rgba(204,255,0,.22); border-radius:13px; background:linear-gradient(155deg,#191919,#0d0d0d); }
+.mickey-product-image { position:relative; display:grid; place-items:center; width:100%; aspect-ratio:4/3; overflow:hidden; border:0; border-radius:9px; background:radial-gradient(circle at 30% 25%,#CCFF00,#17130b 70%); color:#CCFF00; font-size:52px; cursor:pointer; }
 .mickey-product-image img { width:100%; height:100%; object-fit:cover; }
-.mickey-stock-badge { position:absolute; top:9px; left:9px; padding:4px 8px; border-radius:5px; background:#261b0c; color:#f0cf79; font-size:11px; }
-.mickey-product-meta { margin:12px 2px 4px; color:#b39a60; font-size:12px; }
+.mickey-stock-badge { position:absolute; top:9px; left:9px; padding:4px 8px; border-radius:5px; background:#261b0c; color:#CCFF00; font-size:11px; }
+.mickey-product-meta { margin:12px 2px 4px; color:#CCFF00; font-size:12px; }
 .mickey-product-card h3 { min-height:44px; margin:0 2px 10px; color:#f4ead2; font-size:16px; }
 .mickey-product-card-bottom { display:flex; justify-content:space-between; gap:8px; align-items:center; margin:10px 2px; }
-.mickey-product-card-bottom strong { color:#e6c875; font-size:18px; }
+.mickey-product-card-bottom strong { color:#CCFF00; font-size:18px; }
 .mickey-product-card-bottom span { color:#aaa08e; font-size:12px; }
 .mickey-product-actions { display:flex; gap:8px; }
-.mickey-product-actions button { flex:1; min-height:36px; border:1px solid rgba(212,175,55,.4); border-radius:7px; background:transparent; color:#e9d49b; cursor:pointer; }
+.mickey-product-actions button { flex:1; min-height:36px; border:1px solid rgba(204,255,0,.4); border-radius:7px; background:transparent; color:#CCFF00; cursor:pointer; }
 .mickey-product-actions button.danger { border-color:rgba(220,90,75,.45); color:#ed9b8e; }
-.mickey-products-empty { grid-column:1/-1; padding:48px 20px; text-align:center; border:1px dashed rgba(212,175,55,.28); border-radius:12px; color:#b9ad98; }
-.mickey-products-empty>span { color:#d7b65d; font-size:36px; }
+.mickey-products-empty { grid-column:1/-1; padding:48px 20px; text-align:center; border:1px dashed rgba(204,255,0,.28); border-radius:12px; color:#b9ad98; }
+.mickey-products-empty>span { color:#CCFF00; font-size:36px; }
 .mickey-products-empty h3 { margin:8px 0; color:#f0dfb7; }
 .mickey-products-empty p { margin:0 auto 18px; max-width:520px; line-height:1.6; }
 .mickey-products-storage-note { margin:22px 0 0; color:#9e927d; font-size:12px; line-height:1.6; }
 .mickey-product-overlay { position:fixed; inset:0; z-index:300; display:grid; place-items:center; overflow:auto; padding:18px; background:rgba(0,0,0,.78); backdrop-filter:blur(4px); }
-.mickey-product-modal { position:relative; width:min(620px,100%); max-height:92dvh; overflow:auto; padding:26px; border:1px solid rgba(212,175,55,.45); border-radius:16px; background:linear-gradient(145deg,#1b1b1b,#0b0b0b); color:#f3ead6; box-shadow:0 24px 80px rgba(0,0,0,.65); }
-.mickey-product-modal h3 { margin:8px 0 20px; color:#f1d78f; font-size:22px; }
-.mickey-product-close { position:absolute; top:12px; right:15px; border:0; background:transparent; color:#c6b994; font-size:28px; cursor:pointer; }
-.mickey-product-modal label { display:flex; flex-direction:column; gap:7px; margin:13px 0; color:#c8b995; font-size:13px; }
+.mickey-product-modal { position:relative; width:min(620px,100%); max-height:92dvh; overflow:auto; padding:26px; border:1px solid rgba(204,255,0,.45); border-radius:16px; background:linear-gradient(145deg,#1b1b1b,#0b0b0b); color:#f3ead6; box-shadow:0 24px 80px rgba(0,0,0,.65); }
+.mickey-product-modal h3 { margin:8px 0 20px; color:#CCFF00; font-size:22px; }
+.mickey-product-close { position:absolute; top:12px; right:15px; border:0; background:transparent; color:#999999; font-size:28px; cursor:pointer; }
+.mickey-product-modal label { display:flex; flex-direction:column; gap:7px; margin:13px 0; color:#999999; font-size:13px; }
 .mickey-product-modal input,.mickey-product-modal textarea { width:100%; }
 .mickey-product-modal input[type=file] { padding:8px; }
 .mickey-product-modal textarea { resize:vertical; }
 .mickey-product-form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-.mickey-product-preview { display:block; max-width:160px; max-height:120px; object-fit:cover; border-radius:8px; border:1px solid rgba(212,175,55,.3); }
+.mickey-product-preview { display:block; max-width:160px; max-height:120px; object-fit:cover; border-radius:8px; border:1px solid rgba(204,255,0,.3); }
 .mickey-product-modal-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:20px; }
-.mickey-product-modal-actions button.secondary { padding:10px 16px; border:1px solid rgba(212,175,55,.4); border-radius:8px; background:transparent; color:#e7d8b8; cursor:pointer; }
-.mickey-product-detail-image,.mickey-product-detail-placeholder { display:grid; place-items:center; width:100%; max-height:280px; aspect-ratio:16/9; object-fit:contain; margin-bottom:18px; border-radius:10px; background:#17130b; color:#d7b65d; font-size:60px; }
-.mickey-product-detail-price { display:block; margin:10px 0; color:#e6c875; font-size:25px; }
+.mickey-product-modal-actions button.secondary { padding:10px 16px; border:1px solid rgba(204,255,0,.4); border-radius:8px; background:transparent; color:#e7d8b8; cursor:pointer; }
+.mickey-product-detail-image,.mickey-product-detail-placeholder { display:grid; place-items:center; width:100%; max-height:280px; aspect-ratio:16/9; object-fit:contain; margin-bottom:18px; border-radius:10px; background:#17130b; color:#CCFF00; font-size:60px; }
+.mickey-product-detail-price { display:block; margin:10px 0; color:#CCFF00; font-size:25px; }
 .mickey-product-detail p { color:#c2b69f; line-height:1.7; white-space:pre-wrap; }
 @media(max-width:640px) {
   .mickey-products-heading { flex-direction:column; }
@@ -1144,10 +1143,10 @@ footer {
   .mickey-product-modal-actions { flex-direction:column-reverse; }
   .mickey-product-modal-actions button { width:100%; min-height:44px; }
 }
-.customer-main-nav{max-width:1180px;margin:22px auto;display:flex;justify-content:center;gap:10px}.customer-main-nav button{background:#121212;border:1px solid #51432b;color:#d9c9a8;padding:11px 20px;border-radius:5px;cursor:pointer}.customer-main-nav button.active,.customer-main-nav button:hover{background:#c4a15c;color:#111;border-color:#c4a15c}@media(max-width:600px){.customer-main-nav{margin:12px auto;gap:6px}.customer-main-nav button{padding:9px 12px;font-size:12px}}.customer-main-nav{position:fixed;left:18px;top:105px;z-index:30;width:190px;display:flex;flex-direction:column;align-items:stretch;padding:12px;background:#101010;border:1px solid #3b3020;border-radius:7px}.customer-main-nav button{text-align:left}.customer-main-nav~section{margin-left:225px;max-width:calc(100% - 225px)}@media(max-width:600px){.customer-main-nav{position:sticky;top:0;left:auto;width:auto;flex-direction:row;justify-content:center;margin:8px auto;padding:7px}.customer-main-nav~section{margin-left:0;max-width:100%}}
+.customer-main-nav{max-width:1180px;margin:22px auto;display:flex;justify-content:center;gap:10px}.customer-main-nav button{background:#121212;border:1px solid #CCFF00;color:#d9c9a8;padding:11px 20px;border-radius:5px;cursor:pointer}.customer-main-nav button.active,.customer-main-nav button:hover{background:#CCFF00;color:#111;border-color:#CCFF00}@media(max-width:600px){.customer-main-nav{margin:12px auto;gap:6px}.customer-main-nav button{padding:9px 12px;font-size:12px}}.customer-main-nav{position:fixed;left:18px;top:105px;z-index:30;width:190px;display:flex;flex-direction:column;align-items:stretch;padding:12px;background:#101010;border:1px solid #3b3020;border-radius:7px}.customer-main-nav button{text-align:left}.customer-main-nav~section{margin-left:225px;max-width:calc(100% - 225px)}@media(max-width:600px){.customer-main-nav{position:sticky;top:0;left:auto;width:auto;flex-direction:row;justify-content:center;margin:8px auto;padding:7px}.customer-main-nav~section{margin-left:0;max-width:100%}}
 /* Customer main-page sidebar sign out */
-.customer-main-nav .customer-sidebar-logout{margin-top:18px;border-color:rgba(212,175,55,.55);color:#d4af37;background:#17130c;font-weight:600}
-.customer-main-nav .customer-sidebar-logout:hover{background:#c4a15c;color:#111;border-color:#c4a15c}
+.customer-main-nav .customer-sidebar-logout{margin-top:18px;border-color:rgba(204,255,0,.55);color:#CCFF00;background:#17130c;font-weight:600}
+.customer-main-nav .customer-sidebar-logout:hover{background:#CCFF00;color:#111;border-color:#CCFF00}
 
 
 /* Customer booking grid follows the same time-row / barber-column layout as Owner and Barber. */
@@ -1164,9 +1163,9 @@ footer {
   z-index: 3;
   min-width: 112px;
   padding: 12px 9px;
-  color: var(--gold-light, #e8c77e);
+  color: var(--gold-light, #CCFF00);
   background: #171717;
-  border-bottom: 1px solid rgba(214,181,109,.2);
+  border-bottom: 1px solid rgba(204,255,0,.2);
   white-space: nowrap;
 }
 .customer-date-first .customer-booking-grid thead th:first-child,
@@ -1183,7 +1182,7 @@ footer {
 .customer-date-first .customer-booking-grid tbody td {
   min-width: 112px;
   padding: 7px;
-  border-bottom: 1px solid rgba(214,181,109,.15);
+  border-bottom: 1px solid rgba(204,255,0,.15);
   background: #111;
 }
 .customer-date-first .customer-booking-grid .customer-barber-heading {

@@ -1,0 +1,22 @@
+/*
+ * FADE — centralized stylesheet entry point.
+ * Keep global CSS imports here so cascade order is explicit and auditable.
+ * Order: legacy foundations -> shared motion -> master system -> page refinements -> compatibility layer.
+ */
+
+// Existing foundation and role-specific styles; retained to protect existing workflows.
+import './styles.css'
+import './staff-redesign.css'
+import './frontend-refresh.css'
+import './customer-premium.css'
+
+// Shared interaction and master design system.
+import './motion.css'
+import './obsidian-lime-master.css'
+
+// Targeted page refinements.
+import './login-design.css'
+import './owner-design.css'
+
+// Last-resort compatibility overrides for legacy selectors only.
+import './legacy-compat.css'

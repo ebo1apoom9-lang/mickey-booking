@@ -1,0 +1,99 @@
+/*
+ * FADE — typography and legacy token compatibility.
+ * All active role screens inherit the Obsidian & Lime system without changing behavior.
+ */
+
+:root {
+  --gold: var(--ol-lime);
+  --gold-light: var(--ol-lime);
+  --lux-bg: var(--ol-black);
+  --lux-panel: var(--ol-obsidian);
+  --lux-panel-soft: #171717;
+  --lux-line: var(--ol-border);
+  --lux-gold: var(--ol-lime);
+  --lux-gold-light: var(--ol-lime);
+  --lux-muted: var(--ol-secondary);
+  --lux-text: var(--ol-text);
+  --cx-gold: var(--ol-lime);
+  --cx-gold-soft: var(--ol-lime);
+  --shop-gold: var(--ol-lime);
+  --shop-gold-bright: var(--ol-lime);
+  --poom-gold: var(--ol-lime);
+  --motion-gold: var(--ol-lime);
+}
+
+/* Space Grotesk is the shared interface font; Noto Sans Thai covers Thai glyphs. */
+.app-shell :where(*) {
+  font-family: 'Space Grotesk', 'Noto Sans Thai', sans-serif !important;
+}
+
+/* Technical metadata uses the mono face consistently. */
+.app-shell :is(.workspace-meta, .workspace-live, .system-status, .technical-label, .eyebrow, .schedule-time, .status-code, time, code, .mono) {
+  font-family: 'JetBrains Mono', 'Noto Sans Thai', monospace !important;
+  letter-spacing: .04em;
+}
+
+.app-shell :is(button, a, input, select, textarea):focus-visible {
+  outline-color: var(--ol-lime) !important;
+}
+
+/* Responsive hardening: keep viewport-level drawers and dialogs outside the shell clip. */
+@media (max-width: 900px) {
+  .app-shell:has(.staff-sidebar),
+  .app-shell:has(.customer-owner-sidebar) {
+    overflow: visible !important;
+  }
+}
+
+/* Scroll wide data tables inside their own region instead of expanding the page. */
+.app-shell :is(.owner-table-wrap, .customer-history-wrap, .customer-schedule-scroll, .staff-schedule-table-wrap, .staff-table-wrap, .staff-schedule-scroll) {
+  max-width: 100%;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+@media (max-width: 700px) {
+  .app-shell:has(.staff-sidebar) .mobile-sidebar-toggle {
+    position: fixed;
+    top: max(14px, env(safe-area-inset-top));
+    left: 14px;
+    z-index: 1400;
+    width: 46px;
+    min-width: 46px;
+    height: 46px;
+    min-height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid rgba(204,255,0,.42);
+    border-radius: 14px;
+    background: rgba(12,12,12,.9);
+    color: var(--ol-lime);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+
+  .app-shell:has(.staff-sidebar) .staff-sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1290;
+    width: 100%;
+    height: 100%;
+  }
+
+  .app-shell:has(.staff-sidebar) .staff-sidebar.is-open {
+    z-index: 1300;
+    max-height: calc(100dvh - 24px);
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+  }
+
+  .app-shell:has(.customer-owner-sidebar) .customer-owner-sidebar {
+    padding-bottom: max(24px, env(safe-area-inset-bottom)) !important;
+  }
+
+  .app-shell :is(.owner-table-wrap, .customer-history-wrap, .customer-schedule-scroll, .staff-schedule-table-wrap, .staff-table-wrap, .staff-schedule-scroll) {
+    scroll-padding-inline: 12px;
+  }
+}
