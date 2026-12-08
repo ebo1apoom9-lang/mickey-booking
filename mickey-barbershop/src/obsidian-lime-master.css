@@ -3,6 +3,7 @@
 :root {
   color-scheme: dark;
   --ol-black: #000000;
+  --ol-canvas: #11130F;
   --ol-obsidian: #0C0C0C;
   --ol-lime: #CCFF00;
   --ol-emerald: #10B981;
@@ -32,24 +33,26 @@
   --fade-shadow: 0 24px 80px rgba(0,0,0,.48);
   font-family: 'Space Grotesk', 'Noto Sans Thai', sans-serif;
   color: var(--ol-text);
-  background: var(--ol-black);
+  background: var(--ol-canvas);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { min-width: 320px; background: var(--ol-black); }
+html { min-width: 320px; background: var(--ol-canvas); }
 body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
   color: var(--ol-text);
   font-family: 'Space Grotesk', 'Noto Sans Thai', sans-serif;
-  background-color: var(--ol-black);
+  background-color: var(--ol-canvas);
   background-image:
-    radial-gradient(ellipse at 15% 0%, rgba(204,255,0,.075), transparent 34%),
-    radial-gradient(ellipse at 92% 35%, rgba(16,185,129,.055), transparent 32%),
-    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-  background-size: auto, auto, 60px 60px, 60px 60px;
+    radial-gradient(ellipse at 13% 4%, rgba(204,255,0,.19), transparent 31%),
+    radial-gradient(ellipse at 92% 88%, rgba(204,255,0,.13), transparent 28%),
+    radial-gradient(ellipse at 78% 30%, rgba(16,185,129,.09), transparent 34%),
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(135deg, #151811 0%, #10120F 48%, #171A12 100%);
+  background-size: auto, auto, auto, 60px 60px, 60px 60px, auto;
   background-attachment: fixed;
 }
 body::before {
