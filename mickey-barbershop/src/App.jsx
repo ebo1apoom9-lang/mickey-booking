@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { supabase } from './supabase'
-import ProductsPage from './ProductsPage'
-import StockPage from './StockPage'
+const ProductsPage = lazy(() => import('./ProductsPage'))
+const StockPage = lazy(() => import('./StockPage'))
 
 import CustomerNavigation from './CustomerNavigation'
 import StaffPageSkeleton from './StaffPageSkeleton'
@@ -1919,7 +1919,11 @@ const renderStaffScheduleCell = (barber, hour) => {
               </>
             )}
 
-            {activeStaffPage === 'products' && <ProductsPage tr={tr} />}
+            {activeStaffPage === 'products' && (
+              <Suspense fallback={<div className="auth-card" role="status" aria-live="polite">{tr('กำลังโหลดหน้าสินค้า...', 'Loading products...')}</div>}>
+                <ProductsPage tr={tr} />
+              </Suspense>
+            )}
 
             {activeStaffPage === 'reports' && (
               <>
@@ -2378,7 +2382,11 @@ const renderStaffScheduleCell = (barber, hour) => {
   </section>
 )}
 
-            {activeStaffPage === 'stock' && <StockPage tr={tr} />}
+            {activeStaffPage === 'stock' && (
+              <Suspense fallback={<div className="auth-card" role="status" aria-live="polite">{tr('กำลังโหลดคลังสินค้า...', 'Loading inventory...')}</div>}>
+                <StockPage tr={tr} />
+              </Suspense>
+            )}
             {activeStaffPage === 'account' && (
               <section id="barber-account" className="auth-card staff-account-section">
                 <span className="gold-text">FADE BARBER STUDIO · ACCOUNT</span>
