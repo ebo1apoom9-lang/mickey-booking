@@ -166,9 +166,19 @@
   display: grid;
   gap: 4px;
   margin: 0;
-  color: rgba(235,235,235,.62);
-  font: 500 13px/1.5 'JetBrains Mono', monospace;
+  color: #A3A3A3;
+  font: 400 12.5px/1.5 'JetBrains Mono', monospace;
   letter-spacing: .035em;
+}
+.app-shell .schedule-action-time span:first-child {
+  color: #EBEBEB;
+  font-size: 14.5px;
+  font-weight: 500;
+}
+.app-shell .schedule-action-time span:last-child {
+  color: #A3A3A3;
+  font-size: 12.5px;
+  font-weight: 400;
 }
 .app-shell .schedule-action-status {
   display: flex;
