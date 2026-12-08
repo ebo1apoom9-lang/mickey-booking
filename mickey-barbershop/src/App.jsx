@@ -2346,7 +2346,10 @@ const renderStaffScheduleCell = (barber, hour) => {
                     <button type="button" className="booking-modal-close" onClick={() => setShowBookingModal(false)} aria-label={tr('ปิด', 'Close')}>×</button>
                     <span className="gold-text">BOOK YOUR APPOINTMENT</span>
                     <h3 id="booking-modal-title">{tr('รายละเอียดการจอง', 'Booking Details')}</h3>
-                    <p className="booking-modal-time">{selectedDate} · {selectedTime}</p>
+                    <div className="booking-modal-datetime">
+                      <div className="booking-modal-date"><span>{tr('วันที่', 'Date')}</span><strong>{selectedDate}</strong></div>
+                      <div className="booking-modal-time"><span>{tr('เวลา', 'Time')}</span><strong>{selectedTime}</strong></div>
+                    </div>
                     <form onSubmit={handleBooking}>
                       <label>
                         {tr('เลือกบริการ', 'Choose Service')}
