@@ -1833,7 +1833,7 @@ const renderStaffScheduleCell = (barber, hour) => {
                           <td>
                             <button
                               type="button"
-                              className="refresh-button"
+                              className="refresh-button user-management-view-button"
                               onClick={() => setSelectedCustomer(item)}
                             >
                               {tr('ดูข้อมูล', 'View Details')}
@@ -1873,7 +1873,7 @@ const renderStaffScheduleCell = (barber, hour) => {
                         <td>{item.full_name || '-'}</td>
                         <td>{item.phone || '-'}</td>
                         <td>{item.email || '-'}</td>
-                        <td><button type="button" className="refresh-button" onClick={() => setSelectedCustomer(item)}>{tr('ดูข้อมูล', 'View Details')}</button></td>
+                        <td><button type="button" className="refresh-button user-management-view-button" onClick={() => setSelectedCustomer(item)}>{tr('ดูข้อมูล', 'View Details')}</button></td>
                       </tr>)}
                       {!ownerCustomers.some(item => item.role === 'barber') && <tr><td colSpan={4}>{tr('ยังไม่มีบัญชีที่กำหนด Role เป็น Barber', 'No accounts have the Barber role yet.')}</td></tr>}
                     </tbody>

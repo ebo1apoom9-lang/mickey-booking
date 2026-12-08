@@ -874,3 +874,47 @@
     animation: none !important;
   }
 }
+
+
+/* USER MANAGEMENT — LIME FIRST-CHOICE ACTIONS */
+.customer-management .user-management-view-button {
+  min-height: 40px;
+  padding: 9px 18px;
+  border: 1px solid #CCFF00 !important;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #CCFF00 0%, #B8E600 100%) !important;
+  color: #10120B !important;
+  font-weight: 750;
+  letter-spacing: .01em;
+  box-shadow: 0 4px 16px rgba(204, 255, 0, .14);
+  transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+}
+.customer-management .user-management-view-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 8px 24px rgba(204, 255, 0, .26);
+}
+.customer-management .user-management-view-button:active {
+  transform: translateY(0) scale(.97);
+}
+.customer-management .user-management-view-button:focus-visible {
+  outline: 2px solid #CCFF00;
+  outline-offset: 3px;
+}
+
+/* Reusable selected / first-choice treatment inside User Management. */
+.customer-management :is(.first-choice, [data-choice="first"], [aria-pressed="true"], [aria-selected="true"]) {
+  border-color: #CCFF00 !important;
+  background: linear-gradient(135deg, #CCFF00 0%, #B8E600 100%) !important;
+  color: #10120B !important;
+  box-shadow: 0 4px 18px rgba(204, 255, 0, .18);
+}
+.customer-management input[type="radio"]:checked + label,
+.customer-management input[type="checkbox"]:checked + label {
+  border-color: #CCFF00 !important;
+  background: rgba(204, 255, 0, .14) !important;
+  color: #CCFF00 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .customer-management .user-management-view-button { transition: none; }
+}
