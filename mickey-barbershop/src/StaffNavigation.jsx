@@ -3,15 +3,15 @@ function StaffNavigation({ isBarber, isOwner, mobileSidebarOpen, setMobileSideba
     <>
       <button
     type="button"
-    className="mobile-sidebar-toggle"
-    aria-label="Open navigation menu"
+    className="mobile-sidebar-toggle customer-mobile-sidebar-toggle"
+    aria-label={tr('เปิดเมนูนำทาง', 'Open navigation menu')}
     aria-controls="staff-navigation"
     aria-expanded={mobileSidebarOpen}
     onClick={() => setMobileSidebarOpen((open) => !open)}
   >
     <span className="hamburger-lines" aria-hidden="true"><i /><i /><i /></span>
   </button>
-  {mobileSidebarOpen && <button type="button" className="staff-sidebar-backdrop" aria-label="Close navigation menu" onClick={() => setMobileSidebarOpen(false)} />}
+  {mobileSidebarOpen && <button type="button" className="staff-sidebar-backdrop customer-sidebar-backdrop" aria-label={tr('ปิดเมนูนำทาง', 'Close navigation menu')} onClick={() => setMobileSidebarOpen(false)} />}
   <aside id="staff-navigation" className={"staff-sidebar " + (mobileSidebarOpen ? "is-open" : "")} onClick={(event) => {
     if (event.target.closest('a')) setMobileSidebarOpen(false)
   }}>
@@ -118,6 +118,7 @@ function StaffNavigation({ isBarber, isOwner, mobileSidebarOpen, setMobileSideba
 
   <button
     type="button"
+    className="customer-sidebar-logout"
     onClick={() => setShowLogoutConfirm(true)}
     disabled={loading}
   >

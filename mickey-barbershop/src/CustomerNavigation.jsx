@@ -27,16 +27,16 @@ export default function CustomerNavigation({ tr, route, navigate, onLogout, mobi
     />}
     <aside
       id={id}
-      className={'customer-owner-sidebar ' + variantClassName + (mobileOpen ? ' is-open' : '')}
+      className={'staff-sidebar ' + variantClassName + (mobileOpen ? ' is-open' : '')}
       aria-label={label('เมนูหลัก', 'Main navigation')}
     >
       <div className="sidebar-brand">FADE<span>BARBER STUDIO</span></div>
-      <button type="button" className={route === '/booking' ? 'active' : ''} aria-current={route === '/booking' ? 'page' : undefined} onClick={() => closeAfterNavigate('/booking')}>
+      <a href="/booking" className={route === '/booking' ? 'active' : ''} aria-current={route === '/booking' ? 'page' : undefined} onClick={(event) => { event.preventDefault(); closeAfterNavigate('/booking') }}>
         {label('จองคิว', 'Book Appointment')}
-      </button>
-      <button type="button" className={route === '/account' ? 'active' : ''} aria-current={route === '/account' ? 'page' : undefined} onClick={() => closeAfterNavigate('/account')}>
+      </a>
+      <a href="/account" className={route === '/account' ? 'active' : ''} aria-current={route === '/account' ? 'page' : undefined} onClick={(event) => { event.preventDefault(); closeAfterNavigate('/account') }}>
         {label('จัดการบัญชี', 'Account Management')}
-      </button>
+      </a>
       {onLogout && <button type="button" className="customer-sidebar-logout" onClick={onLogout}>{label('ออกจากระบบ', 'Sign Out')}</button>}
     </aside>
   </>
