@@ -365,3 +365,69 @@
     z-index: 1 !important;
   }
 }
+
+/* Barber portraits in the schedule table: clear, consistent circular avatars. */
+.staff-schedule-section .customer-barber-heading img,
+.staff-schedule-section .customer-barber-avatar-fallback,
+.customer-schedule-card .customer-barber-heading img,
+.customer-schedule-card .customer-barber-avatar-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  flex: 0 0 44px;
+  border-radius: 50% !important;
+  object-fit: cover;
+  overflow: hidden;
+}
+
+.staff-schedule-section .customer-barber-heading img,
+.customer-schedule-card .customer-barber-heading img {
+  aspect-ratio: 1 / 1;
+}
+
+.staff-schedule-section .customer-barber-avatar-fallback,
+.customer-schedule-card .customer-barber-avatar-fallback {
+  background: rgba(204, 255, 0, 0.12);
+  border: 1px solid rgba(204, 255, 0, 0.45);
+  color: #CCFF00;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.staff-schedule-section .staff-schedule-table thead th,
+.customer-schedule-card .staff-schedule-table thead th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  vertical-align: middle;
+}
+
+@media (max-width: 760px) {
+  .staff-schedule-section .customer-barber-heading img,
+  .staff-schedule-section .customer-barber-avatar-fallback,
+  .customer-schedule-card .customer-barber-heading img,
+  .customer-schedule-card .customer-barber-avatar-fallback {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    flex-basis: 36px;
+  }
+}
+
+@media (max-width: 420px) {
+  .staff-schedule-section .customer-barber-heading,
+  .customer-schedule-card .customer-barber-heading {
+    font-size: 9px;
+  }
+  .staff-schedule-section .customer-barber-heading img,
+  .staff-schedule-section .customer-barber-avatar-fallback,
+  .customer-schedule-card .customer-barber-heading img,
+  .customer-schedule-card .customer-barber-avatar-fallback {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    flex-basis: 32px;
+  }
+}
