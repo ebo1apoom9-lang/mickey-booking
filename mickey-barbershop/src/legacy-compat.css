@@ -377,16 +377,16 @@
 }
 
 
-/* Customer booking modal: Back to Schedule uses the secondary emerald accent. */
+/* Customer booking modal: Back to Schedule uses the secondary charcoal treatment. */
 .booking-modal .booking-modal-actions .text-button {
-  border: 1px solid rgba(16,185,129,.42);
-  background: linear-gradient(135deg, rgba(16,185,129,.16), rgba(16,185,129,.08));
-  color: #6EE7B7;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.035);
+  border: 1px solid #454545;
+  background: #242424;
+  color: #EBEBEB;
+  box-shadow: none;
 }
 .booking-modal .booking-modal-actions .text-button:hover:not(:disabled) {
-  border-color: rgba(16,185,129,.72);
-  background: linear-gradient(135deg, rgba(16,185,129,.24), rgba(16,185,129,.13));
-  color: #A7F3D0;
-  box-shadow: 0 7px 20px rgba(16,185,129,.12);
+  border-color: #666666;
+  background: #353535;
+  color: #FFFFFF;
+  box-shadow: none;
 }
