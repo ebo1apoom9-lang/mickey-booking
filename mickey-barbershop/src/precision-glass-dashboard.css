@@ -431,3 +431,208 @@
     flex-basis: 32px;
   }
 }
+
+/* FADE CRM refresh — customer account management */
+.customer-management {
+  width: min(100% - 32px, 1240px);
+  max-width: 1240px;
+  margin: 24px auto;
+  padding: clamp(22px, 3vw, 36px) !important;
+  border: 1px solid rgba(204,255,0,.16) !important;
+  border-radius: 22px !important;
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(204,255,0,.085), transparent 34%),
+    linear-gradient(145deg, rgba(22,24,22,.97), rgba(9,10,10,.98)) !important;
+  box-shadow: 0 24px 70px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.035) !important;
+}
+.customer-management > .gold-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #CCFF00 !important;
+  font: 700 10px/1.4 "JetBrains Mono", monospace;
+  letter-spacing: .17em;
+}
+.customer-management > .gold-text::before {
+  content: "";
+  width: 20px;
+  height: 1px;
+  background: #CCFF00;
+  box-shadow: 0 0 10px rgba(204,255,0,.5);
+}
+.customer-management > h2 {
+  margin: 10px 0 7px !important;
+  color: #f1f3ed !important;
+  font-size: clamp(25px, 3vw, 34px) !important;
+  letter-spacing: -.035em;
+}
+.customer-management > p {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 22px !important;
+  padding: 8px 12px;
+  border: 1px solid rgba(204,255,0,.18);
+  border-radius: 999px;
+  color: #c5cbbd !important;
+  background: rgba(204,255,0,.055);
+  font-size: 12px;
+}
+.customer-management > input[type="search"] {
+  display: block;
+  width: min(100%, 440px) !important;
+  min-height: 46px;
+  margin: 0 0 18px;
+  padding: 0 16px !important;
+  border: 1px solid rgba(255,255,255,.12) !important;
+  border-radius: 12px !important;
+  color: #f1f3ed !important;
+  background: rgba(0,0,0,.32) !important;
+  box-shadow: none !important;
+}
+.customer-management > input[type="search"]:focus {
+  border-color: rgba(204,255,0,.55) !important;
+  outline: 3px solid rgba(204,255,0,.08);
+}
+.customer-management .owner-table-wrap {
+  overflow: auto;
+  border: 1px solid rgba(255,255,255,.085);
+  border-radius: 15px;
+  background: rgba(0,0,0,.2);
+}
+.customer-management .owner-booking-table {
+  min-width: 680px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.customer-management .owner-booking-table thead th {
+  padding: 15px 17px;
+  color: #CCFF00;
+  background: rgba(204,255,0,.055);
+  border-bottom: 1px solid rgba(204,255,0,.18);
+  font: 600 10px/1.4 "JetBrains Mono", monospace;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.customer-management .owner-booking-table tbody td {
+  padding: 15px 17px;
+  color: #d8ddd3;
+  border-bottom: 1px solid rgba(255,255,255,.055);
+  font-size: 13px;
+}
+.customer-management .owner-booking-table tbody tr:last-child td { border-bottom: 0; }
+.customer-management .owner-booking-table tbody tr:hover td { background: rgba(204,255,0,.035); }
+.customer-management .user-management-view-button {
+  min-height: 34px;
+  padding: 0 13px;
+  border: 1px solid rgba(204,255,0,.34) !important;
+  border-radius: 9px !important;
+  color: #CCFF00 !important;
+  background: rgba(204,255,0,.07) !important;
+  font-size: 11px;
+}
+.customer-management .user-management-view-button:hover {
+  color: #10120a !important;
+  background: #CCFF00 !important;
+}
+.customer-management .owner-barber-accounts {
+  margin-top: 30px;
+  padding: 20px;
+  border: 1px solid rgba(255,255,255,.075);
+  border-radius: 16px;
+  background: rgba(255,255,255,.018);
+}
+.customer-management .owner-barber-accounts > p {
+  color: #aeb5a5;
+  font-size: 12px;
+}
+.customer-management .customer-profile-section-title {
+  border-bottom-color: rgba(204,255,0,.14);
+}
+.customer-management .customer-profile-section-title span { color: #CCFF00; }
+.customer-modal-backdrop {
+  background: rgba(2,4,3,.82);
+  backdrop-filter: blur(14px) saturate(120%);
+}
+.customer-profile-modal {
+  width: min(100%, 900px);
+  max-height: min(90dvh, 900px);
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid rgba(204,255,0,.2);
+  border-radius: 24px;
+  color: #ebeee7;
+  background:
+    radial-gradient(ellipse at 95% 0%, rgba(204,255,0,.09), transparent 34%),
+    linear-gradient(150deg, #171a17, #0b0d0c 70%);
+  box-shadow: 0 35px 110px rgba(0,0,0,.72), inset 0 1px 0 rgba(255,255,255,.045);
+}
+.customer-profile-modal-heading .gold-text { color: #CCFF00 !important; }
+.customer-profile-modal-heading h3 { color: #f1f3ed; letter-spacing: -.025em; }
+.customer-profile-modal-heading p { color: #929b8d; }
+.customer-profile-identity {
+  gap: 17px;
+  padding: 20px;
+  border: 1px solid rgba(204,255,0,.16);
+  border-radius: 17px;
+  background: linear-gradient(110deg, rgba(204,255,0,.075), rgba(255,255,255,.018));
+}
+.customer-profile-avatar {
+  width: 60px; height: 60px; flex-basis: 60px;
+  color: #10130a;
+  background: linear-gradient(145deg, #e5ff83, #CCFF00);
+  box-shadow: 0 0 26px rgba(204,255,0,.12);
+}
+.customer-profile-identity strong { color: #f0f3eb; }
+.customer-profile-identity span { color: #CCFF00; }
+.customer-profile-identity div:last-child small { color: #8f998b; }
+.customer-profile-stats { gap: 13px; }
+.customer-profile-stats > div {
+  padding: 18px;
+  border: 1px solid rgba(255,255,255,.085);
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+}
+.customer-profile-stats span, .customer-profile-field span,
+.customer-profile-section-title span { color: #CCFF00; }
+.customer-profile-stats strong { color: #f0f3eb; }
+.customer-profile-stats small { color: #8f998b; }
+.customer-profile-section { margin-top: 25px; }
+.customer-profile-section-title {
+  padding-bottom: 12px;
+  border-bottom-color: rgba(255,255,255,.09);
+}
+.customer-profile-fields { gap: 12px; }
+.customer-profile-field {
+  padding: 16px;
+  border: 1px solid rgba(255,255,255,.075);
+  border-radius: 13px;
+  background: rgba(255,255,255,.025);
+}
+.customer-profile-field strong { color: #dce2d7; }
+.customer-profile-history { border-color: rgba(255,255,255,.08); border-radius: 14px; }
+.customer-profile-history-row { background: rgba(255,255,255,.018); }
+.customer-profile-history-row > div:first-child strong { color: #e4e9df; }
+.customer-profile-history-meta > strong { color: #CCFF00; }
+.customer-profile-actions button { border-radius: 11px; }
+.customer-profile-edit {
+  border-color: #CCFF00;
+  color: #10130a;
+  background: linear-gradient(135deg, #dfff75, #CCFF00);
+}
+.customer-profile-cancel { color: #c4ccbd; }
+.customer-profile-close { color: #CCFF00; border-color: rgba(255,255,255,.12); }
+.customer-profile-modal .customer-edit-form label { color: #d3e3ad; }
+.customer-profile-modal .customer-edit-form input,
+.customer-profile-modal .customer-edit-form textarea {
+  border-color: rgba(255,255,255,.13);
+  border-radius: 11px;
+  background: rgba(0,0,0,.35);
+}
+@media (max-width: 760px) {
+  .customer-management { width: min(100% - 20px, 1240px); padding: 20px 14px !important; border-radius: 17px !important; }
+  .customer-management .owner-barber-accounts { padding: 15px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .customer-management *, .customer-profile-modal * { scroll-behavior: auto !important; }
+}
