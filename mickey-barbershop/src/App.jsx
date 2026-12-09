@@ -2514,34 +2514,40 @@ const renderStaffScheduleCell = (barber, hour) => {
           <>
             <CustomerNavigation tr={tr} route={route} navigate={navigate} onLogout={() => setShowLogoutConfirm(true)} mobileOpen={mobileCustomerNavOpen} setMobileOpen={setMobileCustomerNavOpen} />
             <section className="hero customer-account-dashboard">
-              <span className="gold-text">POOM MEMBER · ACCOUNT</span>
-              <h2>{tr("จัดการบัญชี", 'Account Management')}</h2>
-              <p>{tr("ยินดีต้อนรับ", 'Welcome')}, {customer.full_name}</p>
+              <div className="member-profile-heading">
+                <div className="member-profile-intro">
+                  <span className="gold-text">MEMBER PROFILE</span>
+                  <h2>{customer.full_name || tr("สมาชิก", 'Member')}</h2>
+                  <p>{tr("จัดการข้อมูลส่วนตัวของคุณ", 'Manage your personal information')}</p>
+                </div>
+                <span className="member-profile-status"><i /> {tr("บัญชีสมาชิก", 'MEMBER')}</span>
+              </div>
+              <div className="member-profile-section-heading">
+                <div><span>01 / PROFILE</span><h3>{tr("ข้อมูลส่วนตัว", 'Personal Information')}</h3></div>
+                {!accountEditing && <button type="button" className="member-profile-edit-button" onClick={startAccountEdit}>{tr("แก้ไขข้อมูล", 'Edit Profile')}</button>}
+              </div>
               {!accountEditing ? (
-                <>
-                  <div className="customer-account-details">
-                    <p><b>{tr("ชื่อ-นามสกุล", 'Full Name')}:</b> {customer.full_name || '-'}</p>
-                    <p><b>{tr("เบอร์โทรศัพท์", 'Phone')}:</b> {customer.phone || '-'}</p>
-                    <p><b>{tr("อีเมล", 'Email')}:</b> {customer.email || user.email}</p>
-                  </div>
-                  <button type="button" onClick={startAccountEdit}>{tr("แก้ไขข้อมูลส่วนตัว", 'Edit Personal Information')}</button>
-                </>
+                <div className="customer-account-details member-profile-fields">
+                  <div className="member-profile-field"><span>{tr("ชื่อ-นามสกุล", 'FULL NAME')}</span><strong>{customer.full_name || '-'}</strong></div>
+                  <div className="member-profile-field"><span>{tr("เบอร์โทรศัพท์", 'PHONE NUMBER')}</span><strong>{customer.phone || '-'}</strong></div>
+                  <div className="member-profile-field"><span>{tr("อีเมล", 'EMAIL ADDRESS')}</span><strong>{customer.email || user.email}</strong></div>
+                </div>
               ) : (
-                <form className="customer-account-details" onSubmit={saveAccountDetails}>
-                  <label>{tr("ชื่อ-นามสกุล", 'Full Name')}
+                <form className="customer-account-details member-profile-fields member-profile-form" onSubmit={saveAccountDetails}>
+                  <label className="member-profile-field"><span>{tr("ชื่อ-นามสกุล", 'FULL NAME')}</span>
                     <input value={accountEditName} onChange={(event) => setAccountEditName(event.target.value)} disabled={accountSaving} required />
                   </label>
-                  <label>{tr("เบอร์โทรศัพท์", 'Phone Number')}
+                  <label className="member-profile-field"><span>{tr("เบอร์โทรศัพท์", 'PHONE NUMBER')}</span>
                     <input type="tel" value={accountEditPhone} onChange={(event) => setAccountEditPhone(event.target.value)} disabled={accountSaving} required />
                   </label>
-                  <p><b>{tr("อีเมล", 'Email')}:</b> {customer.email || user.email}</p>
-                  <div className="staff-modal-actions">
+                  <div className="member-profile-field"><span>{tr("อีเมล", 'EMAIL ADDRESS')}</span><strong>{customer.email || user.email}</strong><small>{tr("ไม่สามารถแก้ไขอีเมลได้", 'Email address cannot be changed here')}</small></div>
+                  <div className="staff-modal-actions member-profile-actions">
                     <button type="submit" disabled={accountSaving}>{accountSaving ? tr("กำลังบันทึก...", 'Saving...') : tr("บันทึกการเปลี่ยนแปลง", 'Save Changes')}</button>
                     <button type="button" className="secondary" onClick={() => setAccountEditing(false)} disabled={accountSaving}>{tr("ยกเลิก", 'Cancel')}</button>
                   </div>
                 </form>
               )}
-              <p>{tr("คุณเข้าสู่ระบบเรียบร้อยแล้ว", 'You are signed in.')}</p>
+              <div className="member-profile-footer"><span className="member-profile-footer-dot" />{tr("บัญชีของคุณปลอดภัยและพร้อมใช้งาน", 'Your account is active and secure')}</div>
             </section>
           </>
         )}

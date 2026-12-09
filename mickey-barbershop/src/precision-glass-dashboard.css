@@ -636,3 +636,144 @@
 @media (prefers-reduced-motion: reduce) {
   .customer-management *, .customer-profile-modal * { scroll-behavior: auto !important; }
 }
+
+/* PREMIUM MEMBER PROFILE — customer account page */
+.customer-account-dashboard {
+  width: min(100% - 40px, 1080px);
+  max-width: 1080px;
+  margin: 30px auto 56px !important;
+  padding: clamp(26px, 4vw, 48px) !important;
+  border: 1px solid rgba(204,255,0,.16) !important;
+  border-radius: 26px !important;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(204,255,0,.075), transparent 34%),
+    linear-gradient(145deg, rgba(24,26,22,.98), rgba(10,11,10,.99)) !important;
+  box-shadow: 0 28px 85px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.045) !important;
+}
+.member-profile-heading {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 0 0 30px;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+}
+.member-profile-avatar {
+  width: 82px;
+  height: 82px;
+  flex: 0 0 82px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(204,255,0,.55);
+  background: radial-gradient(circle at 35% 25%, rgba(204,255,0,.2), rgba(204,255,0,.045) 68%);
+  color: #CCFF00;
+  font: 500 34px/1 'Space Grotesk', sans-serif;
+  box-shadow: 0 0 35px rgba(204,255,0,.09), inset 0 0 18px rgba(204,255,0,.06);
+}
+.member-profile-intro { min-width: 0; flex: 1; }
+.member-profile-intro .gold-text { color: #CCFF00 !important; font-size: 10px; letter-spacing: 3px; }
+.member-profile-intro h2 {
+  margin: 8px 0 5px !important;
+  color: #f0f2eb !important;
+  font: 500 clamp(25px,3vw,34px)/1.15 'Space Grotesk','Noto Sans Thai',sans-serif !important;
+  letter-spacing: -.6px;
+  overflow-wrap: anywhere;
+}
+.member-profile-intro p { margin: 0 !important; color: rgba(235,235,235,.55) !important; font-size: 14px; }
+.member-profile-status {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 10px 14px; border: 1px solid rgba(204,255,0,.18);
+  border-radius: 999px; background: rgba(204,255,0,.055);
+  color: #dce8c1; font: 600 10px/1 'JetBrains Mono',monospace; letter-spacing: 1.2px;
+  white-space: nowrap;
+}
+.member-profile-status i,.member-profile-footer-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #CCFF00;
+  box-shadow: 0 0 12px rgba(204,255,0,.65);
+}
+.member-profile-section-heading {
+  display: flex; justify-content: space-between; align-items: end; gap: 20px;
+  margin: 30px 0 18px;
+}
+.member-profile-section-heading > div > span {
+  color: rgba(204,255,0,.68); font: 10px 'JetBrains Mono',monospace; letter-spacing: 1.8px;
+}
+.member-profile-section-heading h3 {
+  margin: 7px 0 0 !important; color: #eef0e9 !important;
+  font: 500 22px/1.25 'Space Grotesk','Noto Sans Thai',sans-serif !important;
+}
+.customer-account-dashboard .customer-account-details.member-profile-fields {
+  width: 100%; max-width: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px;
+  border: 0; border-radius: 0; background: transparent;
+}
+.member-profile-field {
+  min-width: 0; min-height: 104px; display: flex; flex-direction: column;
+  justify-content: center; gap: 11px; padding: 20px 22px;
+  border: 1px solid rgba(255,255,255,.085); border-radius: 15px;
+  background: linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.018));
+  text-align: left;
+}
+.member-profile-field:last-child { grid-column: 1 / -1; }
+.member-profile-field > span {
+  color: rgba(204,255,0,.78); font: 10px 'JetBrains Mono','Noto Sans Thai',monospace;
+  letter-spacing: 1.4px;
+}
+.member-profile-field strong {
+  color: #f0f1ec; font: 500 17px/1.5 'Space Grotesk','Noto Sans Thai',sans-serif;
+  overflow-wrap: anywhere;
+}
+.member-profile-field small { color: rgba(235,235,235,.42); font-size: 11px; }
+.member-profile-edit-button,
+.customer-account-dashboard .member-profile-edit-button {
+  min-height: 44px; padding: 0 20px !important; border: 1px solid rgba(204,255,0,.35) !important;
+  border-radius: 11px !important; background: rgba(204,255,0,.08) !important;
+  color: #dfff83 !important; font-size: 12px; font-weight: 600;
+  transition: background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.member-profile-edit-button:hover { background: rgba(204,255,0,.15) !important; border-color: #CCFF00 !important; transform: translateY(-1px); }
+.customer-account-dashboard .member-profile-form { align-items: stretch; }
+.member-profile-form .member-profile-field { min-height: 112px; }
+.member-profile-form .member-profile-field input {
+  width: 100%; min-height: 48px; padding: 10px 13px;
+  border: 1px solid rgba(255,255,255,.15); border-radius: 9px;
+  background: rgba(0,0,0,.32); color: #f3f5ee; font-size: 16px;
+  outline: none; box-sizing: border-box;
+}
+.member-profile-form .member-profile-field input:focus {
+  border-color: rgba(204,255,0,.7); box-shadow: 0 0 0 3px rgba(204,255,0,.08);
+}
+.member-profile-actions { grid-column: 1 / -1; display: flex; justify-content: flex-start; gap: 12px; margin-top: 4px; }
+.member-profile-actions button { min-width: 150px; min-height: 46px; border-radius: 10px; }
+.member-profile-footer {
+  display: flex; align-items: center; gap: 10px; margin-top: 28px; padding-top: 18px;
+  border-top: 1px solid rgba(255,255,255,.07); color: rgba(235,235,235,.42); font-size: 11px;
+}
+.member-profile-footer-dot { width: 6px; height: 6px; }
+@media (max-width: 640px) {
+  .customer-account-dashboard { width: calc(100% - 24px); margin: 16px auto 32px !important; padding: 24px 17px !important; border-radius: 19px !important; }
+  .member-profile-heading { align-items: flex-start; flex-wrap: wrap; gap: 15px; padding-bottom: 22px; }
+  .member-profile-avatar { width: 62px; height: 62px; flex-basis: 62px; font-size: 27px; }
+  .member-profile-intro { flex-basis: calc(100% - 82px); }
+  .member-profile-status { margin-left: 77px; margin-top: -7px; }
+  .member-profile-section-heading { align-items: flex-start; flex-direction: column; gap: 13px; margin-top: 24px; }
+  .member-profile-section-heading h3 { font-size: 20px !important; }
+  .customer-account-dashboard .customer-account-details.member-profile-fields { grid-template-columns: minmax(0,1fr); gap: 11px; }
+  .member-profile-field,.member-profile-form .member-profile-field { min-height: 92px; padding: 17px 16px; }
+  .member-profile-field:last-child { grid-column: auto; }
+  .member-profile-field strong { font-size: 15px; }
+  .member-profile-actions { flex-direction: column; }
+  .member-profile-actions button { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .member-profile-edit-button { transition: none !important; }
+}
+
+/* Member profile without decorative avatar */
+.member-profile-heading { align-items: center; }
+.member-profile-intro { flex: 1 1 auto; }
+@media (max-width: 640px) {
+  .member-profile-heading { align-items: flex-start; }
+  .member-profile-intro { flex: 1 1 100%; }
+  .member-profile-status { margin-left: 0; margin-top: 0; }
+}
