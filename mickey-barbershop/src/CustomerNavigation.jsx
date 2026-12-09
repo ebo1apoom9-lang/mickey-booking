@@ -35,7 +35,7 @@ export default function CustomerNavigation({ tr, route, navigate, onLogout, mobi
         {label('จองคิว', 'Book Appointment')}
       </a>
       <a href="/account" className={route === '/account' ? 'active' : ''} aria-current={route === '/account' ? 'page' : undefined} onClick={(event) => { event.preventDefault(); closeAfterNavigate('/account') }}>
-        {label('จัดการบัญชี', 'Account Management')}
+        {label('MY PROFILE', 'MY PROFILE')}
       </a>
       {onLogout && <button type="button" className="customer-sidebar-logout" onClick={onLogout}>{label('ออกจากระบบ', 'Sign Out')}</button>}
     </aside>

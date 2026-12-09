@@ -81,7 +81,7 @@ export default function CustomerShopPage({ tr, navigate, route, onLogout }) {
       <button type="button" className={route === '/cart' ? 'active' : ''} onClick={() => navigate('/cart')}>
         {tr('ตะกร้าสินค้า', 'Shopping Cart')}{cartCount > 0 && <b className="shop-nav-cart-count">{cartCount}</b>}
       </button>
-      <button type="button" className={route === '/account' ? 'active' : ''} onClick={() => navigate('/account')}>{tr('จัดการบัญชี', 'Account Management')}</button>
+      <button type="button" className={route === '/account' ? 'active' : ''} onClick={() => navigate('/account')}>{tr('MY PROFILE', 'MY PROFILE')}</button>
       {onLogout && <button type="button" className="customer-sidebar-logout" onClick={onLogout}>{tr('ออกจากระบบ', 'Sign Out')}</button>}
     </nav>
 
