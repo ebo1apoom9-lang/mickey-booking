@@ -777,3 +777,44 @@
   .member-profile-intro { flex: 1 1 100%; }
   .member-profile-status { margin-left: 0; margin-top: 0; }
 }
+
+
+/* Customer member profile: consistent vertical field order and secondary cancel action */
+.customer-account-dashboard .customer-account-details.member-profile-fields {
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 14px;
+}
+.customer-account-dashboard .member-profile-field:last-child {
+  grid-column: auto !important;
+}
+.customer-account-dashboard .member-profile-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.customer-account-dashboard .member-profile-actions button.secondary {
+  border: 1px solid #454545 !important;
+  border-radius: 10px !important;
+  background: #242424 !important;
+  color: #EBEBEB !important;
+  box-shadow: none !important;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.customer-account-dashboard .member-profile-actions button.secondary:hover:not(:disabled) {
+  background: #353535 !important;
+  border-color: #666666 !important;
+  transform: translateY(-1px);
+}
+.customer-account-dashboard .member-profile-actions button.secondary:focus-visible {
+  outline: 2px solid rgba(235,235,235,.65);
+  outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .customer-account-dashboard .member-profile-actions {
+    flex-direction: column;
+  }
+  .customer-account-dashboard .member-profile-actions button {
+    width: 100%;
+  }
+}
