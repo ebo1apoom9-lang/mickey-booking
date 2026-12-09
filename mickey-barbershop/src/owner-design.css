@@ -326,3 +326,87 @@
   .app-shell:has(.staff-sidebar) .owner-kpi-card { transition: none; }
   .app-shell:has(.staff-sidebar) .owner-kpi-card:hover { transform: none; }
 }
+
+
+/* Responsive dashboard layout: keep the global header clear of the staff sidebar. */
+@media (min-width: 901px) {
+  .app-shell:has(.staff-sidebar) .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .app-shell:has(.staff-sidebar) .staff-sidebar {
+    top: 112px;
+    bottom: 20px;
+    height: auto;
+    max-height: calc(100dvh - 132px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    z-index: 60;
+  }
+}
+
+/* Tablet keeps the navigation in normal document flow below the header. */
+@media (min-width: 701px) and (max-width: 900px) {
+  .app-shell:has(.staff-sidebar) .app-header {
+    position: relative;
+    z-index: 2;
+  }
+
+  .app-shell:has(.staff-sidebar) .staff-sidebar {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    max-width: calc(100% - 28px);
+    margin: 12px 14px 0;
+    z-index: 1;
+  }
+}
+
+/* Mobile: reserve a clear area for the fixed hamburger and keep language controls visible. */
+@media (max-width: 700px) {
+  .app-shell:has(.staff-sidebar) .app-header {
+    position: relative;
+    z-index: 2;
+    min-height: 68px;
+    padding: 10px 14px 10px 70px;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .app-shell:has(.staff-sidebar) .app-header .fade-reference-brand {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .app-shell:has(.staff-sidebar) .app-header .language-switch {
+    flex: 0 0 auto;
+    margin: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .app-shell:has(.staff-sidebar) .app-header {
+    padding-left: 66px;
+    padding-right: 10px;
+    gap: 5px;
+  }
+
+  .app-shell:has(.staff-sidebar) .app-header .language-switch {
+    gap: 2px;
+    padding: 3px;
+  }
+
+  .app-shell:has(.staff-sidebar) .app-header .language-switch button {
+    min-width: 34px;
+    padding: 6px 7px;
+  }
+}
