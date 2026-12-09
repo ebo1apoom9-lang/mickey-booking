@@ -2523,7 +2523,7 @@ const renderStaffScheduleCell = (barber, hour) => {
                 <span className="member-profile-status"><i /> {tr("บัญชีสมาชิก", 'MEMBER')}</span>
               </div>
               <div className="member-profile-section-heading">
-                <div><span>01 / PROFILE</span><h3>{tr("ข้อมูลส่วนตัว", 'Personal Information')}</h3></div>
+                <div className="member-profile-section-title"><span>PROFILE</span><h3>{tr("ข้อมูลส่วนตัว", 'Personal Information')}</h3></div>
                 {!accountEditing && (
                   <button
                     type="button"

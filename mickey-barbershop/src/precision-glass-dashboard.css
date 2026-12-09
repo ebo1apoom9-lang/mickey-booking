@@ -880,3 +880,29 @@
     flex-basis: 40px;
   }
 }
+
+
+/* Keep the profile edit action pinned to the far right on desktop */
+.customer-account-dashboard .member-profile-section-heading {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+}
+.customer-account-dashboard .member-profile-section-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.customer-account-dashboard .member-profile-section-heading > .member-profile-edit-button {
+  position: static !important;
+  float: none !important;
+  margin: 0 0 0 auto !important;
+  flex: 0 0 42px !important;
+}
+@media (max-width: 640px) {
+  .customer-account-dashboard .member-profile-section-heading > .member-profile-edit-button {
+    flex-basis: 40px !important;
+  }
+}
