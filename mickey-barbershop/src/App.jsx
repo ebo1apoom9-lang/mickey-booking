@@ -2524,7 +2524,20 @@ const renderStaffScheduleCell = (barber, hour) => {
               </div>
               <div className="member-profile-section-heading">
                 <div><span>01 / PROFILE</span><h3>{tr("ข้อมูลส่วนตัว", 'Personal Information')}</h3></div>
-                {!accountEditing && <button type="button" className="member-profile-edit-button" onClick={startAccountEdit}>{tr("แก้ไขข้อมูล", 'Edit Profile')}</button>}
+                {!accountEditing && (
+                  <button
+                    type="button"
+                    className="member-profile-edit-button"
+                    onClick={startAccountEdit}
+                    aria-label={tr("แก้ไขข้อมูล", "Edit Profile")}
+                    title={tr("แก้ไขข้อมูล", "Edit Profile")}
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 20h9" />
+                      <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z" />
+                    </svg>
+                  </button>
+                )}
               </div>
               {!accountEditing ? (
                 <div className="customer-account-details member-profile-fields">

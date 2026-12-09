@@ -818,3 +818,65 @@
     width: 100%;
   }
 }
+
+/* Member profile: compact pencil action beside the section title */
+.customer-account-dashboard .member-profile-section-heading {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.customer-account-dashboard .member-profile-edit-button {
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+  min-height: 42px;
+  padding: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 42px;
+  border: 1px solid #454545 !important;
+  border-radius: 11px !important;
+  background: #242424 !important;
+  color: #CCFF00 !important;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+.customer-account-dashboard .member-profile-edit-button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.customer-account-dashboard .member-profile-edit-button:hover {
+  background: #30352a !important;
+  border-color: #CCFF00 !important;
+  color: #CCFF00 !important;
+  box-shadow: 0 0 16px rgba(204,255,0,.12) !important;
+  transform: translateY(-1px);
+}
+.customer-account-dashboard .member-profile-edit-button:focus-visible {
+  outline: 2px solid rgba(204,255,0,.75);
+  outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .customer-account-dashboard .member-profile-section-heading {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+  .customer-account-dashboard .member-profile-section-heading h3 {
+    font-size: 19px !important;
+  }
+  .customer-account-dashboard .member-profile-edit-button {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    min-height: 40px;
+    flex-basis: 40px;
+  }
+}
