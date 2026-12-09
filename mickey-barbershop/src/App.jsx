@@ -284,7 +284,7 @@ useEffect(() => {
     return
   }
 
-  if (!['/booking', '/account'].includes(route)) {
+  if (!['/booking', '/booking-history', '/account'].includes(route)) {
     navigate('/booking', true)
   }
 }, [
@@ -374,6 +374,11 @@ const loadBookings = useCallback(async () => {
 
   setBookings(data || [])
 }, [])
+
+useEffect(() => {
+  if (user && customer && route === '/booking-history') loadBookings()
+}, [user, customer, route, loadBookings])
+
     const loadOwnerBookings = useCallback(async () => {
   const { data, error } = await supabase
       .from('bookings')
@@ -494,7 +499,6 @@ const loadStaffAvailability = useCallback(async () => {
   loadStaffAvailability()
 } else if (customer) {
   loadBookingData()
-  loadBookings()
 }
   }, [
     authInitialized,
@@ -503,7 +507,6 @@ const loadStaffAvailability = useCallback(async () => {
     customer,
     isStaffDashboard,
     loadBookingData,
-    loadBookings,
     loadOwnerBookings,
     loadOwnerCustomers,
     loadStaffAvailability,
@@ -1585,7 +1588,7 @@ const renderStaffScheduleCell = (barber, hour) => {
 <header className="app-header">
   <div className="fade-reference-brand"><span>FADE</span><small>BARBER STUDIO</small></div>
 
-  {(['/', '/login', '/reset-password', '/booking', '/account', '/owner', '/barber'].includes(route)) && (
+  {(['/', '/login', '/reset-password', '/booking', '/booking-history', '/account', '/owner', '/barber'].includes(route)) && (
     <div className="language-switch">
       <button
         type="button"
@@ -1606,12 +1609,12 @@ const renderStaffScheduleCell = (barber, hour) => {
   )}
 </header>
       <main key={`${route}-${isStaffDashboard ? activeStaffPage : 'customer'}`} className="main">
-        {user && !isOwner && customer && ['/booking', '/account'].includes(route) && (
+        {user && !isOwner && customer && ['/booking', '/booking-history', '/account'].includes(route) && (
           <WorkspaceHeading
             className="customer-workspace-heading"
             eyebrow="POOM BARBER STUDIO · CUSTOMER PORTAL"
-            title={route === '/booking' ? 'Book an Appointment' : 'Account Management'}
-            description={`Welcome, ${customer.full_name || user.email}`}
+            title={route === '/booking' ? tr('จองคิว', 'Book an Appointment') : route === '/booking-history' ? tr('ประวัติการจอง', 'Booking History') : tr('โปรไฟล์ของฉัน', 'MY PROFILE')}
+            description={`${tr('ยินดีต้อนรับ', 'Welcome')}, ${customer.full_name || user.email}`}
             language={language}
           />
         )}
@@ -2423,6 +2426,12 @@ const renderStaffScheduleCell = (barber, hour) => {
               )}
             </section>
 
+          </>
+        )}
+
+        {user && !isOwner && route === '/booking-history' && customer && (
+          <>
+            <CustomerNavigation tr={tr} route={route} navigate={navigate} onLogout={() => setShowLogoutConfirm(true)} mobileOpen={mobileCustomerNavOpen} setMobileOpen={setMobileCustomerNavOpen} />
             <section className="auth-card booking-history customer-booking-history">
               <span className="gold-text">MY BOOKINGS</span>
               <h2>{tr('ประวัติการจอง', 'Booking History')}</h2>

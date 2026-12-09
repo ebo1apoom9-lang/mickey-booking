@@ -34,6 +34,9 @@ export default function CustomerNavigation({ tr, route, navigate, onLogout, mobi
       <a href="/booking" className={route === '/booking' ? 'active' : ''} aria-current={route === '/booking' ? 'page' : undefined} onClick={(event) => { event.preventDefault(); closeAfterNavigate('/booking') }}>
         {label('จองคิว', 'Book Appointment')}
       </a>
+      <a href="/booking-history" className={route === '/booking-history' ? 'active' : ''} aria-current={route === '/booking-history' ? 'page' : undefined} onClick={(event) => { event.preventDefault(); closeAfterNavigate('/booking-history') }}>
+        {label('ประวัติการจอง', 'BOOKING HISTORY')}
+      </a>
       <a href="/account" className={route === '/account' ? 'active' : ''} aria-current={route === '/account' ? 'page' : undefined} onClick={(event) => { event.preventDefault(); closeAfterNavigate('/account') }}>
         {label('โปรไฟล์ของฉัน', 'MY PROFILE')}
       </a>
