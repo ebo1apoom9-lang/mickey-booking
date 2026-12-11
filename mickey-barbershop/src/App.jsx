@@ -79,6 +79,11 @@ const [recoveryReady, setRecoveryReady] = useState(false)
 const [ownerCustomers, setOwnerCustomers] = useState([])
 const [staffTimeBlocks, setStaffTimeBlocks] = useState([])
 const [weeklyDaysOff, setWeeklyDaysOff] = useState([])
+const [barberLeaves, setBarberLeaves] = useState([])
+const [leaveStartDate, setLeaveStartDate] = useState(bangkokDate())
+const [leaveEndDate, setLeaveEndDate] = useState(bangkokDate())
+const [leaveNote, setLeaveNote] = useState('')
+const [editingLeaveId, setEditingLeaveId] = useState('')
 const [shopClosedDays, setShopClosedDays] = useState([])
 const [selectedDayOffBarberId, setSelectedDayOffBarberId] = useState('')
 const [customerSearch, setCustomerSearch] = useState('')
@@ -449,7 +454,7 @@ const loadOwnerCustomers = useCallback(async () => {
 }, [])
 
 const loadStaffAvailability = useCallback(async () => {
-  const [blocksResult, daysOffResult, shopDaysResult] = await Promise.all([
+  const [blocksResult, daysOffResult, leavesResult, shopDaysResult] = await Promise.all([
     supabase
       .from('barber_time_blocks')
       .select('id, barber_id, starts_at, ends_at')
@@ -458,6 +463,10 @@ const loadStaffAvailability = useCallback(async () => {
       .from('barber_weekly_days_off')
       .select('id, barber_id, weekday')
       .order('weekday'),
+    supabase
+      .from('barber_leaves')
+      .select('id, barber_id, start_date, end_date, note, created_at')
+      .order('start_date'),
     supabase
       .from('shop_weekly_closed_days')
       .select('weekday')
@@ -474,6 +483,11 @@ const loadStaffAvailability = useCallback(async () => {
     setMessage(tr('โหลดวันหยุดช่างไม่สำเร็จ: ', 'Could not load barber days off: ') + daysOffResult.error.message)
   } else {
     setWeeklyDaysOff(daysOffResult.data || [])
+  }
+  if (leavesResult.error) {
+    setMessage(tr('โหลดข้อมูลวันลาช่างไม่สำเร็จ: ', 'Could not load barber leave: ') + leavesResult.error.message)
+  } else {
+    setBarberLeaves(leavesResult.data || [])
   }
   if (shopDaysResult.error) {
     setMessage(tr('โหลดวันปิดร้านไม่สำเร็จ: ', 'Could not load shop closed days: ') + shopDaysResult.error.message)
@@ -1226,6 +1240,92 @@ setMessage(tr('บันทึกข้อมูลสมาชิกเรี�
     setLoading(false)
   }
 
+  function startBarberLeaveEdit(leave) {
+    setEditingLeaveId(leave.id)
+    setLeaveStartDate(leave.start_date)
+    setLeaveEndDate(leave.end_date)
+    setLeaveNote(leave.note || '')
+  }
+
+  function resetBarberLeaveForm() {
+    setEditingLeaveId('')
+    setLeaveStartDate(bangkokDate())
+    setLeaveEndDate(bangkokDate())
+    setLeaveNote('')
+  }
+
+  async function handleSaveBarberLeave(event) {
+    event.preventDefault()
+    const barberId = selectedDayOffBarberId || barbers[0]?.id
+    if (!isOwner || !barberId || !leaveStartDate || !leaveEndDate) return
+    if (leaveEndDate < leaveStartDate) {
+      setMessage(tr('วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่มลา', 'End date cannot be before start date.'))
+      return
+    }
+
+    setLoading(true)
+    const rangeStart = new Date(`${leaveStartDate}T00:00:00+07:00`)
+    const rangeEnd = new Date(new Date(`${leaveEndDate}T00:00:00+07:00`).getTime() + 86400000)
+    const { data: existingBookings, error: bookingCheckError } = await supabase
+      .from('bookings')
+      .select('id, status, starts_at')
+      .eq('barber_id', barberId)
+      .lt('starts_at', rangeEnd.toISOString())
+      .gt('ends_at', rangeStart.toISOString())
+
+    if (bookingCheckError) {
+      setMessage(tr('ตรวจสอบคิวที่มีอยู่ไม่สำเร็จ: ', 'Could not check existing bookings: ') + bookingCheckError.message)
+      setLoading(false)
+      return
+    }
+
+    const activeBookings = (existingBookings || []).filter(item => ['Pending', 'Confirmed', 'Checked In', 'In Progress'].includes(item.status))
+    if (activeBookings.length) {
+      const confirmed = window.confirm(tr(
+        `พบคิวที่ยังใช้งานอยู่ ${activeBookings.length} คิวในช่วงวันที่ลา หากดำเนินการ วันดังกล่าวจะปิดรับจองใหม่ แต่คิวเดิมจะไม่ถูกยกเลิกอัตโนมัติ ต้องการดำเนินการต่อหรือไม่?`,
+        `There are ${activeBookings.length} active booking(s) during this leave. New bookings will be blocked, but existing bookings will NOT be cancelled. Continue?`
+      ))
+      if (!confirmed) {
+        setLoading(false)
+        return
+      }
+    }
+
+    const payload = {
+      barber_id: barberId,
+      start_date: leaveStartDate,
+      end_date: leaveEndDate,
+      note: leaveNote.trim() || null,
+    }
+    const result = editingLeaveId
+      ? await supabase.from('barber_leaves').update(payload).eq('id', editingLeaveId)
+      : await supabase.from('barber_leaves').insert(payload)
+
+    if (result.error) {
+      setMessage(tr('บันทึกวันลาไม่สำเร็จ: ', 'Could not save barber leave: ') + result.error.message)
+    } else {
+      setMessage(tr('บันทึกวันลาของช่างเรียบร้อยแล้ว', 'Barber leave saved.'))
+      resetBarberLeaveForm()
+      await loadStaffAvailability()
+    }
+    setLoading(false)
+  }
+
+  async function handleDeleteBarberLeave(leave) {
+    if (!isOwner || !leave?.id) return
+    const confirmed = window.confirm(tr('ยืนยันลบวันลานี้หรือไม่? ระบบจะกลับมาเปิดรับจองตามตารางปกติ', 'Delete this leave? The barber will become bookable again according to the normal schedule.'))
+    if (!confirmed) return
+    setLoading(true)
+    const { error } = await supabase.from('barber_leaves').delete().eq('id', leave.id)
+    if (error) setMessage(tr('ลบวันลาไม่สำเร็จ: ', 'Could not delete leave: ') + error.message)
+    else {
+      if (editingLeaveId === leave.id) resetBarberLeaveForm()
+      setMessage(tr('ลบวันลาเรียบร้อยแล้ว', 'Leave deleted.'))
+      await loadStaffAvailability()
+    }
+    setLoading(false)
+  }
+
   async function handleDeleteStaffBooking(booking) {
     if (!isOwner || !booking?.id) return
     const confirmed = window.confirm(tr('ยืนยันลบคิวนี้ถาวรใช่หรือไม่? เมื่อลบแล้วจะไม่สามารถกู้คืนได้ และสามารถสร้างคิวใหม่ได้', 'Permanently delete this booking? This cannot be undone. You can create a new booking afterward.'))
@@ -1448,7 +1548,13 @@ const getScheduleBlock = (barberId, hour) => {
 
 const scheduleIsShopClosed = shopClosedDays.includes(scheduleWeekday)
 
-const isScheduleDayOff = (barberId) => scheduleIsShopClosed || weeklyDaysOff.some(
+const getScheduleLeave = (barberId) => barberLeaves.find(leave =>
+  String(leave.barber_id) === String(barberId) &&
+  leave.start_date <= scheduleDate &&
+  leave.end_date >= scheduleDate
+)
+
+const isScheduleDayOff = (barberId) => scheduleIsShopClosed || Boolean(getScheduleLeave(barberId)) || weeklyDaysOff.some(
   (dayOff) =>
     String(dayOff.barber_id) === String(barberId) &&
     Number(dayOff.weekday) === scheduleWeekday
@@ -1471,7 +1577,8 @@ const renderStaffScheduleCell = (barber, hour) => {
   }
 
   if (isScheduleDayOff(barber.id)) {
-    return <span className="staff-day-off-slot">{tr('วันหยุด', 'DAY OFF')}</span>
+    const leave = getScheduleLeave(barber.id)
+    return <span className="staff-day-off-slot">{leave ? tr('วันลา', 'ON LEAVE') : tr('วันหยุด', 'DAY OFF')}</span>
   }
 
   const block = getScheduleBlock(barber.id, hour)
@@ -2033,7 +2140,7 @@ const renderStaffScheduleCell = (barber, hour) => {
                           type="button"
                           className={`barber-admin-card ${selected ? 'selected' : ''}`}
                           key={barber.id}
-                          onClick={() => setSelectedDayOffBarberId(String(barber.id))}
+                          onClick={() => { resetBarberLeaveForm(); setSelectedDayOffBarberId(String(barber.id)) }}
                         >
                           <span className="barber-admin-avatar">{(barber.full_name || 'M').trim().charAt(0).toUpperCase()}</span>
                           <span className="barber-admin-card-copy">
@@ -2075,6 +2182,68 @@ const renderStaffScheduleCell = (barber, hour) => {
                     })}
                   </div>
                   <div className="barber-dayoff-footnote"><span>✦</span>{tr('วันหยุดประจำจะแสดงเป็น CLOSED ในตารางจองของลูกค้าโดยอัตโนมัติ', 'Recurring days off automatically appear as CLOSED in the customer booking schedule.')}</div>
+                </section>
+
+                <section className="barber-dayoff-panel barber-leave-panel">
+                  <div className="barber-dayoff-panel-head">
+                    <div>
+                      <span className="gold-text">BARBER LEAVE</span>
+                      <h3>{tr('กำหนดวันลาของช่าง', 'Barber Leave')}</h3>
+                      <p>{tr('กำหนดวันลาเป็นรายวันหรือหลายวันต่อเนื่อง วันที่ลาจะปิดรับจองของช่างคนนี้ตลอดทั้งวัน', 'Set a single day or a date range. The selected barber will be unavailable for the entire leave period.')}</p>
+                    </div>
+                    <div className="barber-selected-name">{barbers.find(item => String(item.id) === String(selectedDayOffBarberId || barbers[0]?.id))?.full_name || '—'}</div>
+                  </div>
+
+                  <form className="barber-leave-form" onSubmit={handleSaveBarberLeave}>
+                    <label>
+                      <span>{tr('วันที่เริ่มลา', 'START DATE')}</span>
+                      <input type="date" value={leaveStartDate} onChange={event => setLeaveStartDate(event.target.value)} required disabled={loading || !barbers.length} />
+                    </label>
+                    <label>
+                      <span>{tr('วันที่สิ้นสุด', 'END DATE')}</span>
+                      <input type="date" min={leaveStartDate} value={leaveEndDate} onChange={event => setLeaveEndDate(event.target.value)} required disabled={loading || !barbers.length} />
+                    </label>
+                    <label className="barber-leave-note">
+                      <span>{tr('หมายเหตุ (ไม่บังคับ)', 'NOTE (OPTIONAL)')}</span>
+                      <input type="text" maxLength={160} value={leaveNote} onChange={event => setLeaveNote(event.target.value)} placeholder={tr('เช่น พักผ่อน, ธุระส่วนตัว', 'e.g. Vacation, personal matter')} disabled={loading || !barbers.length} />
+                    </label>
+                    <div className="barber-leave-form-actions">
+                      <button type="submit" disabled={loading || !barbers.length}>{editingLeaveId ? tr('บันทึกการแก้ไข', 'SAVE CHANGES') : tr('+ เพิ่มวันลา', '+ ADD LEAVE')}</button>
+                      {editingLeaveId && <button type="button" className="secondary" onClick={resetBarberLeaveForm} disabled={loading}>{tr('ยกเลิก', 'CANCEL')}</button>}
+                    </div>
+                  </form>
+
+                  <div className="barber-leave-list">
+                    <div className="barber-leave-list-heading">
+                      <strong>{tr('รายการวันลา', 'LEAVE RECORDS')}</strong>
+                      <span>{barberLeaves.filter(item => String(item.barber_id) === String(selectedDayOffBarberId || barbers[0]?.id)).length.toString().padStart(2, '0')}</span>
+                    </div>
+                    {barberLeaves.filter(item => String(item.barber_id) === String(selectedDayOffBarberId || barbers[0]?.id)).length ? (
+                      barberLeaves
+                        .filter(item => String(item.barber_id) === String(selectedDayOffBarberId || barbers[0]?.id))
+                        .sort((a, b) => a.start_date.localeCompare(b.start_date))
+                        .map(leave => {
+                          const dateFormat = new Intl.DateTimeFormat(language === 'th' ? 'th-TH' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Bangkok' })
+                          const startLabel = dateFormat.format(new Date(`${leave.start_date}T12:00:00+07:00`))
+                          const endLabel = dateFormat.format(new Date(`${leave.end_date}T12:00:00+07:00`))
+                          return (
+                            <div className="barber-leave-row" key={leave.id}>
+                              <div className="barber-leave-date">
+                                <strong>{startLabel}{leave.end_date !== leave.start_date ? ` — ${endLabel}` : ''}</strong>
+                                <small>{leave.note || tr('ไม่มีหมายเหตุ', 'No note')}</small>
+                              </div>
+                              <div className="barber-leave-actions">
+                                <button type="button" onClick={() => startBarberLeaveEdit(leave)} disabled={loading}>{tr('แก้ไข', 'EDIT')}</button>
+                                <button type="button" className="delete" onClick={() => handleDeleteBarberLeave(leave)} disabled={loading}>{tr('ลบ', 'DELETE')}</button>
+                              </div>
+                            </div>
+                          )
+                        })
+                    ) : (
+                      <p className="barber-leave-empty">{tr('ยังไม่มีการกำหนดวันลา', 'No leave dates have been added.')}</p>
+                    )}
+                  </div>
+                  <div className="barber-dayoff-footnote"><span>!</span>{tr('วันลาจะปิดรับจองใหม่ของช่างคนนี้เท่านั้น หากมีคิวเดิม ระบบจะแจ้งเตือนและจะไม่ยกเลิกคิวให้อัตโนมัติ', 'Leave blocks new bookings for this barber only. Existing bookings trigger a warning and are never cancelled automatically.')}</div>
                 </section>
               </section>
             )}

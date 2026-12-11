@@ -936,3 +936,37 @@
   color: #CCFF00;
   font-size: 15px;
 }
+
+/* FADE mobile hamburger: render three clear strokes for Customer, Barber and Owner. */
+.mobile-sidebar-toggle .hamburger-lines {
+  display: inline-flex !important;
+  width: 22px !important;
+  height: 18px !important;
+  flex: 0 0 22px !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: space-between !important;
+  gap: 0 !important;
+  pointer-events: none;
+}
+.mobile-sidebar-toggle .hamburger-lines i {
+  display: block !important;
+  width: 22px !important;
+  height: 2px !important;
+  min-height: 2px !important;
+  flex: 0 0 2px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 2px !important;
+  background: #CCFF00 !important;
+  opacity: 1 !important;
+}
+@media (max-width: 900px) {
+  .app-shell .mobile-sidebar-toggle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    z-index: 151 !important;
+  }
+}
