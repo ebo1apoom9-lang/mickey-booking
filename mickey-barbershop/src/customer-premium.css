@@ -970,3 +970,73 @@
     z-index: 151 !important;
   }
 }
+
+
+/* FINAL MOBILE NAV OVERRIDE — keep the hamburger dark, never a solid lime circle. */
+@media (max-width: 900px) {
+  .app-shell .mobile-sidebar-toggle,
+  .app-shell .customer-mobile-sidebar-toggle {
+    display: inline-flex !important;
+    position: fixed !important;
+    top: max(14px, env(safe-area-inset-top)) !important;
+    left: 14px !important;
+    right: auto !important;
+    z-index: 1400 !important;
+    width: 46px !important;
+    min-width: 46px !important;
+    max-width: 46px !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    max-height: 46px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 1px solid rgba(204,255,0,.48) !important;
+    border-radius: 12px !important;
+    background: rgba(12,12,12,.96) !important;
+    background-image: none !important;
+    color: #CCFF00 !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,.42) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    backdrop-filter: blur(14px) !important;
+  }
+  .app-shell .mobile-sidebar-toggle::before,
+  .app-shell .mobile-sidebar-toggle::after,
+  .app-shell .mobile-sidebar-toggle .hamburger-lines::before,
+  .app-shell .mobile-sidebar-toggle .hamburger-lines::after {
+    content: none !important;
+    display: none !important;
+  }
+  .app-shell .mobile-sidebar-toggle .hamburger-lines {
+    display: flex !important;
+    width: 22px !important;
+    min-width: 22px !important;
+    height: 18px !important;
+    min-height: 18px !important;
+    flex: 0 0 22px !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: space-between !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    pointer-events: none !important;
+  }
+  .app-shell .mobile-sidebar-toggle .hamburger-lines i {
+    display: block !important;
+    width: 22px !important;
+    min-width: 22px !important;
+    height: 2px !important;
+    min-height: 2px !important;
+    max-height: 2px !important;
+    flex: 0 0 2px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 2px !important;
+    background: #CCFF00 !important;
+    background-image: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
